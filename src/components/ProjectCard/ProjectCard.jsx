@@ -36,9 +36,11 @@ export default function ProjectCard({ project, index }) {
       </a>
 
       <div className="project-card__body">
-        <span className="project-card__index" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+        <span
+          className="project-card__index"
+          aria-hidden="true"
+          data-index={String(index + 1).padStart(2, '0')}
+        />
         <h3 className="project-card__title">{title}</h3>
         <p className="project-card__desc">{description}</p>
         <ul className="project-card__tech" aria-label="Technologies used">

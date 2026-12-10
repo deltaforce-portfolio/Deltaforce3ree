@@ -146,8 +146,10 @@ export default function BinaryPortrait({ cols, rows, cells, label }) {
       // Stop once everything has settled; pointer moves restart the loop.
       if (draw(now)) frame = requestAnimationFrame(loop);
     };
+    // Only draw while the portrait is on (or near) the screen: keeps page load and scrolling light
+    let nearView = false;
     const kick = () => {
-      if (!frame) frame = requestAnimationFrame(loop);
+      if (nearView && !frame) frame = requestAnimationFrame(loop);
     };
 
     // Size, then redraw whenever the card resizes
@@ -174,6 +176,19 @@ export default function BinaryPortrait({ cols, rows, cells, label }) {
     );
     if (!reduceMotion) io.observe(canvas);
 
+    const nearObserver = new IntersectionObserver(
+      ([entry]) => {
+        nearView = entry.isIntersecting;
+        if (nearView) kick();
+        else if (frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    nearObserver.observe(canvas);
+
     // Cursor interaction (skipped for reduced motion)
     const onMove = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -190,12 +205,11 @@ export default function BinaryPortrait({ cols, rows, cells, label }) {
       canvas.addEventListener('pointercancel', onLeave);
     }
 
-    kick();
-
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       io.disconnect();
+      nearObserver.disconnect();
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerleave', onLeave);
       canvas.removeEventListener('pointercancel', onLeave);

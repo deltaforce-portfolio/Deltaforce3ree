@@ -27,7 +27,7 @@
     @apply pointer-events-auto opacity-100;
   }
   .team-card__toggle {
-    @apply absolute bottom-3 left-3 inline-flex min-h-11 items-center gap-2 border border-ink bg-paper px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-colors sm:bottom-4 sm:left-4;
+    @apply absolute bottom-3 left-3 inline-flex min-h-11 items-center gap-2 border border-ink bg-paper px-3 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors sm:bottom-4 sm:left-4;
   }
   .team-card__toggle:hover {
     @apply bg-lime;
@@ -47,7 +47,7 @@
     @apply absolute bottom-4 left-4;
   }
   .team-card__index {
-    @apply absolute right-4 top-4 bg-ink px-2 py-1 font-mono text-[11px] text-paper transition-colors;
+    @apply absolute right-4 top-4 bg-ink px-2 py-1 font-mono text-xs text-paper transition-colors;
   }
   .team-card:hover .team-card__index {
     @apply bg-lime text-ink;

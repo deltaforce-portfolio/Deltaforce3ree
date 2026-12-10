@@ -9,7 +9,7 @@ Use `.highlight` for the lime marker, `.label` for mono labels, `.btn-primary` /
 ```bash
 npm install
 npm run dev      # local dev server
-npm run build    # production build in /dist
+npm run build    # production build in /dist (pre-rendered HTML, see below)
 npm run preview  # preview the production build
 ```
 
@@ -46,6 +46,26 @@ that spot of the photo is: heavy glyphs (`@ W M # 8 &`) for hair and beard, mid 
 shading, thin marks (`~ : - .`) for light areas. A higher `PHOTO_GAMMA` puts heavier glyphs on the faces;
 `PHOTO_CONTRAST` sets the brightness range used. Keep `GLYPH_RAMP` in sync with `BinaryPortrait.jsx`. If a face sits off-centre or too
 small, adjust `PHOTO_FRAMING` in the script; `GRID_COLS` sets how fine the grid is.
+
+## Deploying (GitHub Pages)
+The site is published to **https://deltaforce-portfolio.github.io/Deltaforce3ree/** by
+`.github/workflows/deploy.yml`, which runs `npm run build` and uploads `dist/` on every push to `main`.
+Never upload the raw source; Pages must serve the built `dist/` output.
+
+One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The base path `/Deltaforce3ree/` is set in `vite.config.js`. Files from `public/` used in code must be
+prefixed with `import.meta.env.BASE_URL` (see `src/data/content.js`). To host at a domain root instead
+(Vercel, Netlify, custom domain), build with `BASE_PATH=/ npm run build`. Locally, `npm run preview`
+serves at `http://localhost:4173/Deltaforce3ree/`.
+
+## Performance & Lighthouse
+- `npm run build` pre-renders the page to static HTML (`src/entry-server.jsx` + `scripts/prerender.mjs`),
+  so content appears before any JavaScript runs; React then hydrates it (`src/main.jsx`). Anything that
+  touches `window`/`document` must stay inside `useEffect` or event handlers.
+- Google Fonts load without blocking the first paint; the portrait canvases only draw near the viewport.
+- To check the score: `npm run build && npm run preview`, open the site in Chrome or Edge, then
+  DevTools → Lighthouse → Analyze page load (try both Mobile and Desktop).
 
 ## Structure
 ```

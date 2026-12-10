@@ -1,11 +1,16 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 // Global styles first: they define the cascade-layer order that component CSS relies on.
 import './index.css';
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root');
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+// Production HTML is pre-rendered (scripts/prerender.mjs), so attach to it; in dev, render fresh.
+if (container.hasChildNodes()) hydrateRoot(container, app);
+else createRoot(container).render(app);

@@ -13,7 +13,7 @@
   --color-paper: #e9e7df; /* background */
   --color-ink: #171717; /* primary text */
   --color-lime: #d6ff3f; /* accent */
-  --color-muted: #77776f; /* secondary text (labels / large text on paper) */
+  --color-muted: #66665e; /* secondary text — #77776F darkened to pass WCAG AA (4.7:1 on paper) */
   --color-muted-strong: #5c5c55; /* secondary body copy on paper — AA contrast */
   --color-surface: #ffffff;
   --color-line: #d2d0c7; /* borders */
@@ -100,7 +100,7 @@
   }
 
   .tag {
-    @apply border border-line bg-surface px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-ink;
+    @apply border border-line bg-surface px-2 py-1 font-mono text-xs uppercase tracking-wide text-ink;
   }
 
   /* Text link with arrow */

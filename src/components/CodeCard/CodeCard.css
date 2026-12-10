@@ -11,7 +11,7 @@
     @apply font-mono text-xs text-night-muted;
   }
   .code-card__lang {
-    @apply bg-lime px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-ink;
+    @apply bg-lime px-1.5 py-0.5 font-mono text-xs font-medium uppercase text-ink;
   }
   .code-card__body {
     @apply overflow-x-auto p-5 font-mono text-[12.5px] leading-7 sm:text-[13px];

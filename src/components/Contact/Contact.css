@@ -39,7 +39,7 @@
     @apply mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
   }
   .field {
-    @apply w-full border-0 border-b border-night-line bg-transparent px-0 py-3 font-display text-xl text-night-text transition-colors placeholder:text-[#6b6a63] sm:text-2xl;
+    @apply w-full border-0 border-b border-night-line bg-transparent px-0 py-3 font-display text-xl text-night-text transition-colors placeholder:text-[#8a897f] sm:text-2xl;
   }
   .field:focus {
     @apply border-lime outline-none;
