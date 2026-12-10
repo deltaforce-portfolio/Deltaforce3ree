@@ -1,0 +1,29 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Editorial list: each service is a full-width row with thin rules */
+  .services__list {
+    @apply border-t border-ink;
+  }
+  .service-row {
+    @apply grid gap-4 border-b border-line py-8 transition-colors duration-200 sm:py-10 lg:grid-cols-12 lg:items-start lg:gap-8;
+  }
+  .service-row:hover {
+    @apply bg-surface;
+  }
+  .service-row__index {
+    @apply lg:col-span-3 lg:pl-4 lg:pt-2;
+  }
+  .service-row__title {
+    @apply text-3xl font-medium leading-none tracking-[-0.03em] sm:text-4xl lg:col-span-4;
+  }
+  .service-row__text {
+    @apply max-w-md text-base leading-relaxed text-muted-strong lg:col-span-4 lg:pt-1;
+  }
+  .service-row__icon {
+    @apply hidden h-12 w-12 place-items-center border border-ink text-ink transition-colors duration-200 lg:col-span-1 lg:grid lg:justify-self-end;
+  }
+  .service-row:hover .service-row__icon {
+    @apply border-ink bg-lime;
+  }
+}

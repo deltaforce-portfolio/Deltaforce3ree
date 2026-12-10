@@ -1,0 +1,26 @@
+@reference "../../index.css";
+
+@layer components {
+  .process__steps {
+    @apply grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4;
+  }
+  .process-step {
+    @apply border-b border-line py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0;
+  }
+  .process-step__number {
+    @apply mb-10 block font-display text-7xl font-medium leading-none tracking-[-0.05em] text-ink transition-colors duration-200 sm:mb-16;
+  }
+  .process-step:hover .process-step__number {
+    @apply text-muted;
+  }
+  .process-step__title {
+    @apply mb-3 flex items-center gap-2.5 text-2xl font-medium tracking-tight;
+  }
+  .process-step__title::before {
+    content: '';
+    @apply h-2.5 w-2.5 bg-lime outline outline-1 outline-ink;
+  }
+  .process-step__text {
+    @apply max-w-xs text-sm leading-relaxed text-muted-strong;
+  }
+}

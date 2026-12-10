@@ -1,0 +1,11 @@
+@reference "../../index.css";
+
+@layer components {
+  .scroll-progress {
+    @apply fixed inset-x-0 top-0 z-[60] h-[3px];
+  }
+  .scroll-progress__bar {
+    @apply h-full origin-left bg-ink;
+    transform: scaleX(0);
+  }
+}

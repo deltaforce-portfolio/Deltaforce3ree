@@ -1,0 +1,16 @@
+@reference "../../index.css";
+
+@layer components {
+  .team__grid {
+    @apply grid border-l border-t border-line md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  /* Tablets (2 columns): a lone last card spans the full row, portrait beside its details,
+     instead of leaving an empty half-row */
+  .team__grid > .team-card:last-child:nth-child(odd) {
+    @apply md:max-lg:col-span-2 md:max-lg:grid md:max-lg:grid-cols-2;
+  }
+  .team__grid > .team-card:last-child:nth-child(odd) .team-card__media {
+    @apply md:max-lg:border-b-0 md:max-lg:border-r;
+  }
+}

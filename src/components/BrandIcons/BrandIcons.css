@@ -1,0 +1,18 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Square icon button for a social profile */
+  .social-link {
+    @apply grid h-10 w-10 place-items-center border border-line text-ink transition-colors duration-200;
+  }
+  .social-link:hover {
+    @apply border-ink bg-ink text-paper;
+  }
+  /* Variant for dark sections */
+  .social-link--dark {
+    @apply border-night-line text-night-text;
+  }
+  .social-link--dark:hover {
+    @apply border-lime bg-lime text-ink;
+  }
+}

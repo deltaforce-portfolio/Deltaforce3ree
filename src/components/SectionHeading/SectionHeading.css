@@ -1,0 +1,37 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Editorial header: small numbered label on the left, oversized title on the right */
+  .section-heading {
+    @apply mb-14 grid gap-6 sm:mb-20 lg:grid-cols-12 lg:gap-8;
+  }
+  .section-heading__label {
+    @apply flex items-start gap-3 lg:col-span-3 lg:pt-3;
+  }
+  .section-heading__index {
+    @apply text-ink;
+  }
+  .section-heading__main {
+    @apply lg:col-span-9;
+  }
+  .section-heading__title {
+    @apply max-w-5xl text-4xl font-medium leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-7xl;
+  }
+  .section-heading__lead {
+    @apply mt-6 max-w-2xl text-base leading-relaxed text-muted-strong sm:text-lg;
+  }
+
+  /* On dark sections */
+  .section-heading--dark .section-heading__label {
+    @apply text-night-muted;
+  }
+  .section-heading--dark .section-heading__index {
+    @apply text-lime;
+  }
+  .section-heading--dark .section-heading__title {
+    @apply text-night-text;
+  }
+  .section-heading--dark .section-heading__lead {
+    @apply text-night-muted;
+  }
+}

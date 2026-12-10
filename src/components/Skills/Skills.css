@@ -1,0 +1,39 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Table-like rows: group name | description | tools */
+  .skills__table {
+    @apply border-t border-ink;
+  }
+  .skill-row {
+    @apply grid gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-8;
+  }
+  .skill-row__head {
+    @apply flex items-baseline justify-between gap-4 lg:col-span-3 lg:block;
+  }
+  .skill-row__title {
+    @apply text-2xl font-medium tracking-tight;
+  }
+  .skill-row__count {
+    @apply lg:mt-2 lg:block;
+  }
+  .skill-row__desc {
+    @apply text-sm leading-relaxed text-muted-strong lg:col-span-3;
+  }
+  .skill-row__list {
+    @apply flex flex-wrap content-start gap-2 lg:col-span-6;
+  }
+
+  .skill-chip {
+    @apply flex items-center gap-2.5 border border-line bg-surface py-2 pl-2.5 pr-3.5 transition-colors duration-200;
+  }
+  .skill-chip:hover {
+    @apply border-ink bg-lime;
+  }
+  .skill-chip__icon {
+    @apply text-ink;
+  }
+  .skill-chip__name {
+    @apply font-mono text-[13px] text-ink;
+  }
+}

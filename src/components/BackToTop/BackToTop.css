@@ -1,0 +1,13 @@
+@reference "../../index.css";
+
+@layer components {
+  .back-to-top {
+    @apply fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center border border-ink bg-ink text-paper transition-[background-color,color,opacity,translate] duration-200;
+  }
+  .back-to-top:hover {
+    @apply bg-lime text-ink;
+  }
+  .back-to-top--hidden {
+    @apply pointer-events-none translate-y-3 opacity-0;
+  }
+}

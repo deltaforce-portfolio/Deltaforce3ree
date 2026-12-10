@@ -1,0 +1,47 @@
+@reference "../../index.css";
+
+@layer components {
+  .hero {
+    @apply relative flex min-h-[100svh] flex-col pt-24 pb-10 sm:pt-28;
+  }
+  .hero__inner {
+    @apply flex flex-1 flex-col;
+  }
+
+  /* Meta row: three small mono columns */
+  .hero__meta {
+    @apply grid gap-3 border-b border-line pb-5 sm:grid-cols-3 sm:gap-8;
+  }
+  .hero__meta-item {
+    @apply flex items-center gap-2;
+  }
+  .hero__meta-dot {
+    @apply h-2 w-2 shrink-0 bg-lime outline outline-1 outline-ink;
+  }
+
+  /* Oversized headline */
+  .hero__title {
+    @apply my-auto py-12 font-display font-medium leading-[0.9] tracking-[-0.05em];
+    font-size: clamp(3.1rem, 10.5vw, 10.5rem);
+  }
+  .hero__line {
+    @apply block;
+  }
+  .hero__line--indent {
+    @apply sm:pl-[12vw];
+  }
+
+  /* Bottom row: intro on the left, actions on the right */
+  .hero__bottom {
+    @apply grid items-end gap-8 border-t border-ink pt-6 lg:grid-cols-12;
+  }
+  .hero__subtitle {
+    @apply max-w-xl text-base leading-relaxed text-muted-strong sm:text-lg lg:col-span-6;
+  }
+  .hero__subtitle strong {
+    @apply font-semibold text-ink;
+  }
+  .hero__actions {
+    @apply flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end;
+  }
+}

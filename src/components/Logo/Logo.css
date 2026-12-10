@@ -1,0 +1,33 @@
+@reference "../../index.css";
+
+@layer components {
+  .logo {
+    @apply inline-flex items-center gap-2.5;
+  }
+  .logo__mark {
+    @apply grid h-7 w-7 place-items-center bg-ink transition-colors duration-200;
+  }
+  .logo__mark svg {
+    @apply h-4 w-4 fill-lime transition-colors duration-200;
+  }
+  .logo:hover .logo__mark {
+    @apply bg-lime;
+  }
+  .logo:hover .logo__mark svg {
+    @apply fill-ink;
+  }
+  .logo__text {
+    @apply font-display text-[15px] font-semibold tracking-[0.08em] text-ink;
+  }
+
+  /* On dark backgrounds */
+  .logo--dark .logo__mark {
+    @apply bg-lime;
+  }
+  .logo--dark .logo__mark svg {
+    @apply fill-ink;
+  }
+  .logo--dark .logo__text {
+    @apply text-night-text;
+  }
+}

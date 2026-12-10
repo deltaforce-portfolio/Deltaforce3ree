@@ -1,0 +1,78 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Cards share borders to form one ruled grid (see .team__grid) */
+  .team-card {
+    @apply flex flex-col border-b border-r border-line bg-paper transition-colors duration-200;
+  }
+  .team-card:hover {
+    @apply bg-surface;
+  }
+
+  /* Portrait */
+  .team-card__media {
+    @apply relative aspect-[4/5] overflow-hidden border-b border-line bg-[#dedbd1];
+  }
+  .team-card__photo {
+    @apply h-full w-full object-cover grayscale transition duration-500;
+  }
+  .team-card:hover .team-card__photo {
+    @apply grayscale-0;
+  }
+  /* Original photo, stacked over the character art and faded in by the toggle */
+  .team-card__original {
+    @apply pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500;
+  }
+  .team-card__original.is-visible {
+    @apply pointer-events-auto opacity-100;
+  }
+  .team-card__toggle {
+    @apply absolute bottom-3 left-3 inline-flex min-h-11 items-center gap-2 border border-ink bg-paper px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-colors sm:bottom-4 sm:left-4;
+  }
+  .team-card__toggle:hover {
+    @apply bg-lime;
+  }
+  .team-card__toggle:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+  .team-card__toggle[aria-pressed='true'] {
+    @apply bg-ink text-paper hover:bg-ink;
+  }
+
+  .team-card__initial {
+    @apply grid h-full w-full place-items-center font-display font-medium leading-none tracking-[-0.06em] text-ink;
+    font-size: clamp(8rem, 18vw, 14rem);
+  }
+  .team-card__media-label {
+    @apply absolute bottom-4 left-4;
+  }
+  .team-card__index {
+    @apply absolute right-4 top-4 bg-ink px-2 py-1 font-mono text-[11px] text-paper transition-colors;
+  }
+  .team-card:hover .team-card__index {
+    @apply bg-lime text-ink;
+  }
+
+  /* Body */
+  .team-card__body {
+    @apply flex flex-1 flex-col p-6 sm:p-7;
+  }
+  .team-card__name {
+    @apply text-4xl font-medium tracking-[-0.04em];
+  }
+  .team-card__role {
+    @apply mt-1 mb-5;
+  }
+  .team-card__intro {
+    @apply mb-6 text-sm leading-relaxed text-muted-strong;
+  }
+  .team-card__skills {
+    @apply mb-8 flex flex-wrap gap-1.5;
+  }
+  .team-card__links {
+    @apply mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-line pt-5;
+  }
+  .team-card__links .text-link:hover {
+    @apply bg-lime;
+  }
+}

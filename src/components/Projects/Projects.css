@@ -1,0 +1,7 @@
+@reference "../../index.css";
+
+@layer components {
+  .projects__list {
+    @apply flex flex-col gap-16 sm:gap-24;
+  }
+}

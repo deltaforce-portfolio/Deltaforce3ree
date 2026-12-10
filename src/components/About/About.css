@@ -1,0 +1,34 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Content sits under the heading's title column (offset by the 3-col label column).
+     Statement and code card sit side by side only from xl; on smaller laptops they stack. */
+  .about__body {
+    @apply grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8;
+  }
+  .about__statement {
+    @apply font-display text-2xl font-normal leading-snug tracking-tight text-ink sm:text-3xl lg:col-span-9 lg:col-start-4 xl:col-span-4;
+  }
+  .about__code {
+    @apply lg:col-span-9 lg:col-start-4 lg:max-w-2xl xl:col-span-5 xl:col-start-auto xl:max-w-none;
+  }
+
+  .about__values {
+    @apply mt-16 grid border-t border-ink sm:grid-cols-2 lg:col-span-9 lg:col-start-4 xl:grid-cols-4;
+  }
+  .value-item {
+    @apply border-b border-line py-7 sm:pr-6 xl:border-b-0 xl:border-r xl:px-6 xl:first:pl-0 xl:last:border-r-0;
+  }
+  .value-item__head {
+    @apply mb-6 flex items-center justify-between;
+  }
+  .value-item__icon {
+    @apply text-ink;
+  }
+  .value-item__title {
+    @apply mb-2 text-xl font-medium tracking-tight;
+  }
+  .value-item__text {
+    @apply text-sm leading-relaxed text-muted-strong;
+  }
+}

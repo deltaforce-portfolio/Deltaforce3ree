@@ -1,0 +1,61 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Asymmetric row: wide screenshot + narrow details, alternating sides */
+  .project-card {
+    @apply grid gap-6 lg:grid-cols-12 lg:gap-8;
+  }
+  .project-card__media {
+    @apply relative block aspect-[16/10] overflow-hidden border border-ink bg-surface lg:col-span-8;
+  }
+  .project-card--flip .project-card__media {
+    @apply lg:order-last lg:col-start-5;
+  }
+  .project-card__image {
+    @apply h-full w-full object-cover object-top transition-transform duration-700;
+  }
+  .project-card__media:hover .project-card__image {
+    @apply scale-[1.02];
+  }
+
+  /* Honest placeholder until a real screenshot is added */
+  .project-card__placeholder {
+    @apply grid h-full w-full place-items-center;
+    background-image:
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .project-card__placeholder-label {
+    @apply border border-ink bg-paper px-3 py-2 text-center font-mono text-xs uppercase tracking-wider text-ink;
+  }
+  .project-card__category {
+    @apply absolute left-0 top-0 bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-paper;
+  }
+
+  /* Details */
+  .project-card__body {
+    @apply flex flex-col lg:col-span-4;
+  }
+  .project-card--flip .project-card__body {
+    @apply lg:col-start-1 lg:row-start-1;
+  }
+  .project-card__index {
+    @apply font-display text-7xl font-medium leading-none tracking-[-0.05em] text-line sm:text-8xl;
+  }
+  .project-card__title {
+    @apply mt-4 text-3xl font-medium tracking-[-0.03em] sm:text-4xl;
+  }
+  .project-card__desc {
+    @apply mt-4 text-base leading-relaxed text-muted-strong;
+  }
+  .project-card__tech {
+    @apply mt-6 flex flex-wrap gap-1.5;
+  }
+  .project-card__actions {
+    @apply mt-8 flex flex-wrap items-center gap-5 border-t border-line pt-6 lg:mt-auto;
+  }
+  .project-card__actions .text-link:hover {
+    @apply bg-lime;
+  }
+}

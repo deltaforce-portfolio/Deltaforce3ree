@@ -1,0 +1,7 @@
+@reference "../../index.css";
+
+@layer components {
+  .binary-portrait {
+    @apply block h-full w-full touch-pan-y;
+  }
+}

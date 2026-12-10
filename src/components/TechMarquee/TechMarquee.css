@@ -1,0 +1,35 @@
+@reference "../../index.css";
+
+@layer components {
+  .marquee {
+    @apply relative overflow-hidden bg-night py-5 text-night-text;
+  }
+  .marquee__track {
+    @apply flex w-max items-center gap-10;
+    animation: marquee-scroll 50s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__item {
+    @apply flex items-center gap-10 whitespace-nowrap font-display text-2xl font-medium tracking-tight sm:text-3xl;
+  }
+  .marquee__sep {
+    @apply h-2.5 w-2.5 bg-lime;
+  }
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+}

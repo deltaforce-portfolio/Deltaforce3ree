@@ -1,0 +1,65 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Dark section — flows into the dark footer */
+  .contact {
+    @apply border-t-0 bg-night text-night-text;
+  }
+  .contact__grid {
+    @apply grid gap-14 lg:grid-cols-12 lg:gap-8;
+  }
+  .contact__aside {
+    @apply lg:col-span-3;
+  }
+  .contact__label {
+    @apply mb-4 font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
+  }
+  .contact__open-list {
+    @apply mb-12 border-t border-night-line;
+  }
+  .contact__open-item {
+    @apply flex items-center gap-3 border-b border-night-line py-3 text-sm text-night-text;
+  }
+  .contact__open-item::before {
+    content: '';
+    @apply h-2 w-2 shrink-0 bg-lime;
+  }
+  .contact__socials {
+    @apply flex gap-2;
+  }
+
+  /* Form */
+  .contact-form {
+    @apply grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:col-start-5;
+  }
+  .contact-form__field--wide {
+    @apply sm:col-span-2;
+  }
+  .contact-form__label {
+    @apply mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
+  }
+  .field {
+    @apply w-full border-0 border-b border-night-line bg-transparent px-0 py-3 font-display text-xl text-night-text transition-colors placeholder:text-[#6b6a63] sm:text-2xl;
+  }
+  .field:focus {
+    @apply border-lime outline-none;
+  }
+  .field--invalid {
+    @apply border-[#ff8a7a];
+  }
+  .contact-form__error {
+    @apply mt-2 font-mono text-xs text-[#ff8a7a];
+  }
+  .contact-form__footer {
+    @apply flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center;
+  }
+  .contact-form__status {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider;
+  }
+  .contact-form__status--ok {
+    @apply text-lime;
+  }
+  .contact-form__status--error {
+    @apply text-[#ff8a7a];
+  }
+}

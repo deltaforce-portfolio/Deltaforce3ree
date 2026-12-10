@@ -1,0 +1,45 @@
+@reference "../../index.css";
+
+@layer components {
+  .footer {
+    @apply overflow-hidden bg-night pt-16 text-night-text;
+  }
+  .footer__top {
+    @apply grid gap-12 border-t border-night-line pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8;
+  }
+  .footer__intro {
+    @apply lg:col-span-4;
+  }
+  .footer__tagline {
+    @apply mt-5 max-w-xs text-sm leading-relaxed text-night-muted;
+  }
+  .footer__socials {
+    @apply mt-6 flex gap-2;
+  }
+  .footer__heading {
+    @apply mb-5 font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
+  }
+  .footer__list {
+    @apply space-y-2.5;
+  }
+  .footer__link {
+    @apply inline-flex items-center gap-1.5 text-sm text-night-text transition-colors;
+  }
+  .footer__link:hover {
+    @apply bg-lime text-ink;
+  }
+
+  /* Oversized wordmark sign-off */
+  .footer__wordmark {
+    @apply mt-20 select-none whitespace-nowrap font-display font-medium leading-[0.8] tracking-[-0.06em] text-night-text;
+    /* Scales with the screen so the whole word always fits, from small phones to wide desktops */
+    font-size: min(11.6vw, 13.5rem);
+  }
+  .footer__wordmark-accent {
+    @apply text-lime;
+  }
+
+  .footer__bottom {
+    @apply flex flex-col justify-between gap-3 border-t border-night-line py-6 font-mono text-xs uppercase tracking-wider text-night-muted sm:flex-row;
+  }
+}

@@ -1,0 +1,57 @@
+@reference "../../index.css";
+
+@layer components {
+  .navbar {
+    @apply fixed inset-x-0 top-0 z-50 border-b border-transparent bg-paper/0 transition-colors duration-300;
+  }
+  .navbar--solid {
+    @apply border-line bg-paper/95 backdrop-blur-sm;
+  }
+  .navbar__inner {
+    @apply flex h-16 items-center justify-between sm:h-[4.5rem];
+  }
+  .navbar__links {
+    @apply hidden items-center gap-7 md:flex;
+  }
+  .navbar__link {
+    @apply relative flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-strong transition-colors;
+  }
+  .navbar__link:hover,
+  .navbar__link--active {
+    @apply text-ink;
+  }
+  /* Small lime square marks the section in view */
+  .navbar__indicator {
+    @apply h-1.5 w-1.5 bg-ink;
+  }
+  .navbar__link--active .navbar__indicator {
+    @apply bg-lime outline outline-1 outline-ink;
+  }
+  .navbar__cta {
+    @apply hidden md:inline-flex;
+    @apply px-4 py-2.5;
+  }
+  .navbar__toggle {
+    @apply grid h-10 w-10 place-items-center border border-ink text-ink md:hidden;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    @apply invisible max-h-0 overflow-hidden border-line bg-paper opacity-0 transition-[max-height,opacity] duration-300 md:hidden;
+  }
+  .mobile-menu--open {
+    @apply visible max-h-[28rem] border-b opacity-100;
+  }
+  .mobile-menu__list {
+    @apply flex flex-col pb-4;
+  }
+  .mobile-menu__link {
+    @apply flex items-center justify-between border-t border-line py-4 font-display text-2xl font-medium text-ink;
+  }
+  .mobile-menu__index {
+    @apply font-mono text-xs text-muted;
+  }
+  .mobile-menu__link--active {
+    @apply underline decoration-lime decoration-4 underline-offset-4;
+  }
+}
