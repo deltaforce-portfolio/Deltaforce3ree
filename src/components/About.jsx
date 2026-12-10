@@ -15,7 +15,7 @@ const values = [
   },
   {
     icon: Puzzle,
-    title: 'Problem-Solving',
+    title: 'Problem Solving',
     text: 'We break big challenges into clear, solvable pieces — then solve them.',
   },
   {
