@@ -13,9 +13,8 @@ export const site = {
   name: 'DELTAFORCE3REE',
   shortName: 'Deltaforce3ree',
   year: 2026,
-  // Optional: a form backend URL (e.g. Formspree "https://formspree.io/f/xxxx").
-  // Leave empty and the form will validate + show a confirmation without sending.
-  formEndpoint: '',
+  // Team inbox: shown in the Contact section; every email link on the site opens a message to it.
+  email: 'deltaforce3ree@gmail.com',
 };
 
 export const navLinks = [

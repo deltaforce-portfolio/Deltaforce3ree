@@ -47,6 +47,11 @@ shading, thin marks (`~ : - .`) for light areas. A higher `PHOTO_GAMMA` puts hea
 `PHOTO_CONTRAST` sets the brightness range used. Keep `GLYPH_RAMP` in sync with `BinaryPortrait.jsx`. If a face sits off-centre or too
 small, adjust `PHOTO_FRAMING` in the script; `GRID_COLS` sets how fine the grid is.
 
+## Contact section
+A compact panel, no form: visitors email the team inbox directly. The address is `site.email` in
+`src/data/content.js` (currently **deltaforce3ree@gmail.com**), shown with **Email us** and
+**Copy email** buttons plus the social links.
+
 ## Deploying (GitHub Pages)
 The site is published to **https://deltaforce-portfolio.github.io/Deltaforce3ree/** by
 `.github/workflows/deploy.yml`, which runs `npm run build` and uploads `dist/` on every push to `main`.

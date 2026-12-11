@@ -1,65 +1,55 @@
 @reference "../../index.css";
 
 @layer components {
-  /* Dark section — flows into the dark footer */
+  /* Compact dark section — flows into the dark footer */
   .contact {
-    @apply border-t-0 bg-night text-night-text;
+    @apply border-t-0 bg-night py-16 text-night-text sm:py-20;
   }
   .contact__grid {
-    @apply grid gap-14 lg:grid-cols-12 lg:gap-8;
-  }
-  .contact__aside {
-    @apply lg:col-span-3;
-  }
-  .contact__label {
-    @apply mb-4 font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
-  }
-  .contact__open-list {
-    @apply mb-12 border-t border-night-line;
-  }
-  .contact__open-item {
-    @apply flex items-center gap-3 border-b border-night-line py-3 text-sm text-night-text;
-  }
-  .contact__open-item::before {
-    content: '';
-    @apply h-2 w-2 shrink-0 bg-lime;
-  }
-  .contact__socials {
-    @apply flex gap-2;
+    @apply grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8;
   }
 
-  /* Form */
-  .contact-form {
-    @apply grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-8 lg:col-start-5;
+  /* Left: heading */
+  .contact__intro {
+    @apply lg:col-span-5;
   }
-  .contact-form__field--wide {
-    @apply sm:col-span-2;
+  .contact__eyebrow {
+    @apply mb-5 text-night-muted;
   }
-  .contact-form__label {
-    @apply mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
+  .contact__title {
+    @apply text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-night-text sm:text-5xl;
   }
-  .field {
-    @apply w-full border-0 border-b border-night-line bg-transparent px-0 py-3 font-display text-xl text-night-text transition-colors placeholder:text-[#8a897f] sm:text-2xl;
+  .contact__lead {
+    @apply mt-4 max-w-md text-base leading-relaxed text-night-muted;
   }
-  .field:focus {
-    @apply border-lime outline-none;
+
+  /* Right: email + actions */
+  .contact__main {
+    @apply lg:col-span-6 lg:col-start-7;
+    container-type: inline-size; /* lets the email address size itself to this column */
   }
-  .field--invalid {
-    @apply border-[#ff8a7a];
+  .contact__mail {
+    @apply flex items-start justify-between gap-4 border-b border-night-line pb-5 font-display font-medium tracking-[-0.03em] text-night-text transition-colors hover:border-lime hover:text-lime;
+    /* ~24 characters + arrow fit on one line at any column width */
+    font-size: clamp(1.15rem, 6.3cqi, 3rem);
+    line-height: 1.05;
   }
-  .contact-form__error {
-    @apply mt-2 font-mono text-xs text-[#ff8a7a];
+  .contact__mail-text {
+    @apply min-w-0;
   }
-  .contact-form__footer {
-    @apply flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center;
+  .contact__mail-arrow {
+    @apply mt-1 h-[0.8em] w-[0.8em] shrink-0 transition-transform duration-200;
   }
-  .contact-form__status {
-    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider;
+  .contact__mail:hover .contact__mail-arrow {
+    @apply -translate-y-1 translate-x-1;
   }
-  .contact-form__status--ok {
-    @apply text-lime;
+  .contact__actions {
+    @apply mt-6 flex flex-wrap items-center gap-3;
   }
-  .contact-form__status--error {
-    @apply text-[#ff8a7a];
+  .contact__copy {
+    @apply btn border-night-line text-night-text hover:border-night-text;
+  }
+  .contact__socials {
+    @apply flex gap-2 sm:ml-auto;
   }
 }
