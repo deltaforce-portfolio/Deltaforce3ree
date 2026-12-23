@@ -1,7 +1,7 @@
-import Navbar from './components/Navbar/Navbar.jsx';
-import ScrollProgress from './components/ScrollProgress/ScrollProgress.jsx';
+import { useState } from 'react';
+import Nav from './components/Nav/Nav.jsx';
+import Lights from './components/Lights/Lights.jsx';
 import Hero from './components/Hero/Hero.jsx';
-import TechMarquee from './components/TechMarquee/TechMarquee.jsx';
 import About from './components/About/About.jsx';
 import Services from './components/Services/Services.jsx';
 import Team from './components/Team/Team.jsx';
@@ -13,16 +13,17 @@ import Contact from './components/Contact/Contact.jsx';
 import Footer from './components/Footer/Footer.jsx';
 
 export default function App() {
+  const [off, setOff] = useState(null); // id of the person whose light is switched off, if any
+  const toggle = (id) => setOff((now) => (now === id ? null : id));
+
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <ScrollProgress />
-      <Navbar />
+      <Nav />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <TechMarquee />
+        <Hero off={off} onToggle={toggle} />
         <About />
         <Services />
         <Team />
@@ -33,6 +34,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Lights off={off} onToggle={toggle} />
     </>
   );
 }

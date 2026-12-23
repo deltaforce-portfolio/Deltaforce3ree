@@ -2,44 +2,146 @@
 
 @layer components {
   .footer {
-    @apply overflow-hidden bg-night pt-16 text-night-text;
+    --side: min(50vw, 40rem); /* of each corner */
+    position: relative;
+    overflow: clip;
+    background: var(--color-ink);
+    color: #fff;
   }
   .footer__top {
-    @apply grid gap-12 border-t border-night-line pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8;
+    display: grid;
+    gap: 2rem 4rem;
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
   }
-  .footer__intro {
-    @apply lg:col-span-4;
+  .footer__fact {
+    max-width: 21rem;
+    font-size: 1.1875rem;
+    line-height: 1.45;
   }
-  .footer__tagline {
-    @apply mt-5 max-w-xs text-sm leading-relaxed text-night-muted;
+  .footer__links {
+    display: flex;
+    max-width: 24rem;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
   }
-  .footer__socials {
-    @apply mt-6 flex gap-2;
+  .footer__links a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
   }
-  .footer__heading {
-    @apply mb-5 font-mono text-xs uppercase tracking-[0.14em] text-night-muted;
-  }
-  .footer__list {
-    @apply space-y-2.5;
-  }
-  .footer__link {
-    @apply inline-flex items-center gap-1.5 text-sm text-night-text transition-colors;
-  }
-  .footer__link:hover {
-    @apply bg-lime text-ink;
-  }
-
-  /* Oversized wordmark sign-off */
-  .footer__wordmark {
-    @apply mt-20 select-none whitespace-nowrap font-display font-medium leading-[0.8] tracking-[-0.06em] text-night-text;
-    /* Scales with the screen so the whole word always fits, from small phones to wide desktops */
-    font-size: min(11.6vw, 13.5rem);
-  }
-  .footer__wordmark-accent {
-    @apply text-lime;
+  .footer__links a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
   }
 
-  .footer__bottom {
-    @apply flex flex-col justify-between gap-3 border-t border-night-line py-6 font-mono text-xs uppercase tracking-wider text-night-muted sm:flex-row;
+  /* Two corners stand on the bottom edge; the third hangs between them */
+  .corners {
+    position: relative;
+    width: calc(var(--side) * 2);
+    height: calc(var(--side) * 0.866);
+    margin-inline: auto;
+    perspective: calc(var(--side) * 5);
+  }
+  .corner {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    width: var(--side);
+    height: 100%;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: calc(var(--side) * 0.07);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    color: var(--color-ink);
+    text-align: center;
+  }
+  .corner--praveen {
+    left: 0;
+    background: var(--color-red);
+  }
+  .corner--hemanth {
+    left: 25%;
+    align-items: flex-start;
+    padding-block: calc(var(--side) * 0.07) 0;
+    background: var(--color-green);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0;
+    transition: transform 1.4s 0.2s cubic-bezier(0.6, 0, 0.25, 1);
+  }
+  .corner--navaneeth {
+    right: 0;
+    background: var(--color-blue);
+    color: #fff;
+  }
+  /* Before it is seen the third corner is still the tip of the triangle, standing on the other two */
+  @media (scripting: enabled) {
+    .corners:not([data-folded]) .corner--hemanth {
+      transform: rotateX(180deg);
+    }
+    .corner--hemanth > div {
+      opacity: 0;
+      transition: opacity 0.4s 1.1s;
+    }
+    .corners[data-folded] .corner--hemanth > div {
+      opacity: 1;
+    }
+  }
+  .corner h2 {
+    font-size: max(0.8rem, var(--side) * 0.085);
+    font-stretch: 100%;
+    line-height: 1.1;
+  }
+  .corner ul {
+    display: flex;
+    justify-content: center;
+  }
+  .corner a {
+    display: grid;
+    width: min(2.4rem, var(--side) * 0.22);
+    height: 2.75rem;
+    place-items: center;
+  }
+  .corner a:focus-visible {
+    outline-offset: -4px;
+  }
+  .corner__label {
+    @apply sr-only;
+  }
+  @media (width >= 60rem) {
+    .footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__top nav {
+      justify-self: end;
+    }
+    .corner a {
+      display: inline-flex;
+      width: auto;
+      align-items: center;
+      gap: 0.5rem;
+      padding-inline: 0.6rem;
+      font-weight: 600;
+    }
+    .corner a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+    .corner__label {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip-path: none;
+      white-space: normal;
+    }
+  }
+
+  .footer__legal {
+    padding: 1.1rem var(--gutter);
+    border-top: 6px solid #fff;
+    font-size: 0.9375rem;
+    text-align: center;
   }
 }

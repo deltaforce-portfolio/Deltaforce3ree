@@ -1,18 +1,46 @@
 @reference "../../index.css";
 
 @layer components {
-  /* Lime with an ink border, so it stands out on both the paper and the dark sections */
+  /* A green corner with an ink edge, so it shows up on every section colour, green included */
   .whatsapp-button {
-    @apply fixed bottom-6 right-6 z-40 inline-flex h-12 min-w-12 items-center justify-center gap-2.5 border border-ink bg-lime text-ink transition-[background-color,color,opacity,translate] duration-200 lg:px-4;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    width: 6.5rem;
+    height: 6.5rem;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.95rem;
+    background: linear-gradient(135deg, var(--color-ink) calc(50% + 6px), var(--color-green) 0);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    color: var(--color-ink);
+    transform-origin: 100% 100%;
+    transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
   }
   .whatsapp-button:hover {
-    @apply bg-ink text-lime;
+    scale: 1.18;
   }
-  .whatsapp-button--hidden {
-    @apply pointer-events-none translate-y-3 opacity-0;
+  .whatsapp-button:focus-visible {
+    background: #fff;
   }
-  /* Icon only on phones and tablets */
-  .whatsapp-button__text {
-    @apply hidden font-mono text-[13px] font-medium uppercase tracking-wider lg:inline;
+  .whatsapp-button[data-hidden] {
+    pointer-events: none;
+    scale: 0;
+  }
+  @media (width < 40rem) {
+    .whatsapp-button {
+      width: 5.25rem;
+      height: 5.25rem;
+      padding: 0.65rem;
+    }
+  }
+  .whatsapp-button {
+    @variant short {
+      width: 5rem;
+      height: 5rem;
+      padding: 0.6rem;
+    }
   }
 }

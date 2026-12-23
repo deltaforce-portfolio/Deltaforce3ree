@@ -9,56 +9,53 @@
     <title>Deltaforce3ree link preview</title>
     <style>
       @font-face {
-        font-family: 'Space Grotesk';
-        font-weight: 300 700;
-        src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2');
+        font-family: 'Anybody';
+        font-weight: 100 900;
+        font-stretch: 50% 150%;
+        src: url('../node_modules/@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2');
       }
       body {
+        position: relative;
         box-sizing: border-box;
         width: 1200px;
         height: 630px;
         margin: 0;
-        padding: 64px 72px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        background: #e9e7df;
-        color: #171717;
-        font-family: 'Space Grotesk', sans-serif;
+        padding: 56px 60px;
+        overflow: hidden;
+        background: #fff;
+        color: #0c0c16;
+        font-family: 'Anybody', sans-serif;
+        font-stretch: 112%;
+        font-weight: 850;
+        letter-spacing: -0.02em;
       }
       .brand {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        font-size: 28px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-      }
-      svg {
-        width: 52px;
+        display: inline-block;
+        padding: 16px 22px;
+        background: #0c0c16;
+        color: #fff;
+        font-size: 30px;
       }
       h1 {
+        position: absolute;
+        left: 60px;
+        bottom: 60px;
         margin: 0;
-        font-size: 112px;
-        font-weight: 500;
-        line-height: 0.95;
-        letter-spacing: -0.05em;
-        white-space: nowrap;
+        font: inherit;
+        font-size: 76px;
+        line-height: 1;
       }
-      .highlight {
-        padding: 0 0.08em;
-        background: linear-gradient(#d6ff3f, #d6ff3f) 0 60% / 100% 0.8em no-repeat;
+      img {
+        position: absolute;
+        right: -150px;
+        top: -8px;
+        width: 640px;
       }
     </style>
   </head>
   <body>
-    <div class="brand">
-      <svg viewBox="0 0 64 64">
-        <rect width="64" height="64" fill="#171717" />
-        <path d="M32 14 51 48H13Z" fill="#d6ff3f" />
-      </svg>
-      DELTAFORCE3REE
-    </div>
-    <h1>Three Minds.<br />One Vision.<br />Infinite <span class="highlight">Possibilities.</span></h1>
+    <img src="../public/favicon.svg" alt="" />
+    <div class="brand">Deltaforce3ree</div>
+    <h1>Three minds.<br />One vision.<br />Infinite<br />possibilities.</h1>
   </body>
 </html>

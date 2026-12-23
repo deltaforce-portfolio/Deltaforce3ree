@@ -1,39 +1,132 @@
 @reference "../../index.css";
 
 @layer components {
-  /* Table-like rows: group name | description | tools */
-  .skills__table {
-    @apply border-t border-ink;
+  .skills {
+    background: var(--color-blue);
+    color: #fff;
+    overflow: clip;
   }
-  .skill-row {
-    @apply grid gap-4 border-b border-line py-8 lg:grid-cols-12 lg:gap-8;
+  .skills__head {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
   }
-  .skill-row__head {
-    @apply flex items-baseline justify-between gap-4 lg:col-span-3 lg:block;
-  }
-  .skill-row__title {
-    @apply text-2xl font-medium tracking-tight;
-  }
-  .skill-row__count {
-    @apply lg:mt-2 lg:block;
-  }
-  .skill-row__desc {
-    @apply text-sm leading-relaxed text-muted-strong lg:col-span-3;
-  }
-  .skill-row__list {
-    @apply flex flex-wrap content-start gap-2 lg:col-span-6;
+  @media (width >= 60rem) {
+    .skills__head {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: end;
+    }
   }
 
-  .skill-chip {
-    @apply flex items-center gap-2.5 border border-line bg-surface py-2 pl-2.5 pr-3.5 transition-colors duration-200;
+  .bridge {
+    container-type: inline-size;
+    position: relative;
+    width: min(100%, 88rem);
+    margin: clamp(2rem, 5vw, 4rem) auto 0;
   }
-  .skill-chip:hover {
-    @apply border-ink bg-lime;
+  .bridge svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
   }
-  .skill-chip__icon {
-    @apply text-ink;
+  .bridge__bank {
+    fill: var(--color-ink);
   }
-  .skill-chip__name {
-    @apply font-mono text-[13px] text-ink;
+  .bridge circle {
+    fill: var(--color-ink);
+    stroke: #fff;
+    stroke-width: 9;
+  }
+  .bridge text {
+    fill: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-stretch: 88%;
+    font-weight: 750;
+    text-anchor: middle;
+  }
+  .bridge__click path {
+    fill: var(--color-red);
+    stroke: var(--color-ink);
+    stroke-width: 8;
+  }
+  .bridge__click .bridge__cursor {
+    fill: #fff;
+    stroke: none;
+  }
+  /* A normal slider, invisible, laid over the floor of the bridge: works by touch, mouse and keyboard.
+     Its thumb is as wide as the drawn click, so both stay together from end to end. */
+  .bridge input {
+    --thumb: 7.7cqw;
+    position: absolute;
+    left: calc(62 / 1144 * 100% - var(--thumb) / 2);
+    width: calc(1020 / 1144 * 100% + var(--thumb));
+    bottom: 8%;
+    height: max(40%, 2.75rem);
+    margin: 0;
+    appearance: none;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .bridge input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: 2.75rem;
+  }
+  .bridge input::-moz-range-thumb {
+    width: var(--thumb);
+    height: 2.75rem;
+    border: 0;
+  }
+  .bridge:has(input:focus-visible) .bridge__click path:first-child {
+    stroke: #fff;
+  }
+  .bridge__ends {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    margin-top: clamp(1.75rem, 5vw, 4.25rem);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .skills__groups {
+    display: grid;
+    gap: 2.25rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .skills__groups h3 {
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+  .skills__groups p {
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+  .skills__names {
+    color: var(--color-yellow);
+    font-weight: 600;
+  }
+
+  /* On phones the drawing is small, so its words are set larger to stay readable */
+  @media (width < 48rem) {
+    .bridge text {
+      font-size: 37px;
+      font-stretch: 62%;
+    }
+    .bridge__ends {
+      grid-template-columns: 1fr 1fr;
+      text-align: left;
+    }
+    .bridge__ends span:nth-child(2) {
+      order: 1;
+      grid-column: 1 / -1;
+      min-height: 3em; /* two lines, so the page keeps still while the names change */
+    }
+    .bridge__ends span:nth-child(3) {
+      text-align: right;
+    }
   }
 }

@@ -2,9 +2,28 @@
 
 React + Vite + Tailwind CSS v4 + Lucide icons.
 
-**Design system** (see `src/index.css`): Experimental + Premium Minimal — paper background `#E9E7DF`, ink `#171717`,
-one accent `#D6FF3F`, Space Grotesk / Inter / IBM Plex Mono, thin borders, rectangular buttons, no gradients or heavy shadows.
-Use `.highlight` for the lime marker, `.label` for mono labels, `.btn-primary` / `.btn-ghost` / `.btn-lime` for buttons.
+## The idea: three lights
+A screen makes every colour from three lights: red, green and blue. Here they are the three of us (Praveen red,
+Hemanth green, Navaneeth blue), and every other colour on the site is two of them added together. Each section
+shows something true about threes or triangles that also says something about the team:
+
+| Section | What it shows | Where |
+| --- | --- | --- |
+| Hero | Three lamps cast three coloured shadows. Drag a lamp, or click it to switch that person off for the whole site | `Hero/`, `Lights/` |
+| Menu | The nine sections are the nine cells of a triangle, which fills up as you scroll | `Nav/` |
+| About | A square gives way when pushed, a triangle holds | `About/` |
+| Services | Four pieces make a triangle, and the same four make a square (Dudeney, 1907) | `Services/dissection.js` |
+| Team | One pixel seen up close: a red, a green and a blue strip | `Team/` |
+| Projects | A billboard of three-sided slats, one side per project | `Projects/` |
+| Process | Rounded triangles roll without bumping what rides on them | `Process/reuleaux.js` |
+| Skills | A bridge of triangles. Each beam shows the force it really carries | `Skills/truss.js` |
+| FAQ | A folded paper hexagon that turns inside out | `Faq/flexagon.js` |
+| Contact | Your message, shone from three lamps that meet when nothing is missing | `EnquiryForm/` |
+| Footer | The three corners of a triangle always make a straight line | `Footer/` |
+
+Colours, fonts (Anybody, Onest, IBM Plex Mono) and the shared classes `.wrap`, `.section`, `.title`, `.lead`,
+`.btn` and `.link` are in `src/index.css`. The style is flat colour and square corners. Visitors who ask
+their device for less motion get still versions.
 
 ```bash
 npm install
@@ -18,14 +37,18 @@ npm run lint     # ESLint (also runs in CI)
 All text, links, team details, projects and skills live in **`src/data/content.js`**.
 Navaneeth's intro is still a stand-in — replace it with one they've written.
 
-- **Photos:** add images to `public/` (e.g. `public/team/praveen.webp`) and set `image: '/team/praveen.webp'`. Use WebP/AVIF: portraits at 4:5 (about 800×1000; they show in greyscale and turn colour on hover) and real project screenshots at 1280×800.
+- **How many:** some drawings need a fixed number of things: 9 menu links, 4 services, 3 projects, 4 process steps
+  and 6 questions. Change the words freely, but keep the number (extra questions still show in the list). The
+  bridge takes any number of skills (`bridge`, from the screen to the data).
+- **Photos:** team photos and portraits are explained below. Billboard pictures are 1600×1000 WebP files in
+  `public/projects/`, made with `scripts/posters.html`; the steps are at the top of that file.
 - **Links:** replace the `'#'` values. Real URLs automatically open in a new tab; links left as `'#'` or `''`
   (team socials, a project's `link` / `code`) are not shown.
 - **Page title, description and link previews:** in `index.html`. The preview image is `public/og-image.png`;
   edit `scripts/og-image.html` and re-export it with the command at the top of that file.
 
 ## Team portraits (0/1 art)
-The team cards show animated portraits made of 0s and 1s. They start as all 0s, reveal top-to-bottom when
+The team section shows animated portraits made of 0s and 1s. They start as all 0s, reveal top-to-bottom when
 scrolled into view, and the digits move away from the cursor. The art is generated with Pillow:
 
 ```bash
@@ -35,8 +58,8 @@ python scripts/member_art.py --photo hemanth=photos/hemanth.webp # turn a real p
 ```
 
 This writes `src/data/memberArt.json` (used by `<BinaryPortrait>`), static `public/team/<name>.webp` previews
-and, for members with a photo, `public/team/<name>-photo.webp` (an optimised copy shown by the card's
-"View photo" toggle). Keep the original photos in `photos/`, outside `public/`, so they aren't shipped.
+and, for members with a photo, `public/team/<name>-photo.webp` (an optimised copy shown by the
+"View photo" button). Keep the original photos in `photos/`, outside `public/`, so they aren't shipped.
 Each run regenerates all three members, so pass `--photo` for everyone who has one. Update `imageAlt`
 in `content.js` to describe the image. Current portraits:
 
@@ -55,16 +78,14 @@ small, adjust `PHOTO_FRAMING` in the script; `GRID_COLS` sets how fine the grid 
 - The enquiry form writes the client's answers into a WhatsApp message or an email, which they send from
   their own app. The site itself sends and stores nothing, so there is no form service to set up. The message
   wording is in `src/utils/enquiry.js`; the budget and timeline choices are `enquiryOptions` in `content.js`.
-- The floating WhatsApp button is on every screen except the Contact section, which has its own.
+- The WhatsApp button in the corner is on every screen except the Contact section, which has its own. It also
+  steps aside while it would cover other buttons (`src/hooks/useCovering.js`).
 
 ## FAQ
-Questions and answers are `faqs` in `src/data/content.js`.
+Questions and answers are `faqs` in `src/data/content.js`. `short` is the word printed on the paper.
 
-## Hero artwork
-The triangle is written in code, one language per member: Python (Praveen), React (Hemanth), HTML and CSS
-(Navaneeth). The snippets and shades are `FACES` in `src/components/DeltaArt/deltaCode.js`; whole snippets are
-packed into each row. It is drawn on the same animated canvas as the team portraits. `COLS` / `ROWS` in
-`DeltaArt.jsx` set the size of the characters.
+## Icons
+The logo is drawn in `public/favicon.svg`. `python scripts/favicons.py` makes the other sizes from the same shapes.
 
 ## Deploying (GitHub Pages)
 The site is published to **https://deltaforce-portfolio.github.io/Deltaforce3ree/** by
@@ -99,19 +120,25 @@ otherwise the browser blocks it. The dev server doesn't apply the policy, so che
 ```
 src/
   data/content.js          ← all editable content
+  data/memberArt.json      ← the team portraits (generated)
+  index.css                ← global: colours, fonts, base styles, shared classes
   fonts.css                ← self-hosted fonts
-  hooks/useReveal.js       ← subtle scroll-reveal (IntersectionObserver)
+  hooks/useSeen.js         ← true once an element has been on screen
+  hooks/useCovering.js     ← lets the WhatsApp button step aside
+  utils/motion.js          ← animation helper that respects "reduce motion"
+  utils/enquiry.js         ← wording of the WhatsApp and email messages
   utils/links.js           ← placeholder-link check, new-tab attributes
   components/
-    Navbar/
-      Navbar.jsx           ← markup + behaviour
-      Navbar.css           ← styles for this component only
-    Hero/ About/ Team/ ... ← every component follows the same pattern
-  index.css                ← global: theme tokens, base styles, shared utilities
+    Nav/
+      Nav.jsx              ← markup + behaviour
+      Nav.css              ← styles for this component only
+    Skills/
+      truss.js             ← the maths behind a drawing sits next to it
+    ...                    ← every component follows the same pattern
 ```
 
 ### Component CSS
-Each component imports its own stylesheet (`import './Navbar.css'`). Component CSS files start with
+Each component imports its own stylesheet (`import './Nav.css'`). Component CSS files start with
 `@reference "../../index.css";` so they can use Tailwind's `@apply` with the project's colours and fonts,
 and wrap their rules in `@layer components` so one-off utility classes in the JSX can still override them.
 Keep `import './index.css'` first in `main.jsx` — it defines the layer order the component styles rely on.

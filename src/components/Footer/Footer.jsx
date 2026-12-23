@@ -1,81 +1,69 @@
-import { ArrowUpRight } from 'lucide-react';
-import Logo from '../Logo/Logo.jsx';
-import BackToTop from '../BackToTop/BackToTop.jsx';
+import { useRef } from 'react';
+import { Globe } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../BrandIcons/BrandIcons.jsx';
 import WhatsappButton from '../WhatsappButton/WhatsappButton.jsx';
-import { SocialLinks } from '../BrandIcons/BrandIcons.jsx';
-import { navLinks, site, team, teamSocials } from '../../data/content.js';
+import useSeen from '../../hooks/useSeen.js';
+import { navLinks, site, team } from '../../data/content.js';
 import { isRealUrl, newTabProps } from '../../utils/links.js';
 import './Footer.css';
 
+const PROFILES = [
+  ['portfolio', 'Portfolio', <Globe key="icon" size={18} aria-hidden="true" />],
+  ['github', 'GitHub', <GithubIcon key="icon" />],
+  ['linkedin', 'LinkedIn', <LinkedinIcon key="icon" />],
+];
+
+/**
+ * The page ends with a triangle folding its top corner down, which leaves its three corners side by
+ * side. Their angles always add up to 180°, so the bottom of the page is a straight line of us.
+ */
 export default function Footer() {
+  const corners = useRef(null);
+  const seen = useSeen(corners);
+
   return (
     <footer className="footer">
-      <div className="container-x">
-        <div className="footer__top">
-          <div className="footer__intro">
-            <Logo tone="dark" />
-            <p className="footer__tagline">
-              Three minds. One vision. Infinite possibilities. An independent studio of three developers.
-            </p>
-            <SocialLinks links={teamSocials} owner={site.shortName} tone="dark" className="footer__socials" />
-          </div>
-
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
-            <h2 className="footer__heading">Index</h2>
-            <ul className="footer__list">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="footer__link">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-2">
-            <h2 className="footer__heading">The Team</h2>
-            <ul className="footer__list">
-              {team.map((m) => {
-                const href = [m.socials.portfolio, m.socials.github].find(isRealUrl);
-                return (
-                  <li key={m.name}>
-                    {href ? (
-                      <a href={href} {...newTabProps} className="footer__link">
-                        {m.name}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="text-sm">{m.name}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h2 className="footer__heading">Start a project</h2>
-            <a href="#contact" className="footer__link">
-              Get in touch
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <p className="footer__wordmark" aria-hidden="true">
-          DELTAFORCE<span className="footer__wordmark-accent">3</span>REE
+      <div className="wrap footer__top">
+        <p className="footer__fact">
+          Fold the corners of any triangle together and they make a straight line. We line up too.
         </p>
-
-        <div className="footer__bottom">
-          <p>
-            © {site.year} {site.shortName}. All Rights Reserved.
-          </p>
-          <p>Built with React &amp; Tailwind CSS</p>
-        </div>
+        <nav aria-label="Footer">
+          <ul className="footer__links">
+            {navLinks.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      <BackToTop />
+
+      <div ref={corners} className="corners" data-folded={seen || undefined}>
+        {team.map(({ id, name, socials }) => (
+          <div key={id} className={`corner corner--${id}`}>
+            <div>
+              <h2>{name}</h2>
+              <ul>
+                {PROFILES.filter(([key]) => isRealUrl(socials[key])).map(([key, label, icon]) => (
+                  <li key={key}>
+                    <a href={socials[key]} {...newTabProps}>
+                      {icon}
+                      <span className="corner__label">{label}</span>
+                      <span className="sr-only">
+                        {' '}
+                        of {name} (opens in a new tab)
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="footer__legal">
+        © {site.year} {site.shortName}. All rights reserved.
+      </p>
       <WhatsappButton />
     </footer>
   );

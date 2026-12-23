@@ -1,0 +1,149 @@
+<!doctype html>
+<!--
+  The three pictures on the Projects billboard, 1600×1000 each. Open this file in a browser to see them.
+  To change one, edit it here, screenshot its <section> at full size and save it as WebP in
+  public/projects/ under the name given in src/data/content.js (`poster`).
+  PrepKind shows a real screenshot (prepkind.webp); the other two are drawings.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Billboard posters</title>
+    <style>
+      @font-face {
+        font-family: 'Anybody';
+        font-weight: 100 900;
+        font-stretch: 50% 150%;
+        src: url('../node_modules/@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2');
+      }
+      @font-face {
+        font-family: 'Onest';
+        font-weight: 100 900;
+        src: url('../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2');
+      }
+      :root {
+        --ink: #0c0c16;
+        --red: #f04024;
+        --green: #32ac60;
+        --blue: #3a3cbe;
+        --yellow: #ffec84;
+        --cyan: #6ce8ff;
+        --pink: #ff7ce2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: 'Onest', sans-serif;
+      }
+      section {
+        position: relative;
+        width: 1600px;
+        height: 1000px;
+        overflow: hidden;
+      }
+      h1 {
+        position: absolute;
+        left: 76px;
+        top: 66px;
+        margin: 0;
+        font-family: 'Anybody', sans-serif;
+        font-size: 236px;
+        font-stretch: 112%;
+        font-weight: 880;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+      }
+      p {
+        position: absolute;
+        left: 90px;
+        margin: 0;
+        font-size: 54px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+      }
+      h1,
+      p {
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="prepkind" style="background: var(--blue); color: #fff">
+      <h1>PrepKind</h1>
+      <p style="top: 318px; width: 470px; color: var(--yellow)">Practise your US visa interview with AI.</p>
+      <img
+        src="prepkind.webp"
+        alt=""
+        style="
+          position: absolute;
+          left: 610px;
+          top: 372px;
+          width: 1010px;
+          border: 16px solid var(--ink);
+          rotate: -5deg;
+          box-shadow: -44px 40px 0 var(--pink), 44px -40px 0 var(--cyan);
+        "
+      />
+    </section>
+
+    <section id="smart-id" style="background: var(--pink)">
+      <h1>Smart ID</h1>
+      <p style="top: 318px; width: 520px">Attendance, leave and expenses in one employee app.</p>
+      <svg viewBox="0 0 1600 1000">
+        <!-- Badge on its ribbon -->
+        <path d="M905-20 1010 430M1120-20 1010 430" stroke="#ffec84" stroke-width="46" />
+        <g transform="rotate(-7 1000 700)">
+          <rect x="800" y="440" width="410" height="620" fill="#fff" />
+          <rect x="950" y="470" width="110" height="24" rx="12" fill="#0c0c16" />
+          <circle cx="1005" cy="625" r="68" fill="#32ac60" />
+          <path d="M1005 690 1125 860H885Z" fill="#32ac60" />
+          <path d="M860 910h290M860 960h180" stroke="#0c0c16" stroke-width="26" />
+        </g>
+        <!-- Phone with the clock-in screen -->
+        <g transform="rotate(9 1380 640)">
+          <rect x="1190" y="300" width="380" height="780" rx="56" fill="#0c0c16" />
+          <rect x="1216" y="330" width="328" height="720" rx="32" fill="#6ce8ff" />
+          <circle cx="1380" cy="560" r="112" fill="#fff" />
+          <path d="M1380 496v66l46 30" fill="none" stroke="#0c0c16" stroke-width="22" />
+          <rect x="1256" y="740" width="248" height="76" fill="#0c0c16" />
+          <rect x="1256" y="840" width="248" height="76" fill="#fff" />
+          <rect x="1256" y="940" width="248" height="76" fill="#fff" />
+        </g>
+      </svg>
+    </section>
+
+    <section id="stock-streaming" style="background: var(--cyan)">
+      <svg viewBox="0 0 1600 1000" id="chart"></svg>
+      <h1 style="font-size: 168px">Real-time<br />stock<br />streaming</h1>
+      <p style="top: 850px; display: flex; gap: 26px; align-items: center; color: #fff; font-family: 'Anybody'; font-weight: 750">
+        <span style="background: var(--ink); padding: 18px 30px">Kafka</span>
+        <span style="background: var(--ink); width: 34px; height: 40px; clip-path: polygon(0 0, 100% 50%, 0 100%)"></span>
+        <span style="background: var(--ink); padding: 18px 30px">Airflow</span>
+        <span style="background: var(--ink); width: 34px; height: 40px; clip-path: polygon(0 0, 100% 50%, 0 100%)"></span>
+        <span style="background: var(--ink); padding: 18px 30px">Amazon S3</span>
+      </p>
+      <script>
+        // Made-up prices, only for the drawing: [low, open, close, high]
+        const days = [
+          [90, 130, 190, 230], [150, 190, 160, 240], [130, 160, 250, 280], [210, 250, 330, 350],
+          [270, 330, 290, 380], [250, 290, 390, 430], [340, 390, 370, 450], [330, 370, 490, 520],
+          [430, 490, 580, 630], [500, 580, 540, 640], [510, 540, 670, 700], [610, 670, 780, 830],
+        ];
+        document.getElementById('chart').innerHTML = days
+          .map(([low, open, close, high], i) => {
+            const x = 860 + i * 66;
+            const color = close > open ? '#0c0c16' : '#f04024';
+            return `<path d="M${x} ${1000 - low}V${1000 - high}" stroke="${color}" stroke-width="8" /><rect x="${x - 21}" y="${1000 - Math.max(open, close)}" width="42" height="${Math.abs(close - open)}" fill="${color}" />`;
+          })
+          .join('');
+      </script>
+    </section>
+  </body>
+</html>

@@ -3,61 +3,85 @@
  * utilities shared by many components. Component-specific styles
  * live next to each component in src/components/<Name>/<Name>.css.
  *
- * Brand: Experimental + Premium Minimal — editorial layouts, oversized
- * type, thin borders, rectangular buttons, one accent colour.
+ * Idea: a screen makes every colour from three lights. Ours are the three of us, so red, green and
+ * blue are people, and every other colour on the site is two of them added together.
  */
 @import 'tailwindcss';
 
-@theme {
-  /* Palette */
-  --color-paper: #e9e7df; /* background */
-  --color-ink: #171717; /* primary text */
-  --color-lime: #d6ff3f; /* accent */
-  --color-muted: #66665e; /* secondary text — #77776F darkened to pass WCAG AA (4.7:1 on paper) */
-  --color-muted-strong: #5c5c55; /* secondary body copy on paper — AA contrast */
-  --color-surface: #ffffff;
-  --color-line: #d2d0c7; /* borders */
-  --color-night: #20201e; /* dark background */
-  --color-night-text: #f5f4ee; /* text on dark */
-  --color-night-muted: #a6a59c; /* secondary text on dark — AA contrast */
-  --color-night-line: #3a3a37; /* borders on dark */
+/* Phones held sideways: wide but very short */
+@custom-variant short (@media (orientation: landscape) and (height < 32rem));
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+@theme {
+  --color-ink: #0c0c16;
+
+  /* The three lights */
+  --color-red: #f04024; /* Praveen */
+  --color-green: #32ac60; /* Hemanth */
+  --color-blue: #3a3cbe; /* Navaneeth */
+
+  /* What they mix to, added channel by channel. All three together are white. */
+  --color-yellow: #ffec84; /* red + green */
+  --color-cyan: #6ce8ff; /* green + blue */
+  --color-pink: #ff7ce2; /* red + blue */
+
+  --color-paper: #e9e7df; /* only behind the character portraits */
+
+  --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anybody', 'Onest', ui-sans-serif, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 @layer base {
+  :root {
+    --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+  }
+  /* Sizes are in rem, so on very large monitors the whole layout scales up instead of
+     sitting small in the middle. Percentages keep the visitor's own text-size setting. */
+  @media (width >= 2200px) {
+    html {
+      font-size: 125%;
+    }
+    svg[width] {
+      zoom: 1.25; /* icons have fixed pixel sizes */
+    }
+  }
+  @media (width >= 3200px) {
+    html {
+      font-size: 175%;
+    }
+    svg[width] {
+      zoom: 1.75;
+    }
   }
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-white font-sans text-ink antialiased;
     /* Safety net: nothing should ever make phones scroll sideways (clip keeps sticky working) */
     overflow-x: clip;
-  }
-  /* Grid items default to min-width: auto, so long content (code, URLs) could widen a column
-     past the screen. Let them shrink; anything too long scrolls or wraps inside its own box. */
-  .grid > * {
-    min-width: 0;
   }
   h1, h2, h3, h4, p, a, li {
     overflow-wrap: break-word;
   }
-  h1, h2, h3, h4 {
-    @apply font-display text-ink;
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
   }
   ::selection {
-    @apply bg-lime text-ink;
+    background: var(--color-pink);
+    color: var(--color-ink);
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink;
-  }
-  /* Ink is invisible on the dark sections */
-  .contact :focus-visible,
-  .footer > .container-x :focus-visible {
-    @apply outline-lime;
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
   /* Only focused by the skip link; an outline around the whole page says nothing */
   main:focus-visible {
@@ -67,58 +91,78 @@
 
 /* ── Shared utilities ─────────────────────────────────────── */
 
-@utility btn {
-  @apply inline-flex items-center justify-center gap-2 border px-6 py-3.5 font-mono text-[13px] font-medium uppercase tracking-wider transition-colors duration-200;
-}
-
 @layer components {
-  .container-x {
-    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
+  .wrap {
+    width: min(100% - 2 * var(--gutter), 92rem);
+    margin-inline: auto;
   }
   .section {
-    @apply relative border-t border-line py-20 sm:py-28;
+    position: relative;
+    padding-block: clamp(6rem, 12vw, 10rem);
+  }
+  .title {
+    font-size: clamp(2.1rem, 1.15rem + 3.6vw, 4.5rem);
+    line-height: 1;
+  }
+  .lead {
+    max-width: 34rem;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.3rem);
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
-  /* Rectangular buttons */
-  .btn-primary {
-    @apply btn border-ink bg-ink text-paper hover:bg-lime hover:text-ink;
+  /* Solid block with a small triangle. On hover it casts the three coloured shadows. */
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.35rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    transition: box-shadow 0.25s, translate 0.25s;
   }
-  .btn-ghost {
-    @apply btn border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
+  .btn--light {
+    background: #fff;
+    color: var(--color-ink);
   }
-  .btn-lime {
-    @apply btn border-lime bg-lime text-ink hover:bg-transparent hover:text-lime;
+  .btn:hover,
+  .btn:focus-visible {
+    translate: 0 -2px;
+    box-shadow: 0.45rem 0.45rem 0 var(--color-yellow), -0.45rem 0.45rem 0 var(--color-pink), 0 -0.45rem 0 var(--color-cyan);
+  }
+  .btn__tip {
+    width: 0.7rem;
+    height: 0.8rem;
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
-  /* Lime marker band behind a word. Drawn as a gradient sized to the
-     letters (not the line box) so it never covers lines above/below,
-     even with very tight headline leading. */
-  .highlight {
-    @apply px-[0.08em] text-ink;
-    background-image: linear-gradient(var(--color-lime), var(--color-lime));
-    background-repeat: no-repeat;
-    background-size: 100% 0.8em;
-    background-position: 0 60%;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  /* Text link with a thick rule. The ::after makes it at least 44px tall to tap. */
+  .link {
+    position: relative;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
   }
-
-  /* Mono label, e.g. "(01) — About" */
-  .label {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.4rem;
   }
-
-  .tag {
-    @apply border border-line bg-surface px-2 py-1 font-mono text-xs uppercase tracking-wide text-ink;
-  }
-
-  /* Text link with arrow */
-  .text-link {
-    @apply inline-flex items-center gap-1 border-b border-current pb-0.5 font-mono text-xs uppercase tracking-wider transition-colors;
+  .link:hover {
+    text-decoration-thickness: 6px;
   }
 
   .skip-link {
-    @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-2 font-mono text-sm text-paper transition focus:translate-y-0;
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-3 font-semibold text-white transition focus:translate-y-0;
   }
 }
 
@@ -128,7 +172,9 @@
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
