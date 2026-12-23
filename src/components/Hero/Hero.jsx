@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { team } from '../../data/content.js';
+import DeltaArt from '../DeltaArt/DeltaArt.jsx';
 import './Hero.css';
 
 export default function Hero() {
@@ -15,13 +16,19 @@ export default function Hero() {
           <p className="label sm:text-right">Open to collaborations</p>
         </div>
 
-        <h1 id="hero-title" className="hero__title">
-          <span className="hero__line">Three Minds.</span>
-          <span className="hero__line hero__line--indent">One Vision.</span>
-          <span className="hero__line">
-            Infinite <span className="highlight">Possibilities.</span>
-          </span>
-        </h1>
+        <div className="hero__stage">
+          <h1 id="hero-title" className="hero__title">
+            <span className="hero__line">Three Minds.</span>
+            <span className="hero__line hero__line--indent">One Vision.</span>
+            <span className="hero__line">Infinite </span>
+            <span className="hero__line">
+              <span className="highlight">Possibilities.</span>
+            </span>
+          </h1>
+          <div className="hero__art">
+            <DeltaArt />
+          </div>
+        </div>
 
         <div className="hero__bottom">
           <p className="hero__subtitle">

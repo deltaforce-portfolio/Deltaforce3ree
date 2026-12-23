@@ -1,39 +1,44 @@
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from '../Reveal/Reveal.jsx';
 import { GithubIcon } from '../BrandIcons/BrandIcons.jsx';
+import { isRealUrl, newTabProps } from '../../utils/links.js';
 import './ProjectCard.css';
-
-const isReal = (url) => url && url !== '#';
-const extProps = (url) => (isReal(url) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
 export default function ProjectCard({ project, index }) {
   const { title, category, description, tech, image, link, code } = project;
   const flip = index % 2 === 1;
+  const hasLink = isRealUrl(link);
+  const hasCode = isRealUrl(code);
+
+  const visual = image ? (
+    <img
+      src={image}
+      alt=""
+      width="1280"
+      height="800"
+      loading="lazy"
+      decoding="async"
+      className="project-card__image"
+    />
+  ) : (
+    <div className="project-card__placeholder" aria-hidden="true">
+      <span className="project-card__placeholder-label">{title}</span>
+    </div>
+  );
 
   return (
     <Reveal as="article" className={`project-card ${flip ? 'project-card--flip' : ''}`}>
-      <a href={link || '#'} {...extProps(link)} className="project-card__media" tabIndex={-1} aria-hidden="true">
-        {image ? (
-          <img
-            src={image}
-            alt=""
-            width="1280"
-            height="800"
-            loading="lazy"
-            decoding="async"
-            className="project-card__image"
-          />
+      <div className="project-card__media">
+        {hasLink ? (
+          // Mouse shortcut only: keyboard and screen-reader users get the "View Project" button below
+          <a href={link} {...newTabProps} className="block h-full" tabIndex={-1} aria-hidden="true">
+            {visual}
+          </a>
         ) : (
-          <div className="project-card__placeholder">
-            <span className="project-card__placeholder-label">
-              Screenshot
-              <br />
-              1280 × 800
-            </span>
-          </div>
+          visual
         )}
         {category && <span className="project-card__category">{category}</span>}
-      </a>
+      </div>
 
       <div className="project-card__body">
         <span
@@ -51,18 +56,32 @@ export default function ProjectCard({ project, index }) {
           ))}
         </ul>
 
-        <div className="project-card__actions">
-          <a href={link || '#'} {...extProps(link)} className="btn-primary" aria-label={`View Project: ${title}`}>
-            View Project
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-          {code && (
-            <a href={code} {...extProps(code)} className="text-link" aria-label={`Source code for ${title}`}>
-              <GithubIcon width={13} height={13} />
-              Source
-            </a>
-          )}
-        </div>
+        {(hasLink || hasCode) && (
+          <div className="project-card__actions">
+            {hasLink && (
+              <a
+                href={link}
+                {...newTabProps}
+                className="btn-primary"
+                aria-label={`View Project: ${title} (opens in a new tab)`}
+              >
+                View Project
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+            {hasCode && (
+              <a
+                href={code}
+                {...newTabProps}
+                className="text-link"
+                aria-label={`Source code for ${title} (opens in a new tab)`}
+              >
+                <GithubIcon width={13} height={13} />
+                Source
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </Reveal>
   );

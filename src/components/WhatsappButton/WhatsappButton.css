@@ -1,0 +1,18 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Lime with an ink border, so it stands out on both the paper and the dark sections */
+  .whatsapp-button {
+    @apply fixed bottom-6 right-6 z-40 inline-flex h-12 min-w-12 items-center justify-center gap-2.5 border border-ink bg-lime text-ink transition-[background-color,color,opacity,translate] duration-200 lg:px-4;
+  }
+  .whatsapp-button:hover {
+    @apply bg-ink text-lime;
+  }
+  .whatsapp-button--hidden {
+    @apply pointer-events-none translate-y-3 opacity-0;
+  }
+  /* Icon only on phones and tablets */
+  .whatsapp-button__text {
+    @apply hidden font-mono text-[13px] font-medium uppercase tracking-wider lg:inline;
+  }
+}

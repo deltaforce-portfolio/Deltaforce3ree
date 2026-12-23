@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Link-preview image. Export it from the project root (after npm install) with Chrome or Edge:
+  chrome --headless --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image.png scripts/og-image.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deltaforce3ree link preview</title>
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-weight: 300 700;
+        src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2');
+      }
+      body {
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 64px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #e9e7df;
+        color: #171717;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      svg {
+        width: 52px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 112px;
+        font-weight: 500;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+      }
+      .highlight {
+        padding: 0 0.08em;
+        background: linear-gradient(#d6ff3f, #d6ff3f) 0 60% / 100% 0.8em no-repeat;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <svg viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="#171717" />
+        <path d="M32 14 51 48H13Z" fill="#d6ff3f" />
+      </svg>
+      DELTAFORCE3REE
+    </div>
+    <h1>Three Minds.<br />One Vision.<br />Infinite <span class="highlight">Possibilities.</span></h1>
+  </body>
+</html>

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 // Global styles first: they define the cascade-layer order that component CSS relies on.
 import './index.css';
+import './fonts.css';
 import App from './App.jsx';
 
 const container = document.getElementById('root');

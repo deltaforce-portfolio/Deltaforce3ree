@@ -54,6 +54,15 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ink;
   }
+  /* Ink is invisible on the dark sections */
+  .contact :focus-visible,
+  .footer > .container-x :focus-visible {
+    @apply outline-lime;
+  }
+  /* Only focused by the skip link; an outline around the whole page says nothing */
+  main:focus-visible {
+    outline: none;
+  }
 }
 
 /* ── Shared utilities ─────────────────────────────────────── */

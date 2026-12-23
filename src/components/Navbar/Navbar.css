@@ -11,7 +11,7 @@
     @apply flex h-16 items-center justify-between sm:h-[4.5rem];
   }
   .navbar__links {
-    @apply hidden items-center gap-7 md:flex;
+    @apply hidden items-center gap-5 md:flex lg:gap-7;
   }
   .navbar__link {
     @apply relative flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-strong transition-colors;
@@ -40,7 +40,9 @@
     @apply invisible max-h-0 overflow-hidden border-line bg-paper opacity-0 transition-[max-height,opacity] duration-300 md:hidden;
   }
   .mobile-menu--open {
-    @apply visible max-h-[28rem] border-b opacity-100;
+    @apply visible overflow-y-auto border-b opacity-100;
+    /* Never taller than the space under the bar, so every link stays reachable on landscape phones */
+    max-height: min(32rem, calc(100dvh - 4.5rem));
   }
   .mobile-menu__list {
     @apply flex flex-col pb-4;

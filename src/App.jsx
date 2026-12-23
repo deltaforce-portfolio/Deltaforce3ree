@@ -8,9 +8,9 @@ import Team from './components/Team/Team.jsx';
 import Projects from './components/Projects/Projects.jsx';
 import Process from './components/Process/Process.jsx';
 import Skills from './components/Skills/Skills.jsx';
+import Faq from './components/Faq/Faq.jsx';
 import Contact from './components/Contact/Contact.jsx';
 import Footer from './components/Footer/Footer.jsx';
-import BackToTop from './components/BackToTop/BackToTop.jsx';
 
 export default function App() {
   return (
@@ -20,7 +20,7 @@ export default function App() {
       </a>
       <ScrollProgress />
       <Navbar />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
         <TechMarquee />
         <About />
@@ -29,10 +29,10 @@ export default function App() {
         <Projects />
         <Process />
         <Skills />
+        <Faq />
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
     </>
   );
 }

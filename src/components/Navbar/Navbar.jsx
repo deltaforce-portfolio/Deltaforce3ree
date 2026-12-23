@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { navLinks } from '../../data/content.js';
 import Logo from '../Logo/Logo.jsx';
@@ -11,6 +11,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('#home');
+  const toggleRef = useRef(null);
 
   // Solid background after scrolling
   useEffect(() => {
@@ -36,7 +37,11 @@ export default function Navbar() {
   // Close mobile menu on Escape / when resizing to desktop
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      toggleRef.current?.focus(); // the focused menu link is about to disappear
+    };
     const onResize = () => window.innerWidth >= 768 && setOpen(false);
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
@@ -59,7 +64,7 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
-                  aria-current={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
                 >
                   {isActive && <span className="navbar__indicator" aria-hidden="true" />}
                   {link.label}
@@ -75,6 +80,7 @@ export default function Navbar() {
         </a>
 
         <button
+          ref={toggleRef}
           type="button"
           className="navbar__toggle"
           aria-expanded={open}
@@ -93,10 +99,13 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
+                aria-current={active === link.href ? 'location' : undefined}
                 className={`mobile-menu__link ${active === link.href ? 'mobile-menu__link--active' : ''}`}
               >
                 {link.label}
-                <span className="mobile-menu__index">0{i + 1}</span>
+                <span className="mobile-menu__index" aria-hidden="true">
+                  0{i + 1}
+                </span>
               </a>
             </li>
           ))}

@@ -13,6 +13,8 @@ import './BinaryPortrait.css';
  * `cells` is a string with one glyph per cell, from scripts/member_art.py. Heavy glyphs
  * mark dark areas and thin marks light ones; each glyph's colour (ink → faint grey) is
  * looked up from its row in GLYPH_RAMP. Keep the ramp and colours in sync with the script.
+ * A space leaves the cell empty. To colour cells independently of their glyph, pass `shades`:
+ * one GLYPH_RAMP row number per cell (0 = ink, 15 = faint). Without a `label` the drawing is treated as decorative.
  */
 
 const GLYPH_RAMP = [
@@ -30,6 +32,8 @@ const COLOR = {};
 GLYPH_RAMP.forEach((group, tone) => {
   for (const glyph of group) COLOR[glyph] = mix(tone / (GLYPH_RAMP.length - 1));
 });
+/** Ramp row → colour */
+const SHADES = GLYPH_RAMP.map((_, tone) => mix(tone / (GLYPH_RAMP.length - 1)));
 const FIELD = { char: '.', color: mix(1) }; // shown before a cell is revealed
 const FLICKER_COLOR = mix(0.45);
 const FLICKER_GLYPHS = GLYPH_RAMP.slice(2, 12).join('');
@@ -44,7 +48,7 @@ const RADIUS = 95; // how far the cursor's influence reaches
 const PUSH = 34; // maximum displacement at the cursor
 const EASE = 0.16; // how quickly digits follow their target position
 
-export default function BinaryPortrait({ cols, rows, cells, label }) {
+export default function BinaryPortrait({ cols, rows, cells, shades, label }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -94,6 +98,7 @@ export default function BinaryPortrait({ cols, rows, cells, label }) {
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < count; i++) {
+        if (cells[i] === ' ') continue;
         const col = i % cols;
         const row = (i - col) / cols;
         const baseX = (col + 0.5) * cellW;
@@ -129,7 +134,7 @@ export default function BinaryPortrait({ cols, rows, cells, label }) {
           moving = true;
         } else {
           char = cells[i];
-          color = COLOR[char] ?? FIELD.color;
+          color = shades ? SHADES[shades[i]] : (COLOR[char] ?? FIELD.color);
         }
 
         ctx.fillStyle = color;
@@ -214,7 +219,8 @@ export default function BinaryPortrait({ cols, rows, cells, label }) {
       canvas.removeEventListener('pointerleave', onLeave);
       canvas.removeEventListener('pointercancel', onLeave);
     };
-  }, [cols, rows, cells]);
+  }, [cols, rows, cells, shades]);
 
-  return <canvas ref={canvasRef} className="binary-portrait" role="img" aria-label={label} />;
+  const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };
+  return <canvas ref={canvasRef} className="binary-portrait" {...a11y} />;
 }

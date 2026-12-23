@@ -19,6 +19,10 @@
   .team-card:hover .team-card__photo {
     @apply grayscale-0;
   }
+  /* Static render of the character art, for visitors without JavaScript (the canvas stays empty) */
+  .team-card__static-art {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
   /* Original photo, stacked over the character art and faded in by the toggle */
   .team-card__original {
     @apply pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500;
@@ -35,7 +39,7 @@
   .team-card__toggle:focus-visible {
     @apply outline-2 outline-offset-2 outline-ink;
   }
-  .team-card__toggle[aria-pressed='true'] {
+  .team-card__toggle.is-active {
     @apply bg-ink text-paper hover:bg-ink;
   }
 
@@ -68,6 +72,9 @@
   }
   .team-card__skills {
     @apply mb-8 flex flex-wrap gap-1.5;
+  }
+  .team-card__facts {
+    @apply mb-8 grid gap-4 text-sm text-ink;
   }
   .team-card__links {
     @apply mt-auto flex flex-wrap gap-x-5 gap-y-3 border-t border-line pt-5;

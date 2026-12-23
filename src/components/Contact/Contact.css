@@ -6,12 +6,13 @@
     @apply border-t-0 bg-night py-16 text-night-text sm:py-20;
   }
   .contact__grid {
-    @apply grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8;
+    @apply grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-8;
   }
 
-  /* Left: heading */
+  /* Left: heading, email address and quick actions */
   .contact__intro {
     @apply lg:col-span-5;
+    container-type: inline-size; /* lets the email address size itself to this column */
   }
   .contact__eyebrow {
     @apply mb-5 text-night-muted;
@@ -23,13 +24,12 @@
     @apply mt-4 max-w-md text-base leading-relaxed text-night-muted;
   }
 
-  /* Right: email + actions */
-  .contact__main {
+  /* Right: enquiry form */
+  .contact__form {
     @apply lg:col-span-6 lg:col-start-7;
-    container-type: inline-size; /* lets the email address size itself to this column */
   }
   .contact__mail {
-    @apply flex items-start justify-between gap-4 border-b border-night-line pb-5 font-display font-medium tracking-[-0.03em] text-night-text transition-colors hover:border-lime hover:text-lime;
+    @apply mt-10 flex items-start justify-between gap-4 border-b border-night-line pb-5 font-display font-medium tracking-[-0.03em] text-night-text transition-colors hover:border-lime hover:text-lime;
     /* ~24 characters + arrow fit on one line at any column width */
     font-size: clamp(1.15rem, 6.3cqi, 3rem);
     line-height: 1.05;
@@ -46,8 +46,8 @@
   .contact__actions {
     @apply mt-6 flex flex-wrap items-center gap-3;
   }
-  .contact__copy {
-    @apply btn border-night-line text-night-text hover:border-night-text;
+  .contact__button {
+    @apply btn border-night-muted text-night-text hover:border-night-text;
   }
   .contact__socials {
     @apply flex gap-2 sm:ml-auto;

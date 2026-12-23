@@ -1,0 +1,43 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Sits on the dark Contact section */
+  .enquiry {
+    @apply grid gap-5 border border-night-line p-5 sm:p-8;
+    color-scheme: dark; /* dark dropdown lists and scrollbars */
+  }
+  .enquiry__title {
+    @apply mb-1 text-2xl font-medium tracking-tight text-night-text;
+  }
+  .enquiry__pair {
+    @apply grid gap-5 sm:grid-cols-2;
+  }
+  .enquiry__field {
+    @apply block;
+  }
+  .enquiry__label {
+    @apply mb-2 block font-mono text-xs uppercase tracking-[0.12em] text-night-muted;
+  }
+  /* 16px text: anything smaller makes iPhones zoom in on focus */
+  .enquiry__input {
+    @apply block min-h-12 w-full rounded-none border border-night-muted bg-night px-3 py-2.5 text-base text-night-text transition-colors duration-200;
+  }
+  .enquiry__input:hover {
+    @apply border-night-text;
+  }
+  .enquiry__input:focus-visible {
+    @apply border-lime outline-lime;
+  }
+  textarea.enquiry__input {
+    @apply resize-y;
+  }
+  .enquiry__actions {
+    @apply flex flex-col gap-3 sm:flex-row;
+  }
+  .enquiry__secondary {
+    @apply btn border-night-muted text-night-text hover:border-night-text;
+  }
+  .enquiry__note {
+    @apply text-sm leading-relaxed text-night-muted;
+  }
+}

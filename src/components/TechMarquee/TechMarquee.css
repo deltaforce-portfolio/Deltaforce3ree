@@ -8,7 +8,8 @@
     @apply flex w-max items-center gap-10;
     animation: marquee-scroll 50s linear infinite;
   }
-  .marquee:hover .marquee__track {
+  .marquee:hover .marquee__track,
+  .marquee--paused .marquee__track {
     animation-play-state: paused;
   }
   .marquee__item {
@@ -16,6 +17,16 @@
   }
   .marquee__sep {
     @apply h-2.5 w-2.5 bg-lime;
+  }
+  /* Touch and keyboard users can't hover to pause */
+  .marquee__toggle {
+    @apply absolute inset-y-0 right-0 grid w-12 place-items-center border-l border-night-line bg-night text-night-text transition-colors duration-200;
+  }
+  .marquee__toggle:hover {
+    @apply bg-lime text-ink;
+  }
+  .marquee__toggle:focus-visible {
+    @apply -outline-offset-4 outline-lime;
   }
 }
 
@@ -28,8 +39,14 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
     animation: none;
+    width: auto;
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 1rem;
+  }
+  /* Nothing moves, so the loop's second copy and the pause button aren't needed */
+  .marquee__item--copy,
+  .marquee__toggle {
+    display: none;
   }
 }

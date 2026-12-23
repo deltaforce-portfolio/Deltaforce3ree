@@ -1,0 +1,36 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Lines up with the title column of the section heading */
+  .faq__list {
+    @apply border-t border-ink lg:ml-[calc(25%+0.5rem)];
+  }
+  .faq-item {
+    @apply border-b border-line;
+  }
+  .faq-item__question {
+    @apply flex cursor-pointer list-none items-center gap-5 py-6 text-xl font-medium tracking-tight transition-colors duration-200 sm:text-2xl;
+  }
+  .faq-item__question::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item__icon {
+    @apply grid h-9 w-9 shrink-0 place-items-center border border-ink transition-colors duration-200;
+  }
+  .faq-item__icon svg {
+    @apply transition-transform duration-200;
+  }
+  .faq-item__question:hover .faq-item__icon {
+    @apply bg-lime;
+  }
+  /* The plus turns into a cross */
+  .faq-item[open] .faq-item__icon {
+    @apply bg-lime;
+  }
+  .faq-item[open] .faq-item__icon svg {
+    @apply rotate-45;
+  }
+  .faq-item__answer {
+    @apply max-w-2xl pb-8 text-base sm:pl-14 leading-relaxed text-muted-strong;
+  }
+}

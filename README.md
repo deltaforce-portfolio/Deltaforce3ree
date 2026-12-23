@@ -11,15 +11,18 @@ npm install
 npm run dev      # local dev server
 npm run build    # production build in /dist (pre-rendered HTML, see below)
 npm run preview  # preview the production build
+npm run lint     # ESLint (also runs in CI)
 ```
 
 ## Editing content
 All text, links, team details, projects and skills live in **`src/data/content.js`**.
-Everything there is placeholder content — replace it with your own.
+Navaneeth's intro is still a stand-in — replace it with one they've written.
 
 - **Photos:** add images to `public/` (e.g. `public/team/praveen.webp`) and set `image: '/team/praveen.webp'`. Use WebP/AVIF: portraits at 4:5 (about 800×1000; they show in greyscale and turn colour on hover) and real project screenshots at 1280×800.
-- **Social links:** replace the `'#'` values. Real URLs automatically open in a new tab.
-- **Contact form:** set `site.formEndpoint` to a form backend URL (e.g. Formspree). Until then, the form validates input and shows a confirmation, but **does not send anything**.
+- **Links:** replace the `'#'` values. Real URLs automatically open in a new tab; links left as `'#'` or `''`
+  (team socials, a project's `link` / `code`) are not shown.
+- **Page title, description and link previews:** in `index.html`. The preview image is `public/og-image.png`;
+  edit `scripts/og-image.html` and re-export it with the command at the top of that file.
 
 ## Team portraits (0/1 art)
 The team cards show animated portraits made of 0s and 1s. They start as all 0s, reveal top-to-bottom when
@@ -28,7 +31,7 @@ scrolled into view, and the digits move away from the cursor. The art is generat
 ```bash
 pip install pillow
 python scripts/member_art.py                                  # initials (default)
-python scripts/member_art.py --photo hemanth=photos/hemanth.jpg # turn a real photo into character art
+python scripts/member_art.py --photo hemanth=photos/hemanth.webp # turn a real photo into character art
 ```
 
 This writes `src/data/memberArt.json` (used by `<BinaryPortrait>`), static `public/team/<name>.webp` previews
@@ -38,7 +41,7 @@ Each run regenerates all three members, so pass `--photo` for everyone who has o
 in `content.js` to describe the image. Current portraits:
 
 ```bash
-python scripts/member_art.py --photo praveen=photos/praveen.JPG --photo hemanth=photos/Hemanth.png --photo navaneeth=photos/navaneeth.JPG
+python scripts/member_art.py --photo praveen=photos/praveen.webp --photo hemanth=photos/hemanth.webp --photo navaneeth=photos/navaneeth.webp
 ```
 
 Each cell is a symbol, letter or number on the paper background, picked from `GLYPH_RAMP` by how dark
@@ -47,10 +50,21 @@ shading, thin marks (`~ : - .`) for light areas. A higher `PHOTO_GAMMA` puts hea
 `PHOTO_CONTRAST` sets the brightness range used. Keep `GLYPH_RAMP` in sync with `BinaryPortrait.jsx`. If a face sits off-centre or too
 small, adjust `PHOTO_FRAMING` in the script; `GRID_COLS` sets how fine the grid is.
 
-## Contact section
-A compact panel, no form: visitors email the team inbox directly. The address is `site.email` in
-`src/data/content.js` (currently **deltaforce3ree@gmail.com**), shown with **Email us** and
-**Copy email** buttons plus the social links.
+## Contact section, enquiry form and WhatsApp
+- The email address and WhatsApp number are `site.email` and `site.whatsapp` in `src/data/content.js`.
+- The enquiry form writes the client's answers into a WhatsApp message or an email, which they send from
+  their own app. The site itself sends and stores nothing, so there is no form service to set up. The message
+  wording is in `src/utils/enquiry.js`; the budget and timeline choices are `enquiryOptions` in `content.js`.
+- The floating WhatsApp button is on every screen except the Contact section, which has its own.
+
+## FAQ
+Questions and answers are `faqs` in `src/data/content.js`.
+
+## Hero artwork
+The triangle is written in code, one language per member: Python (Praveen), React (Hemanth), HTML and CSS
+(Navaneeth). The snippets and shades are `FACES` in `src/components/DeltaArt/deltaCode.js`; whole snippets are
+packed into each row. It is drawn on the same animated canvas as the team portraits. `COLS` / `ROWS` in
+`DeltaArt.jsx` set the size of the characters.
 
 ## Deploying (GitHub Pages)
 The site is published to **https://deltaforce-portfolio.github.io/Deltaforce3ree/** by
@@ -61,14 +75,23 @@ One-time setup: repo **Settings → Pages → Build and deployment → Source: G
 
 The base path `/Deltaforce3ree/` is set in `vite.config.js`. Files from `public/` used in code must be
 prefixed with `import.meta.env.BASE_URL` (see `src/data/content.js`). To host at a domain root instead
-(Vercel, Netlify, custom domain), build with `BASE_PATH=/ npm run build`. Locally, `npm run preview`
+(Vercel, Netlify, custom domain), build with `BASE_PATH=/ SITE_ORIGIN=https://your-domain npm run build`
+(`SITE_ORIGIN` is used for the canonical URL and link previews). Locally, `npm run preview`
 serves at `http://localhost:4173/Deltaforce3ree/`.
+
+Pull requests are linted and built by `.github/workflows/ci.yml`; Dependabot opens a monthly update PR.
+
+## Security
+Builds include a Content-Security-Policy `<meta>` tag that only allows the site's own files. Before adding
+anything external (analytics, an embedded map, a form backend), add its host to `csp` in `vite.config.js`,
+otherwise the browser blocks it. The dev server doesn't apply the policy, so check with `npm run preview`.
 
 ## Performance & Lighthouse
 - `npm run build` pre-renders the page to static HTML (`src/entry-server.jsx` + `scripts/prerender.mjs`),
   so content appears before any JavaScript runs; React then hydrates it (`src/main.jsx`). Anything that
   touches `window`/`document` must stay inside `useEffect` or event handlers.
-- Google Fonts load without blocking the first paint; the portrait canvases only draw near the viewport.
+- `404.html` is generated at the same time from `src/components/NotFound/NotFound.jsx`.
+- Fonts are self-hosted (`src/fonts.css`) and preloaded; the portrait canvases only draw near the viewport.
 - To check the score: `npm run build && npm run preview`, open the site in Chrome or Edge, then
   DevTools → Lighthouse → Analyze page load (try both Mobile and Desktop).
 
@@ -76,7 +99,9 @@ serves at `http://localhost:4173/Deltaforce3ree/`.
 ```
 src/
   data/content.js          ← all editable content
+  fonts.css                ← self-hosted fonts
   hooks/useReveal.js       ← subtle scroll-reveal (IntersectionObserver)
+  utils/links.js           ← placeholder-link check, new-tab attributes
   components/
     Navbar/
       Navbar.jsx           ← markup + behaviour

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
+import useContactNearby from '../../hooks/useContactNearby.js';
 import './BackToTop.css';
 
 export default function BackToTop() {
-  const [show, setShow] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const show = !useContactNearby() && scrolled;
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight);
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -16,8 +18,7 @@ export default function BackToTop() {
     <a
       href="#home"
       aria-label="Back to top"
-      tabIndex={show ? 0 : -1}
-      aria-hidden={!show}
+      inert={!show}
       className={`back-to-top ${show ? '' : 'back-to-top--hidden'}`}
     >
       <ArrowUp size={18} aria-hidden="true" />

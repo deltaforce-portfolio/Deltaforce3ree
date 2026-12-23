@@ -16,6 +16,9 @@
   .code-card__body {
     @apply overflow-x-auto p-5 font-mono text-[12.5px] leading-7 sm:text-[13px];
   }
+  .code-card__body:focus-visible {
+    @apply -outline-offset-2 outline-lime;
+  }
 
   /* Syntax colours — one accent only */
   .code-card .tok-keyword {

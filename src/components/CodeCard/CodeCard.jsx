@@ -21,7 +21,7 @@ export default function CodeCard() {
         <figcaption className="code-card__file">team.js</figcaption>
         <span className="code-card__lang">JS</span>
       </div>
-      <pre className="code-card__body">
+      <pre className="code-card__body" tabIndex={0} role="region" aria-label="team.js code sample">
         <code>
           {k('const')} deltaforce3ree = {'{'}
           {'\n  '}

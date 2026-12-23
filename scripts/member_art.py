@@ -13,7 +13,7 @@ Outputs:
 
 Usage (from the project root):
     python scripts/member_art.py
-    python scripts/member_art.py --photo hemanth=photos/Hemanth.png
+    python scripts/member_art.py --photo hemanth=photos/hemanth.webp
     python scripts/member_art.py --photo praveen=a.jpg --photo navaneeth=b.png
 """
 

@@ -4,10 +4,59 @@ import tailwindcss from '@tailwindcss/vite';
 
 // GitHub Pages serves this repo at https://deltaforce-portfolio.github.io/Deltaforce3ree/,
 // so every asset URL needs that prefix. For a host that serves from the domain root
-// (Vercel, Netlify, a custom domain), build with BASE_PATH=/ instead.
+// (Vercel, Netlify, a custom domain), build with BASE_PATH=/ and SITE_ORIGIN=https://your-domain.
 const base = process.env.BASE_PATH || '/Deltaforce3ree/';
+const origin = process.env.SITE_ORIGIN || 'https://deltaforce-portfolio.github.io';
+const siteUrl = new URL(base, origin).href;
+
+// GitHub Pages can't send security headers, so the policy ships as a <meta> tag. Everything the
+// site loads is its own; add a host here before embedding anything external (analytics, forms...).
+const csp = [
+  "default-src 'self'",
+  "style-src-attr 'unsafe-inline'", // style="--reveal-delay" in the pre-rendered HTML
+  "img-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+const PRELOAD_FONTS = /(inter|space-grotesk)-latin-.*\.woff2$/;
+
+/** Fills %SITE_URL% in index.html, before Vite looks for asset URLs in it. */
+const fillSiteUrl = {
+  name: 'fill-site-url',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replaceAll('%SITE_URL%', siteUrl),
+  },
+};
+
+/** Adds the CSP and the font preloads. Builds only: the dev server's hot reload needs inline scripts. */
+const buildHeadTags = {
+  name: 'build-head-tags',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler(_html, { bundle }) {
+      const fonts = Object.keys(bundle).filter((file) => PRELOAD_FONTS.test(file));
+      return [
+        { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: csp }, injectTo: 'head-prepend' },
+        ...fonts.map((file) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: base + file, crossorigin: '' },
+          injectTo: 'head',
+        })),
+      ];
+    },
+  },
+};
 
 export default defineConfig({
   base,
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), fillSiteUrl, buildHeadTags],
+  define: {
+    __SITE_URL__: JSON.stringify(siteUrl),
+    // Fixed at build time so the pre-rendered HTML and the browser always agree
+    __BUILD_YEAR__: new Date().getFullYear(),
+  },
 });

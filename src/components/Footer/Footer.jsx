@@ -1,10 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import Logo from '../Logo/Logo.jsx';
-import { SocialLink } from '../BrandIcons/BrandIcons.jsx';
+import BackToTop from '../BackToTop/BackToTop.jsx';
+import WhatsappButton from '../WhatsappButton/WhatsappButton.jsx';
+import { SocialLinks } from '../BrandIcons/BrandIcons.jsx';
 import { navLinks, site, team, teamSocials } from '../../data/content.js';
+import { isRealUrl, newTabProps } from '../../utils/links.js';
 import './Footer.css';
-
-const isReal = (url) => url && url !== '#';
 
 export default function Footer() {
   return (
@@ -16,11 +17,7 @@ export default function Footer() {
             <p className="footer__tagline">
               Three minds. One vision. Infinite possibilities. An independent studio of three developers.
             </p>
-            <div className="footer__socials">
-              <SocialLink platform="github" href={teamSocials.github} owner={site.shortName} tone="dark" />
-              <SocialLink platform="linkedin" href={teamSocials.linkedin} owner={site.shortName} tone="dark" />
-              <SocialLink platform="instagram" href={teamSocials.instagram} owner={site.shortName} tone="dark" />
-            </div>
+            <SocialLinks links={teamSocials} owner={site.shortName} tone="dark" className="footer__socials" />
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
@@ -40,17 +37,18 @@ export default function Footer() {
             <h2 className="footer__heading">The Team</h2>
             <ul className="footer__list">
               {team.map((m) => {
-                const href = m.socials.portfolio || m.socials.github;
+                const href = [m.socials.portfolio, m.socials.github].find(isRealUrl);
                 return (
                   <li key={m.name}>
-                    <a
-                      href={href || '#'}
-                      {...(isReal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="footer__link"
-                    >
-                      {m.name}
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
+                    {href ? (
+                      <a href={href} {...newTabProps} className="footer__link">
+                        {m.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="text-sm">{m.name}</span>
+                    )}
                   </li>
                 );
               })}
@@ -77,6 +75,8 @@ export default function Footer() {
           <p>Built with React &amp; Tailwind CSS</p>
         </div>
       </div>
+      <BackToTop />
+      <WhatsappButton />
     </footer>
   );
 }

@@ -6,7 +6,7 @@
     @apply grid gap-6 lg:grid-cols-12 lg:gap-8;
   }
   .project-card__media {
-    @apply relative block aspect-[16/10] overflow-hidden border border-ink bg-surface lg:col-span-8;
+    @apply relative aspect-[16/10] overflow-hidden border border-ink bg-surface lg:col-span-8;
   }
   .project-card--flip .project-card__media {
     @apply lg:order-last lg:col-start-5;
@@ -18,7 +18,7 @@
     @apply scale-[1.02];
   }
 
-  /* Honest placeholder until a real screenshot is added */
+  /* Shown when a project has no screenshot */
   .project-card__placeholder {
     @apply grid h-full w-full place-items-center;
     background-image:
