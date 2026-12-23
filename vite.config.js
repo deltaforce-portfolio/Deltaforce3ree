@@ -13,14 +13,14 @@ const siteUrl = new URL(base, origin).href;
 // site loads is its own; add a host here before embedding anything external (analytics, forms...).
 const csp = [
   "default-src 'self'",
-  "style-src-attr 'unsafe-inline'", // style="--reveal-delay" in the pre-rendered HTML
+  "style-src-attr 'unsafe-inline'", // style="..." in the pre-rendered HTML: colours and positions
   "img-src 'self' data:",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
 ].join('; ');
 
-const PRELOAD_FONTS = /(inter|space-grotesk)-latin-.*\.woff2$/;
+const PRELOAD_FONTS = /(anybody|onest)-latin-.*\.woff2$/;
 
 /** Fills %SITE_URL% in index.html, before Vite looks for asset URLs in it. */
 const fillSiteUrl = {

@@ -1,34 +1,127 @@
 @reference "../../index.css";
 
 @layer components {
-  /* Content sits under the heading's title column (offset by the 3-col label column).
-     Statement and code card sit side by side only from xl; on smaller laptops they stack. */
-  .about__body {
-    @apply grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8;
+  .about {
+    background: var(--color-yellow);
+    overflow: clip;
   }
-  .about__statement {
-    @apply font-display text-2xl font-normal leading-snug tracking-tight text-ink sm:text-3xl lg:col-span-9 lg:col-start-4 xl:col-span-4;
+  .about__head {
+    display: grid;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
   }
-  .about__code {
-    @apply lg:col-span-9 lg:col-start-4 lg:max-w-2xl xl:col-span-5 xl:col-start-auto xl:max-w-none;
+  @media (width >= 60rem) {
+    .about__head {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: end;
+    }
+  }
+  .about__leans {
+    display: inline-block;
+    margin-left: 0.3em;
+    transform: skewX(18deg);
+    transform-origin: 0 100%;
   }
 
-  .about__values {
-    @apply mt-16 grid border-t border-ink sm:grid-cols-2 lg:col-span-9 lg:col-start-4 xl:grid-cols-4;
+  .frames {
+    display: block;
+    width: min(100%, 84rem);
+    margin: clamp(1.5rem, 5vw, 4rem) auto 0;
+    overflow: visible;
   }
-  .value-item {
-    @apply border-b border-line py-7 sm:pr-6 xl:border-b-0 xl:border-r xl:px-6 xl:first:pl-0 xl:last:border-r-0;
+  .frames path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 24;
   }
-  .value-item__head {
-    @apply mb-6 flex items-center justify-between;
+  .frames .frames__ground {
+    stroke-width: 6;
   }
-  .value-item__icon {
-    @apply text-ink;
+  .frames circle {
+    fill: var(--color-yellow);
+    stroke: var(--color-ink);
+    stroke-width: 8;
   }
-  .value-item__title {
-    @apply mb-2 text-xl font-medium tracking-tight;
+  /* The triangle's corners are the three of us */
+  .frames__triangle circle:nth-of-type(1) {
+    fill: var(--color-red);
   }
-  .value-item__text {
-    @apply text-sm leading-relaxed text-muted-strong;
+  .frames__triangle circle:nth-of-type(2) {
+    fill: var(--color-green);
+  }
+  .frames__triangle circle:nth-of-type(3) {
+    fill: var(--color-blue);
+  }
+  .frames__word {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 800;
+    fill: var(--color-ink);
+  }
+
+  .about__pressures {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+    margin-top: 2.25rem;
+  }
+  @media (width >= 60rem) {
+    .about__pressures {
+      grid-template-columns: 1.25fr 1fr;
+    }
+  }
+  .about__prompt {
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .about__pushes {
+    display: grid;
+    max-width: 30rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .about__pushes button {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.25rem;
+    border: 3px solid var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(0.875rem, 4vw, 1rem);
+    font-weight: 700;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .about__pushes button:hover {
+    background: #fff;
+  }
+  .about__pushes button[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .about__answers {
+    display: grid;
+  }
+  .about__answers > div {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .about__answers > .is-active {
+    visibility: visible;
+  }
+  @media (scripting: none) {
+    .about__answers {
+      gap: 2rem;
+    }
+    .about__answers > div {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+  .about__answers h3 {
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+  .about__answers p {
+    max-width: 30rem;
+    margin-top: 0.6rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
 }

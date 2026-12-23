@@ -1,0 +1,33 @@
+@reference "../../index.css";
+
+@layer components {
+  .tint {
+    position: fixed;
+    inset: 0;
+    z-index: 30; /* over every section except the hero, which mixes its own light */
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .tint--praveen {
+    background: var(--color-cyan);
+  }
+  .tint--hemanth {
+    background: var(--color-pink);
+  }
+  .tint--navaneeth {
+    background: var(--color-yellow);
+  }
+  .lights-note {
+    position: fixed;
+    left: var(--gutter);
+    bottom: 1.25rem;
+    z-index: 30; /* the hero covers it, and says the same in its own text */
+    max-width: min(24rem, 100vw - 2 * var(--gutter) - 5rem);
+  }
+  .lights-note p {
+    padding: 1rem 1.15rem;
+    background: var(--color-ink);
+    color: #fff;
+    line-height: 1.45;
+  }
+}

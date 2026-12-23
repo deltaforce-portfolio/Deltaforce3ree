@@ -45,7 +45,7 @@ const labels = { github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram' 
  * Row of square icon buttons for social profiles. Placeholder links ('#') are skipped, and nothing
  * is rendered when none are real. `owner` is used in the accessible labels.
  */
-export function SocialLinks({ links, owner, tone = 'light', className = '' }) {
+export function SocialLinks({ links, owner, className = '' }) {
   const platforms = Object.keys(icons).filter((platform) => isRealUrl(links[platform]));
   if (platforms.length === 0) return null;
   return (
@@ -58,7 +58,7 @@ export function SocialLinks({ links, owner, tone = 'light', className = '' }) {
             href={links[platform]}
             {...newTabProps}
             aria-label={`${owner} on ${labels[platform]} (opens in a new tab)`}
-            className={`social-link ${tone === 'dark' ? 'social-link--dark' : ''}`}
+            className="social-link"
           >
             <Icon />
           </a>

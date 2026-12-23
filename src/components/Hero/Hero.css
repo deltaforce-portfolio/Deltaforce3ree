@@ -2,60 +2,335 @@
 
 @layer components {
   .hero {
-    @apply relative flex min-h-[100svh] flex-col pt-24 pb-10 sm:pt-28 sm:pb-24; /* room for the floating WhatsApp button */
+    /* Where the triangle and the lamps hang, as a share of the wall */
+    --object-x: 69%;
+    --object-y: 47%;
+    --praveen-x: 46%;
+    --praveen-y: 17%;
+    --hemanth-x: 94%;
+    --hemanth-y: 34%;
+    --navaneeth-x: 54%;
+    --navaneeth-y: 92%;
+    /* Side of the triangle, lamp height above the wall, triangle height above the wall */
+    --side: min(40vw, 76svh, 44rem);
+    --lamp: calc(var(--side) * 1.75);
+    --lift: calc(var(--side) * 0.5);
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --wall: #fff;
+    position: relative;
+    z-index: 31; /* above .tint */
+    display: flex;
+    min-height: max(100svh, 38rem);
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
   }
-  .hero__inner {
-    @apply flex flex-1 flex-col;
+  .hero[data-off='praveen'] {
+    --wall: var(--color-cyan);
+  }
+  .hero[data-off='hemanth'] {
+    --wall: var(--color-pink);
+  }
+  .hero[data-off='navaneeth'] {
+    --wall: var(--color-yellow);
+  }
+  .hero__wall,
+  .hero__light,
+  .hero__front {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero__wall {
+    isolation: isolate;
+    background: #000;
+  }
+  .hero__light {
+    overflow: hidden;
+    perspective: var(--lamp);
+    mix-blend-mode: screen; /* close, for browsers without plus-lighter */
+    mix-blend-mode: plus-lighter;
+  }
+  .hero__light[hidden] {
+    display: none;
+  }
+  .hero__light--praveen {
+    background: var(--color-red);
+    perspective-origin: var(--praveen-x) var(--praveen-y);
+  }
+  .hero__light--hemanth {
+    background: var(--color-green);
+    perspective-origin: var(--hemanth-x) var(--hemanth-y);
+  }
+  .hero__light--navaneeth {
+    background: var(--color-blue);
+    perspective-origin: var(--navaneeth-x) var(--navaneeth-y);
+  }
+  /* The triangle itself, as the visitor sees it */
+  .hero__front {
+    --lift: 0rem;
+    perspective: calc(var(--side) * 4);
+    perspective-origin: var(--object-x) var(--object-y);
   }
 
-  /* Meta row: three small mono columns */
-  .hero__meta {
-    @apply grid gap-3 border-b border-line pb-5 sm:grid-cols-3 sm:gap-8;
+  .hero__object {
+    position: absolute;
+    left: calc(var(--object-x) - var(--side) / 2);
+    top: calc(var(--object-y) - var(--side) * 0.577);
+    transform: translateZ(var(--lift)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-origin: 50% 66.67%;
+    transform-style: preserve-3d;
+    animation: hero-lift 1.8s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
   }
-  .hero__meta-item {
-    @apply flex items-center gap-2;
-  }
-  .hero__meta-dot {
-    @apply h-2 w-2 shrink-0 bg-lime outline outline-1 outline-ink;
-  }
-
-  /* Headline + delta artwork side by side. On phones the stage's box disappears (display: contents),
-     so the artwork can move below the buttons. */
-  .hero__stage {
-    @apply contents sm:my-auto sm:flex sm:items-center sm:justify-between sm:gap-[3vw] sm:py-2;
-  }
-  .hero__title {
-    @apply my-auto py-9 font-display font-medium leading-[0.92] tracking-[-0.05em] sm:my-0 sm:shrink-0 sm:py-0;
-    font-size: clamp(2.8rem, min(7.6vw, 12svh), 7.75rem);
-  }
-  .hero__art {
-    @apply order-last mx-auto mt-12 w-full max-w-md sm:order-none sm:m-0 sm:flex-1;
-    aspect-ratio: 1 / 0.866; /* equilateral triangle */
-  }
-  @media (width >= 40rem) {
-    .hero__art {
-      /* As tall as the screen allows: 23.5rem is everything else in the hero, 1.155 is width / height */
-      max-width: clamp(20rem, (100svh - 23.5rem) * 1.155, 42rem);
+  /* Starts flat on the wall, one plain triangle; lifting it off pulls the three shadows apart */
+  @keyframes hero-lift {
+    from {
+      transform: translateZ(0);
     }
   }
-  .hero__line {
-    @apply block;
+  .delta {
+    position: relative;
+    width: var(--side);
+    transform: rotateY(-16deg) rotateX(10deg) rotateZ(6deg);
+    transform-origin: 50% 66.67%;
+    animation: hero-sway 9s ease-in-out infinite alternate;
   }
-  .hero__line--indent {
-    @apply sm:pl-[1em];
+  @keyframes hero-sway {
+    from {
+      transform: rotateY(-20deg) rotateX(11deg) rotateZ(7deg);
+    }
+    to {
+      transform: rotateY(18deg) rotateX(-9deg) rotateZ(-6deg);
+    }
+  }
+  .hero[data-paused] .delta {
+    animation-play-state: paused;
+  }
+  .hero__front .delta {
+    color: var(--color-ink);
+  }
+  .delta svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+  }
+  .hero__wall .delta svg,
+  .hero__mouse {
+    fill: #000;
   }
 
-  /* Bottom row: intro on the left, actions on the right */
-  .hero__bottom {
-    @apply grid items-end gap-8 border-t border-ink pt-6 lg:grid-cols-12;
+  /* Each line runs along the middle of one side: up the left, down the right, across the bottom */
+  .delta__code {
+    position: absolute;
+    width: var(--side);
+    height: calc(var(--side) * 0.16);
+    transform-origin: 0 0;
+    color: #fff;
+    font: 500 calc(var(--side) * 0.041) / calc(var(--side) * 0.16) var(--font-mono);
+    text-align: center;
+    white-space: pre;
   }
-  .hero__subtitle {
-    @apply max-w-xl text-base leading-relaxed text-muted-strong sm:text-lg lg:col-span-6;
+  .delta__code--1 {
+    left: 0;
+    top: 100%;
+    transform: rotate(-60deg);
   }
-  .hero__subtitle strong {
-    @apply font-semibold text-ink;
+  .delta__code--2 {
+    left: 50%;
+    top: 0;
+    transform: rotate(60deg);
+  }
+  .delta__code--3 {
+    left: 0;
+    bottom: 0;
+  }
+
+  .hero__mouse {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.4rem;
+    opacity: 0;
+    transform: translate3d(var(--mouse-x, 0), var(--mouse-y, 0), calc(var(--lift) * 0.7));
+    transition: opacity 0.3s;
+  }
+  .hero[data-mouse] .hero__mouse {
+    opacity: 1;
+  }
+
+  /* Words */
+  .hero__text {
+    position: relative;
+    padding-block: 6rem clamp(2.5rem, 7svh, 5rem);
+    pointer-events: none;
+  }
+  .hero__text a {
+    pointer-events: auto;
+  }
+  .hero__title {
+    font-size: clamp(2.35rem, 1.35rem + 2.9vw, 4.75rem); /* longest line: 7.95em */
+    line-height: 0.98;
+  }
+  .hero__title span {
+    display: block;
+    max-width: 9em;
+  }
+  .hero__lead {
+    display: grid;
+    max-width: 27rem;
+    margin-top: 1.5rem;
+  }
+  /* While a light is off its message takes the same spot, so nothing moves */
+  .hero__lead > span {
+    grid-area: 1 / 1;
+  }
+  .hero__lead > span:not(:last-child) {
+    visibility: hidden;
+  }
+  /* Without red, the long shadow behind the words is plain blue: too dark to read on. An outline in
+     the colour of the wall keeps the letters clear of it. */
+  .hero[data-off='praveen'] :is(.hero__title, .hero__lead) {
+    -webkit-text-stroke: 0.24em var(--wall);
+    paint-order: stroke fill;
   }
   .hero__actions {
-    @apply flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: 2rem;
+  }
+
+  /* Lamps */
+  .lamp {
+    position: absolute;
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    line-height: 1;
+    touch-action: none;
+    cursor: grab !important;
+  }
+  .lamp:active {
+    cursor: grabbing !important;
+  }
+  .lamp__bulb {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0.28rem solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--c);
+    transition: scale 0.2s;
+  }
+  .lamp__name {
+    padding: 0.25rem 0.45rem;
+    background: var(--wall);
+  }
+  .lamp:hover .lamp__bulb {
+    scale: 1.2;
+  }
+  .lamp[aria-pressed='false'] .lamp__bulb {
+    background: transparent;
+  }
+  .lamp--praveen {
+    --c: var(--color-red);
+    left: var(--praveen-x);
+    top: var(--praveen-y);
+    translate: -0.875rem -50%;
+  }
+  .lamp--hemanth {
+    --c: var(--color-green);
+    left: var(--hemanth-x);
+    top: var(--hemanth-y);
+    flex-direction: row-reverse;
+    translate: calc(-100% + 0.875rem) -50%;
+  }
+  .lamp--navaneeth {
+    --c: var(--color-blue);
+    left: var(--navaneeth-x);
+    top: var(--navaneeth-y);
+    translate: -0.875rem -50%;
+  }
+  .hero__hint {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(2.5rem, 7svh, 5rem);
+    max-width: 17rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--wall);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    pointer-events: none;
+  }
+
+  /* Upright screens: the triangle on top (as tall as the words leave room for), the words below it */
+  @media (width < 64rem) and (orientation: portrait) {
+    .hero {
+      --stage: calc(100svh - 26rem); /* corrected by Hero.jsx */
+      --side: min(62vw, var(--stage) * 0.66);
+      --lift: calc(var(--side) * 0.4);
+      --object-x: 55%;
+      --object-y: calc(var(--stage) * 0.62);
+      --praveen-x: 9%;
+      --praveen-y: calc(var(--stage) * 0.58);
+      --hemanth-x: 94%;
+      --hemanth-y: max(var(--stage) * 0.34, 5.75rem); /* clear of the menu bar */
+      --navaneeth-x: 30%;
+      --navaneeth-y: calc(var(--stage) - 1.9rem);
+      min-height: 100svh;
+    }
+    .hero__text {
+      margin-top: clamp(12.5rem, 100svh - 22rem, 18rem);
+      padding-top: 0;
+    }
+    .hero__title {
+      font-size: clamp(min(2.35rem, 10.2vw), 7.4vw, 4.75rem);
+    }
+    .hero__hint {
+      display: none;
+    }
+  }
+  /* Phones held sideways */
+  .hero {
+    @variant short {
+      --object-x: 74%;
+      --object-y: 52%;
+      --praveen-x: 52%;
+      --praveen-y: 27%;
+      --navaneeth-x: 68%;
+      --navaneeth-y: 86%;
+      --side: min(38vw, 74svh);
+      min-height: max(100svh, 20rem);
+    }
+  }
+  .hero__text {
+    @variant short {
+      padding-block: 4rem 1rem;
+    }
+  }
+  .hero__title {
+    @variant short {
+      font-size: clamp(1.6rem, 8.6svh, 2.4rem);
+    }
+  }
+  .hero__lead {
+    @variant short {
+      max-width: 22rem;
+      margin-top: 0.75rem;
+      font-size: 0.9375rem;
+    }
+  }
+  .hero__actions {
+    @variant short {
+      margin-top: 1rem;
+    }
+  }
+  .hero__hint {
+    @variant short {
+      display: none;
+    }
   }
 }

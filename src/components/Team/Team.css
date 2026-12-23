@@ -1,16 +1,191 @@
 @reference "../../index.css";
 
 @layer components {
-  .team__grid {
-    @apply grid border-l border-t border-line md:grid-cols-2 lg:grid-cols-3;
+  .team {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .team__head .title {
+    max-width: 17em;
+  }
+  .team__head .lead {
+    margin-top: 1.5rem;
   }
 
-  /* Tablets (2 columns): a lone last card spans the full row, portrait beside its details,
-     instead of leaving an empty half-row */
-  .team__grid > .team-card:last-child:nth-child(odd) {
-    @apply md:max-lg:col-span-2 md:max-lg:grid md:max-lg:grid-cols-2;
+  /* Follows along while the three strips scroll by underneath */
+  .team__ask {
+    position: sticky;
+    top: 4rem;
+    z-index: 10;
+    margin-top: 2rem;
+    padding-block: 1rem;
+    background: var(--color-ink);
   }
-  .team__grid > .team-card:last-child:nth-child(odd) .team-card__media {
-    @apply md:max-lg:border-b-0 md:max-lg:border-r;
+  .team__ask .wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.4rem, 1.2vw, 1.25rem);
+  }
+  .team__ask button {
+    min-height: 3.25rem;
+    padding: 0.5rem 0.35rem;
+    border: 3px solid #fff;
+    font-family: var(--font-display);
+    font-size: clamp(0.8125rem, 0.6rem + 0.8vw, 1.2rem);
+    font-stretch: 92%;
+    font-weight: 700;
+    line-height: 1.15;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .team__ask button:hover,
+  .team__ask button[aria-pressed='true'] {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  /* The pixel: three strips with the screen's black grid between them */
+  .pixel {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .strip {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    padding: 1.1rem;
+    color: var(--color-ink);
+  }
+  .strip--praveen {
+    background: var(--color-red);
+  }
+  .strip--hemanth {
+    background: var(--color-green);
+  }
+  .strip--navaneeth {
+    background: var(--color-blue);
+    color: #fff;
+  }
+  .strip h3 {
+    margin-block: 1.1rem 0.9rem;
+    font-size: clamp(2rem, 1.2rem + 2vw, 3rem);
+    line-height: 1;
+  }
+
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .portrait__photo {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .portrait__photo.is-visible {
+    pointer-events: auto;
+    opacity: 1;
+  }
+  .portrait button {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 600;
+  }
+  .portrait button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .portrait button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  /* What each of us says, with the pointer of a speech bubble */
+  .strip__answers {
+    display: grid;
+  }
+  .answer {
+    position: relative;
+    grid-area: 1 / 1;
+    padding: 1.35rem 1.25rem 1.5rem;
+    margin-top: 0.9rem;
+    background: #fff;
+    color: var(--color-ink);
+    line-height: 1.5;
+    visibility: hidden;
+  }
+  .answer.is-active {
+    visibility: visible;
+  }
+  @media (scripting: none) {
+    .answer {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+  .answer::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    bottom: 100%;
+    width: 1.75rem;
+    height: 1.1rem;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+  .answer__lead {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .answer dl {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .answer dt {
+    font-size: 0.875rem;
+  }
+  .answer dd {
+    font-weight: 600;
+  }
+  .answer__skills {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+  .answer__links {
+    display: grid;
+    justify-items: start;
+    gap: 1.35rem;
+    padding-block: 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  @media (width >= 48rem) {
+    .pixel {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.6rem, 1.2vw, 1.25rem);
+    }
+    .strip {
+      padding: clamp(0.75rem, 1.3vw, 1.5rem);
+    }
+  }
+  .team__ask {
+    @variant short {
+      position: static;
+    }
   }
 }

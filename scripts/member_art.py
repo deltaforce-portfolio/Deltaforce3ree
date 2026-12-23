@@ -1,5 +1,5 @@
 """
-Generate character-art portraits (symbols, letters, numbers) for the team cards using Pillow.
+Generate character-art portraits (symbols, letters, numbers) for the team section using Pillow.
 
 Two modes per member:
   • No photo  → the member's initial drawn in heavy glyphs on a field of faint marks.
@@ -29,7 +29,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 # ── Settings ────────────────────────────────────────────────────────────────
 MEMBERS = ["Praveen", "Hemanth", "Navaneeth"]
-WIDTH, HEIGHT = 800, 1000  # 4:5, matches .team-card__media
+WIDTH, HEIGHT = 800, 1000  # 4:5, matches .portrait in Team.css
 GRID_COLS = 96  # digits per row (more = finer detail, smaller digits)
 CELL_ASPECT = 1.6  # cell height / width (monospace digits are ~0.6 wide)
 TONES = 16  # shading levels (rows of GLYPH_RAMP)

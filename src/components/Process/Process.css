@@ -1,26 +1,137 @@
 @reference "../../index.css";
 
 @layer components {
+  .process {
+    background: var(--color-cyan);
+    overflow: clip;
+  }
+  .process__head {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  }
+
+  /* Stays in view on phones and tablets while the steps scroll by underneath */
+  .ride {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-top: 1.5rem;
+    padding-top: 4.5rem;
+    background: var(--color-cyan);
+    box-shadow: 0 0 0 100vmax var(--color-cyan);
+    clip-path: inset(0 -100vmax);
+  }
+  .ride svg {
+    display: block;
+    width: max(100%, 56rem);
+    overflow: visible;
+  }
+  .ride__ground,
+  .ride__board {
+    stroke: var(--color-ink);
+    stroke-width: 6;
+  }
+  .ride__board {
+    stroke-width: 14;
+  }
+  .ride__marks {
+    stroke: var(--color-cyan);
+    stroke-width: 14;
+  }
+  .roller__eye {
+    fill: var(--color-cyan);
+  }
+
+  .cargo path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 5;
+  }
+  .cargo .cargo__sheet {
+    fill: #fff;
+    stroke-width: 6;
+  }
+  .cargo__question {
+    font: 850 60px var(--font-display);
+  }
+  .cargo__question,
+  .cargo__blocks,
+  .cargo__flag {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .cargo[data-step='0'] .cargo__question,
+  .cargo:not([data-step='0']) .cargo__blocks,
+  .cargo[data-step='3'] .cargo__flag {
+    opacity: 1;
+  }
+  .cargo[data-step='1'] .cargo__blocks path {
+    stroke-dasharray: 7 5;
+  }
+  .cargo[data-step='2'] .cargo__blocks path {
+    fill: var(--color-ink);
+  }
+  .cargo[data-step='3'] {
+    .cargo__blocks path {
+      fill: var(--color-pink);
+    }
+    .cargo__blocks path:nth-child(2) {
+      fill: var(--color-yellow);
+    }
+    .cargo__blocks path:nth-child(3) {
+      fill: var(--color-green);
+    }
+    .cargo__flag {
+      fill: var(--color-red);
+    }
+  }
+
   .process__steps {
-    @apply grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4;
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 2rem;
   }
-  .process-step {
-    @apply border-b border-line py-8 sm:pr-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0;
+  .process__steps h3 {
+    font-size: clamp(1.7rem, 1.1rem + 1.5vw, 2.4rem);
+    line-height: 1.05;
+    transition: font-stretch 0.35s;
   }
-  .process-step__number {
-    @apply mb-10 block font-display text-7xl font-medium leading-none tracking-[-0.05em] text-ink transition-colors duration-200 sm:mb-16;
+  .process__steps p {
+    max-width: 26rem;
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
-  .process-step:hover .process-step__number {
-    @apply text-muted;
+  /* The step being ridden through stretches out */
+  .process__steps li:not([data-on]) h3 {
+    font-stretch: 72%;
   }
-  .process-step__title {
-    @apply mb-3 flex items-center gap-2.5 text-2xl font-medium tracking-tight;
+  .process__steps li[data-on] h3 {
+    font-stretch: 130%;
   }
-  .process-step__title::before {
-    content: '';
-    @apply h-2.5 w-2.5 bg-lime outline outline-1 outline-ink;
+
+  @media (width >= 60rem) {
+    .process__head {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: end;
+    }
+    .ride {
+      position: relative;
+      margin-top: clamp(2rem, 4vw, 4rem);
+      padding-top: 0;
+      clip-path: none;
+      box-shadow: none;
+    }
+    .process__steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding-top: 2.5rem;
+    }
   }
-  .process-step__text {
-    @apply max-w-xs text-sm leading-relaxed text-muted-strong;
+  .ride {
+    @variant short {
+      position: relative;
+      padding-top: 0;
+    }
   }
 }
