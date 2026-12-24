@@ -3,24 +3,30 @@
 @layer components {
   /* A green corner with an ink edge, so it shows up on every section colour, green included */
   .whatsapp-button {
+    --size: 6.5rem;
+    --inset: 0.95rem;
+    --notch-right: env(safe-area-inset-right, 0px);
     position: fixed;
     right: 0;
     bottom: 0;
     z-index: 40;
     display: flex;
-    width: 6.5rem;
-    height: 6.5rem;
+    /* Grows by what the notch and the home bar cover, so the icon itself stays clear of them */
+    width: calc(var(--size) + var(--notch-right) + var(--home-bar));
+    aspect-ratio: 1;
     align-items: flex-end;
     justify-content: flex-end;
-    padding: 0.95rem;
+    padding: 0 calc(var(--inset) + var(--notch-right)) calc(var(--inset) + var(--home-bar)) 0;
     background: linear-gradient(135deg, var(--color-ink) calc(50% + 6px), var(--color-green) 0);
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
     color: var(--color-ink);
     transform-origin: 100% 100%;
     transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
   }
-  .whatsapp-button:hover {
-    scale: 1.18;
+  .whatsapp-button {
+    @variant hover {
+      scale: 1.18;
+    }
   }
   .whatsapp-button:focus-visible {
     background: #fff;
@@ -31,16 +37,14 @@
   }
   @media (width < 40rem) {
     .whatsapp-button {
-      width: 5.25rem;
-      height: 5.25rem;
-      padding: 0.65rem;
+      --size: 5.25rem;
+      --inset: 0.65rem;
     }
   }
   .whatsapp-button {
     @variant short {
-      width: 5rem;
-      height: 5rem;
-      padding: 0.6rem;
+      --size: 5rem;
+      --inset: 0.6rem;
     }
   }
 }

@@ -4,10 +4,27 @@ import { StrictMode } from 'react';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App.jsx';
 import NotFound from './components/NotFound/NotFound.jsx';
-import { site, team, teamSocials } from './data/content.js';
+import { faqs, navLinks, projects, services, site, team, teamSocials, workflow } from './data/content.js';
 import { isRealUrl } from './utils/links.js';
 
+/** Some drawings need a fixed number of things. Stops the build with the reason, not a broken page. */
+function checkCounts() {
+  const needed = [
+    ['navLinks', navLinks.length, 9],
+    ['team', team.length, 3],
+    ['services', services.length, 4],
+    ['projects', projects.length, 3],
+    ['workflow', workflow.length, 4],
+    ['faqs', Math.min(faqs.length, 6), 6], // more than six is fine
+  ];
+  const wrong = needed.filter(([, count, right]) => count !== right);
+  if (!wrong.length) return;
+  const list = wrong.map(([name, count, right]) => `${name} has ${count} and needs ${right}`).join('; ');
+  throw new Error(`src/data/content.js: ${list}. See "How many" in README.md.`);
+}
+
 export function render() {
+  checkCounts();
   return renderToString(
     <StrictMode>
       <App />

@@ -34,7 +34,7 @@ export default function Nav() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(Math.min(last, sections.indexOf(e.target)))),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    sections.forEach((s) => observer.observe(s));
+    sections.forEach((s) => s && observer.observe(s)); // a broken section is missing (see ErrorBoundary)
     return () => observer.disconnect();
   }, []);
 

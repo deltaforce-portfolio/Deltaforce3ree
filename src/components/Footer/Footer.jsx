@@ -19,7 +19,7 @@ const PROFILES = [
  */
 export default function Footer() {
   const corners = useRef(null);
-  const seen = useSeen(corners);
+  const seen = useSeen(corners, 0.5);
 
   return (
     <footer className="footer">

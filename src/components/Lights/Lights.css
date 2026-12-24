@@ -20,7 +20,7 @@
   .lights-note {
     position: fixed;
     left: var(--gutter);
-    bottom: 1.25rem;
+    bottom: calc(1.25rem + var(--home-bar));
     z-index: 30; /* the hero covers it, and says the same in its own text */
     max-width: min(24rem, 100vw - 2 * var(--gutter) - 5rem);
   }

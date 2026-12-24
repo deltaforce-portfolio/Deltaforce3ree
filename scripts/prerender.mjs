@@ -1,7 +1,7 @@
 // Inserts the server-rendered page into dist/index.html so content shows before any JS runs,
-// and writes dist/404.html, which GitHub Pages serves for unknown URLs.
+// and writes dist/404.html, which GitHub Pages serves for unknown URLs, and dist/sitemap.xml.
 // Runs after `vite build` and `vite build --ssr` (see the "build" script in package.json).
-import { readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -33,5 +33,17 @@ notFound = swap(notFound, /<title>.*?<\/title>/, '<title>Page not found — Delt
 notFound = swap(notFound, /\s*<script type="module"[^>]*><\/script>/, '');
 await writeFile(`${root}dist/404.html`, notFound);
 
+// For search engines: the one page there is
+const { url } = structuredData;
+await writeFile(
+  `${root}dist/sitemap.xml`,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${url}</loc></url>
+</urlset>
+`,
+);
+await appendFile(`${root}dist/robots.txt`, `Sitemap: ${url}sitemap.xml\n`);
+
 await rm(ssrDir, { recursive: true, force: true });
-console.log('prerender: wrote dist/index.html and dist/404.html');
+console.log('prerender: wrote dist/index.html, dist/404.html and dist/sitemap.xml');

@@ -11,6 +11,19 @@
 /* Phones held sideways: wide but very short */
 @custom-variant short (@media (orientation: landscape) and (height < 32rem));
 
+/* Under a mouse, or reached with the Tab key. Like Tailwind's own `hover`, it leaves touch screens out:
+   there :hover would stick after a tap. */
+@custom-variant aimed {
+  &:focus-visible {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-ink: #0c0c16;
 
@@ -33,7 +46,12 @@
 
 @layer base {
   :root {
-    --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+    color-scheme: only light;
+    /* What a phone's notch, status bar and home bar take from the edges of the screen */
+    --notch: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --status-bar: env(safe-area-inset-top, 0px);
+    --home-bar: env(safe-area-inset-bottom, 0px);
+    --gutter: max(clamp(1.25rem, 4.5vw, 4.5rem), var(--notch));
   }
   html {
     scroll-behavior: smooth;
@@ -75,6 +93,10 @@
   summary {
     cursor: pointer;
   }
+  /* So nothing reached with the Tab key ends up underneath the menu bar */
+  a, button, input, select, textarea {
+    scroll-margin-block: 5.5rem 2rem;
+  }
   ::selection {
     background: var(--color-pink);
     color: var(--color-ink);
@@ -95,6 +117,7 @@
   .wrap {
     width: min(100% - 2 * var(--gutter), 92rem);
     margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr); /* where it is a grid, long words can't widen it */
   }
   .section {
     position: relative;
@@ -131,10 +154,11 @@
     background: #fff;
     color: var(--color-ink);
   }
-  .btn:hover,
-  .btn:focus-visible {
-    translate: 0 -2px;
-    box-shadow: 0.45rem 0.45rem 0 var(--color-yellow), -0.45rem 0.45rem 0 var(--color-pink), 0 -0.45rem 0 var(--color-cyan);
+  .btn {
+    @variant aimed {
+      translate: 0 -2px;
+      box-shadow: 0.45rem 0.45rem 0 var(--color-yellow), -0.45rem 0.45rem 0 var(--color-pink), 0 -0.45rem 0 var(--color-cyan);
+    }
   }
   .btn__tip {
     width: 0.7rem;
@@ -157,12 +181,46 @@
     position: absolute;
     inset: -0.75rem -0.4rem;
   }
-  .link:hover {
-    text-decoration-thickness: 6px;
+  .link {
+    @variant hover {
+      text-decoration-thickness: 6px;
+    }
   }
 
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-3 font-semibold text-white transition focus:translate-y-0;
+  }
+}
+
+/* High contrast, a Windows setting, paints the page in the visitor's own colours and takes backgrounds away.
+   Buttons, fields and whatever is switched on have to look like it without one; drawings keep their colours. */
+@media (forced-colors: active) {
+  * {
+    -webkit-text-stroke: 0;
+  }
+  .btn,
+  .nav__menu,
+  input,
+  select,
+  textarea {
+    border: 2px solid;
+  }
+  select {
+    appearance: auto;
+  }
+  [aria-pressed='true'],
+  [aria-pressed='true'] * {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .frames,
+  .ride,
+  .beams {
+    forced-color-adjust: none;
+  }
+  .frames {
+    background: var(--color-yellow);
   }
 }
 

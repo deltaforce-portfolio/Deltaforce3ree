@@ -2,13 +2,16 @@
 
 @layer components {
   .footer {
-    --side: min(50vw, 40rem); /* of each corner */
+    /* Of each corner. On low screens they get smaller, so the page doesn't end with one behind the menu bar */
+    --side: min(50vw, 40rem, max(8rem, (100svh - 8rem - var(--home-bar)) / 0.866));
     position: relative;
     overflow: clip;
     background: var(--color-ink);
     color: #fff;
   }
   .footer__top {
+    position: relative;
+    z-index: 1; /* in front of the third corner, which reaches up here until it folds down */
     display: grid;
     gap: 2rem 4rem;
     padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
@@ -30,10 +33,12 @@
     align-items: center;
     font-weight: 600;
   }
-  .footer__links a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.3em;
+  .footer__links a {
+    @variant hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.3em;
+    }
   }
 
   /* Two corners stand on the bottom edge; the third hangs between them */
@@ -45,6 +50,7 @@
     perspective: calc(var(--side) * 5);
   }
   .corner {
+    container-type: inline-size;
     position: absolute;
     bottom: 0;
     display: flex;
@@ -77,19 +83,24 @@
   }
   /* Before it is seen the third corner is still the tip of the triangle, standing on the other two */
   @media (scripting: enabled) {
-    .corners:not([data-folded]) .corner--hemanth {
+    .corners:not([data-folded], :focus-within) .corner--hemanth {
       transform: rotateX(180deg);
     }
     .corner--hemanth > div {
       opacity: 0;
       transition: opacity 0.4s 1.1s;
     }
-    .corners[data-folded] .corner--hemanth > div {
+    .corners:is([data-folded], :focus-within) .corner--hemanth > div {
       opacity: 1;
+    }
+    /* The Tab key can be quicker than the fold, and its links have to be there by then */
+    .corners:focus-within .corner--hemanth,
+    .corners:focus-within .corner--hemanth > div {
+      transition: none;
     }
   }
   .corner h2 {
-    font-size: max(0.8rem, var(--side) * 0.085);
+    font-size: min(max(0.8rem, var(--side) * 0.085), var(--side) * 0.12);
     font-stretch: 100%;
     line-height: 1.1;
   }
@@ -99,8 +110,8 @@
   }
   .corner a {
     display: grid;
-    width: min(2.4rem, var(--side) * 0.22);
-    height: 2.75rem;
+    width: min(2.4rem, var(--side) * 0.2);
+    height: min(2.75rem, var(--side) * 0.32);
     place-items: center;
   }
   .corner a:focus-visible {
@@ -116,6 +127,15 @@
     .footer__top nav {
       justify-self: end;
     }
+  }
+  /* On the smallest phones the names are narrower, to stay inside their triangle */
+  @container (width < 12rem) {
+    .corner h2 {
+      font-stretch: 75%;
+    }
+  }
+  /* Room for words beside the icons */
+  @container (width >= 30rem) {
     .corner a {
       display: inline-flex;
       width: auto;
@@ -124,9 +144,11 @@
       padding-inline: 0.6rem;
       font-weight: 600;
     }
-    .corner a:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.3em;
+    .corner a {
+      @variant hover {
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
     }
     .corner__label {
       position: static;
@@ -139,7 +161,7 @@
   }
 
   .footer__legal {
-    padding: 1.1rem var(--gutter);
+    padding: 1.1rem var(--gutter) calc(1.1rem + var(--home-bar));
     border-top: 6px solid #fff;
     font-size: 0.9375rem;
     text-align: center;

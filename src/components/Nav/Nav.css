@@ -8,7 +8,7 @@
     z-index: 60;
     display: flex;
     justify-content: space-between;
-    padding: 1rem var(--gutter) 0;
+    padding: calc(1rem + var(--status-bar)) var(--gutter) 0;
     pointer-events: none;
     font-family: var(--font-display);
     font-weight: 750;
@@ -38,9 +38,11 @@
     padding-inline: 1.1rem;
     transition: background-color 0.2s, color 0.2s;
   }
-  .nav__cta:hover {
-    background: var(--color-yellow);
-    color: var(--color-ink);
+  .nav__cta {
+    @variant hover {
+      background: var(--color-yellow);
+      color: var(--color-ink);
+    }
   }
   .nav__menu {
     gap: 0.7rem;
@@ -55,8 +57,12 @@
     stroke-width: 0.22;
     transition: fill 0.4s;
   }
-  .nav__menu:hover polygon {
-    fill: #fff;
+  .nav__menu {
+    @variant hover {
+      polygon {
+        fill: #fff;
+      }
+    }
   }
   .nav :focus-visible {
     outline-color: var(--color-ink);
@@ -83,13 +89,15 @@
     }
   }
 
-  /* The same triangle, large enough to choose from */
+  /* The same triangle, large enough to choose from. If it would get too small to read it keeps its size,
+     and the menu scrolls. */
   .menu {
-    --side: min(100vw - 1.25rem, (100svh - 12.5rem) / 0.866, 58rem);
+    --side: min(100vw - 1.25rem, max(19rem, (100svh - 12.5rem) / 0.866), 58rem);
     width: 100%;
     max-width: none;
     height: 100dvh;
     max-height: none;
+    padding-block: 1rem;
     background: var(--color-ink);
     color: #fff;
     overflow: auto;
@@ -98,13 +106,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: safe center; /* when it scrolls, it starts at the tip */
     gap: 2rem;
   }
   .menu__close {
-    position: absolute;
+    position: fixed;
+    z-index: 1;
     right: var(--gutter);
-    top: 1rem;
+    top: calc(1rem + var(--status-bar));
     min-height: 3rem;
     padding-inline: 1.1rem;
     background: #fff;
@@ -161,13 +170,14 @@
     color: #fff;
   }
   /* clip-path hides outlines, so hover, focus and "you are here" change the fill or the text */
-  .menu__cell a:hover,
-  .menu__cell a:focus-visible {
-    background: #4a4a5c;
-    color: #fff;
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.2em;
+  .menu__cell a {
+    @variant aimed {
+      background: #4a4a5c;
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.2em;
+    }
   }
   .menu__cell a[aria-current] {
     text-decoration: underline;
@@ -176,19 +186,48 @@
   }
   .menu__contact {
     display: flex;
+    max-width: 100%;
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem 2.5rem;
+    padding-inline: var(--gutter);
+  }
+  .menu__contact a {
+    overflow-wrap: anywhere;
   }
   html:has(.menu[open]) {
     overflow: hidden;
   }
 
-  .nav,
-  .menu {
+  /* On the smallest phones the words are narrower, so they can be taller */
+  @media (width < 21.5rem) {
+    .menu__cell a {
+      font-size: calc(var(--side) / 21);
+      font-stretch: 70%;
+    }
+  }
+  /* Only with the browser's text size turned up: keeps the tip clear of the Close button */
+  @media (width < 17.5rem) {
+    .menu {
+      padding-top: 5rem;
+    }
+  }
+  .nav {
     @variant short {
-      --side: min(60vw, (100svh - 5.5rem) / 0.866);
-      padding-top: 0.5rem;
+      padding-top: calc(0.5rem + var(--status-bar));
+    }
+  }
+  /* Phones held sideways: the contact links go beside the tip, and the triangle gets the full height */
+  @media (orientation: landscape) and (height < 32rem) and (width >= 34rem) {
+    .menu {
+      --side: max(19rem, (100svh - 2rem) / 0.866);
+    }
+    .menu__contact {
+      position: absolute;
+      left: 0;
+      top: 1.6rem;
+      flex-direction: column;
+      gap: 1.25rem;
     }
   }
 }

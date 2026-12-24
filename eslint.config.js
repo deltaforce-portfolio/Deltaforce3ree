@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist', 'dist-ssr']),
+  globalIgnores(['dist', 'dist-ssr', 'test-results', 'playwright-report']),
   js.configs.recommended,
   {
     files: ['src/**/*.{js,jsx}'],
@@ -17,5 +17,9 @@ export default defineConfig([
   {
     files: ['*.config.js', 'scripts/**/*.mjs'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: { globals: globals.browser }, // for the parts that run in the page
   },
 ]);
