@@ -1,0 +1,143 @@
+@reference "../../index.css";
+
+@layer components {
+  .questions__head {
+    display: grid;
+    gap: 1.5rem 6vw;
+  }
+  .questions__list {
+    margin-top: 3rem;
+    border-top: var(--hair) solid var(--line);
+  }
+  .questions__list > li {
+    display: grid;
+    grid-template-columns: 4ch minmax(0, 1fr);
+    border-bottom: var(--hair) solid var(--line);
+  }
+  .questions__number {
+    padding-top: 1rem;
+    color: var(--soft);
+  }
+  .questions__list h3 {
+    font-size: 1.0625rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  .questions__list h3 button {
+    width: 100%;
+    min-height: 3.5rem;
+    padding-block: 1rem;
+    text-align: left;
+  }
+  .questions__list h3 > span {
+    display: none;
+  }
+  .questions__answer {
+    grid-column: 2;
+    padding-bottom: 1.4rem;
+    text-wrap: pretty;
+  }
+  .questions__list > li:not([data-open]) .questions__answer {
+    display: none;
+  }
+  @media (scripting: none) {
+    .questions__list > li .questions__answer {
+      display: block !important;
+    }
+  }
+  .questions__state {
+    display: none;
+  }
+
+  .questions__list .questions__yours {
+    padding-bottom: 1.5rem;
+    border-bottom: 0;
+    background: var(--color-mark);
+    box-shadow: 0 0 0 100vmax var(--color-mark);
+    clip-path: inset(0 calc(-1 * var(--gutter)));
+  }
+  .questions__yours .questions__number {
+    color: inherit;
+  }
+  .questions__yours h3 {
+    padding-block: 1rem 0.75rem;
+  }
+  .questions__yours form {
+    grid-column: 2;
+  }
+  .questions__yours textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: var(--hair) solid var(--color-ink);
+    background: #fff;
+    resize: vertical;
+  }
+  .questions__yours form > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+  }
+  /* Yellow on yellow would vanish */
+  .questions__yours .btn:not(.btn--plain) {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .questions__yours .btn {
+    @variant aimed {
+      background: #fff;
+      color: var(--color-ink);
+    }
+  }
+
+  @media (width >= 60rem) {
+    .questions__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .questions__list > li {
+      grid-template-columns: 4ch minmax(0, 5fr) minmax(0, 7fr) 8ch;
+      column-gap: 2rem;
+    }
+    .questions__list h3 {
+      padding-block: 1.35rem 1.5rem;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+    .questions__number {
+      padding-top: 1.4rem;
+    }
+    .questions__list h3 button {
+      display: none;
+    }
+    .questions__list h3 > span {
+      display: inline;
+    }
+    .questions__list > li:not([data-open]) .questions__answer,
+    .questions__answer {
+      display: block;
+      grid-column: 3;
+      padding-block: 1.4rem 1.5rem;
+    }
+    .questions__state {
+      display: block;
+      grid-area: 1 / 4;
+      justify-self: end;
+      padding-top: 1.4rem;
+      color: var(--color-green);
+      font-weight: 700;
+    }
+    .questions__yours .questions__state {
+      color: inherit;
+    }
+    .questions__list .questions__yours {
+      padding-bottom: 0;
+      clip-path: inset(0 -1.5rem);
+    }
+    .questions__yours form {
+      grid-column: 3;
+      padding-block: 1.4rem 1.6rem;
+    }
+  }
+}

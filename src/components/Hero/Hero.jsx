@@ -1,192 +1,159 @@
-import { useEffect, useRef } from 'react';
-import { lightOff, team } from '../../data/content.js';
-import { prefersReducedMotion } from '../../utils/motion.js';
+import { useEffect, useRef, useState } from 'react';
+import Section from '../Section/Section.jsx';
+import Triangle from '../Triangle/Triangle.jsx';
+import { SIZE, mix, toCode } from '../Triangle/triangle.js';
+import { team } from '../../data/content.js';
+import { tell } from '../../utils/bus.js';
 import './Hero.css';
 
-/*
- * A white wall lit by three lamps: red (Praveen), green (Hemanth) and blue (Navaneeth). A triangle
- * floats in front of it. Where it blocks one lamp the other two still shine, so every lamp leaves a
- * shadow in the colour the other two make, and where shadows cross the colours are mixed again.
- *
- * Each lamp is one layer: the wall in that lamp's colour with the shadow in black. The layers are
- * added together, as light is. CSS perspective is exactly how a lamp throws a shadow, with
- * `perspective-origin` as the place it hangs, so the browser works out the shadows by itself.
- */
+const STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
-/** One line of code along each side, in the language each of us would use. */
-const CODE = [
-  [['def ', 'pink'], ['build', 'cyan'], ['(idea): '], ['ship', 'cyan'], ['(idea)']],
-  [['<'], ['App ', 'cyan'], ['builtFor', 'yellow'], ['={you} />']],
-  [['.idea ', 'yellow'], ['{ '], ['display', 'cyan'], [': block; }']],
-];
+const digits = (n) => n.toFixed(2).padStart(5);
 
-function Triangle({ code }) {
-  return (
-    <div className="delta">
-      <svg viewBox="0 0 100 86.6">
-        <path fillRule="evenodd" d="M50 0 100 86.6H0ZM50 32 27.71 70.6H72.29Z" />
-      </svg>
-      {code &&
-        CODE.map((line, i) => (
-          <p key={i} className={`delta__code delta__code--${i + 1}`}>
-            {line.map(([text, color]) => (
-              <span key={text} style={color && { color: `var(--color-${color})` }}>
-                {text}
-              </span>
-            ))}
-          </p>
-        ))}
-    </div>
-  );
+/** Where the pointer is, in the triangle's own space. */
+function locate(event, stage) {
+  const box = stage.getBoundingClientRect();
+  return [((event.clientX - box.left) / box.width) * SIZE.width, ((event.clientY - box.top) / box.height) * SIZE.height];
 }
 
-/** Drag to move the light, click to switch it off. Arrow keys move it too. */
-function Lamp({ person, on, onToggle, wall }) {
-  const dragged = useRef(false);
+/** A corner of the triangle, and whose it is. Pull it, or move it with the arrow keys. */
+function Corner({ index, point, move, commit }) {
+  const grip = useRef(null); // where on the corner the pointer took hold
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const { id, name } = team[index];
+  const [x, y] = toCode(point);
 
-  const moveTo = (x, y) => {
-    const clamp = (v) => `${Math.min(95, Math.max(5, v)).toFixed(2)}%`;
-    wall.current.style.setProperty(`--${person.id}-x`, clamp(x));
-    wall.current.style.setProperty(`--${person.id}-y`, clamp(y));
+  const finish = () => {
+    if (!grip.current) return;
+    grip.current = null;
+    commit(index);
   };
-  const onPointerMove = (e) => {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-    if (!dragged.current && Math.hypot(e.movementX, e.movementY) < 1) return;
-    dragged.current = true;
-    const box = wall.current.getBoundingClientRect();
-    moveTo(((e.clientX - box.left) / box.width) * 100, ((e.clientY - box.top) / box.height) * 100);
-  };
-  const onKeyDown = (e) => {
-    const step = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const box = wall.current.getBoundingClientRect();
-    const bulb = e.currentTarget.firstChild.getBoundingClientRect();
-    const x = ((bulb.left + bulb.width / 2 - box.left) / box.width) * 100;
-    const y = ((bulb.top + bulb.height / 2 - box.top) / box.height) * 100;
-    moveTo(x + step[0], y + step[1]);
+  // A run of key presses is one change: it is written down once the keys have been quiet for a moment
+  const settle = () => {
+    if (!timer.current) return;
+    clearTimeout(timer.current);
+    timer.current = 0;
+    commit(index);
   };
 
   return (
     <button
       type="button"
-      className={`lamp lamp--${person.id}`}
-      aria-label={`${person.name}'s light. Arrow keys move it.`}
-      aria-pressed={on}
-      onPointerDown={(e) => {
-        dragged.current = false;
-        e.currentTarget.setPointerCapture(e.pointerId);
+      className={`corner corner--${id}`}
+      style={{ left: `${(point[0] / SIZE.width) * 100}%`, top: `${(point[1] / SIZE.height) * 100}%` }}
+      data-right={point[0] > SIZE.width * 0.62 || undefined}
+      aria-label={`${name}, corner at ${x.toFixed(2)}, ${y.toFixed(2)}. Pull it, or use the arrow keys.`}
+      onPointerDown={(event) => {
+        if (event.button) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const at = locate(event, event.currentTarget.parentElement);
+        grip.current = [at[0] - point[0], at[1] - point[1]];
       }}
-      onPointerMove={onPointerMove}
-      onKeyDown={onKeyDown}
-      onClick={() => !dragged.current && onToggle(person.id)}
+      onPointerMove={(event) => {
+        if (!grip.current) return;
+        const at = locate(event, event.currentTarget.parentElement);
+        move(index, [at[0] - grip.current[0], at[1] - grip.current[1]]);
+      }}
+      onPointerUp={finish}
+      onPointerCancel={finish}
+      onKeyDown={(event) => {
+        const step = STEP[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const by = event.shiftKey ? 5 : 20;
+        move(index, [point[0] + step[0] * by, point[1] + step[1] * by]);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(settle, 900);
+      }}
+      onBlur={settle}
     >
-      <span className="lamp__bulb" aria-hidden="true" />
-      <span className="lamp__name">{person.name}</span>
+      <i />
+      <span>{name}</span>
     </button>
   );
 }
 
-export default function Hero({ off, onToggle }) {
-  const wall = useRef(null);
-  const text = useRef(null);
+/** The program that draws the triangle. Its numbers follow the corners. */
+function Code({ points, shares, last }) {
+  let note = `// change ${last.n + 1} is yours`;
+  if (last.by === 'you') note = `// change ${last.n}, ${last.when}: ${last.text}`;
+  if (shares) note = `// here: ${team.map(({ id }, i) => `${Math.round(shares[i] * 100)}% ${id}`).join(', ')}`;
+  return (
+    <pre className="hero__code" aria-hidden="true">
+      <i>{'// Hello, triangle: the first thing\n// every graphics programmer draws.\n// Pull one of its corners.\n'}</i>
+      {'draw([\n'}
+      {points.map((point, i) => {
+        const [x, y] = toCode(point);
+        return (
+          <span key={team[i].id}>
+            {'  ['}
+            <b>{digits(x)}</b>, <b>{digits(y)}</b>, <span className={`by--${team[i].id}`}>{team[i].id}</span>
+            {'],\n'}
+          </span>
+        );
+      })}
+      {'])'}
+      {/* The hidden file .semicolon: this one is U+037E, a Greek question mark */}
+      <span onClick={() => tell('run', 'lint main.js')}>{'\u037e'}</span>
+      {'\n'}
+      <i>{note}</i>
+    </pre>
+  );
+}
 
-  // On upright screens the triangle fills whatever height the words leave free (see --stage in Hero.css)
-  useEffect(() => {
-    const measure = () => wall.current?.style.setProperty('--stage', `${text.current.offsetTop}px`);
-    const observer = new ResizeObserver(measure);
-    observer.observe(wall.current);
-    observer.observe(text.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // The triangle turns towards the cursor, and the cursor itself throws three shadows
-  useEffect(() => {
-    const el = wall.current;
-    // Nothing needs to move while the hero is off screen
-    const watch = new IntersectionObserver(([entry]) => el.toggleAttribute('data-paused', !entry.isIntersecting));
-    watch.observe(el);
-    if (prefersReducedMotion()) return () => watch.disconnect();
-
-    const aim = { x: 0, y: 0 };
-    const tilt = { x: 0, y: 0 };
-    let frame = 0;
-    const follow = () => {
-      tilt.x += (aim.x - tilt.x) * 0.1;
-      tilt.y += (aim.y - tilt.y) * 0.1;
-      el.style.setProperty('--tilt-x', `${tilt.x.toFixed(2)}deg`);
-      el.style.setProperty('--tilt-y', `${tilt.y.toFixed(2)}deg`);
-      const settled = Math.abs(aim.x - tilt.x) + Math.abs(aim.y - tilt.y) < 0.05;
-      frame = settled ? 0 : requestAnimationFrame(follow);
-    };
-    const onMove = (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const box = el.getBoundingClientRect();
-      const x = e.clientX - box.left;
-      const y = e.clientY - box.top;
-      el.style.setProperty('--mouse-x', `${x}px`);
-      el.style.setProperty('--mouse-y', `${y}px`);
-      el.setAttribute('data-mouse', '');
-      aim.x = (y / box.height - 0.5) * -22;
-      aim.y = (x / box.width - 0.5) * 34;
-      frame ||= requestAnimationFrame(follow);
-    };
-    const onLeave = () => el.removeAttribute('data-mouse');
-    el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerleave', onLeave);
-    return () => {
-      watch.disconnect();
-      cancelAnimationFrame(frame);
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
+export default function Hero({ triangle }) {
+  const { points, changes, ours, move, commit, restore } = triangle;
+  const [shares, setShares] = useState(null); // of the three, at the spot under the mouse
+  const last = { n: changes.length - 1, ...changes.at(-1) };
 
   return (
-    <section id="home" ref={wall} className="hero" data-off={off} aria-labelledby="hero-title">
-      <div className="hero__wall" aria-hidden="true">
-        {team.map(({ id }) => (
-          <div key={id} className={`hero__light hero__light--${id}`} hidden={off === id}>
-            <div className="hero__object">
-              <Triangle />
-            </div>
-            <svg className="hero__mouse" viewBox="0 0 12 20">
-              <path d="M0 0v17l3.9-3.6 2.5 6 2.6-1.1-2.5-5.9H12Z" />
-            </svg>
-          </div>
+    <Section id="home">
+      <div
+        className="hero__stage"
+        onPointerMove={(event) => {
+          if (event.pointerType !== 'mouse') return;
+          const at = mix(points, locate(event, event.currentTarget));
+          setShares(!event.buttons && at.every((share) => share > 0) ? at : null);
+        }}
+        onPointerLeave={() => setShares(null)}
+      >
+        <Triangle points={points} id="hero" />
+        {points.map((point, index) => (
+          <Corner key={team[index].id} index={index} point={point} move={move} commit={commit} />
         ))}
       </div>
-      <div className="hero__front" aria-hidden="true">
-        <div className="hero__object">
-          <Triangle code />
-        </div>
+
+      <div className="hero__file">
+        <Code points={points} shares={shares} last={last} />
+        {!ours && (
+          <button type="button" className="link" onClick={() => restore(2)}>
+            Put it back
+          </button>
+        )}
+        <p role="status" className="sr-only">
+          {last.by === 'you' && `Change ${last.n}: ${last.text}.`}
+        </p>
       </div>
 
-      <div ref={text} className="wrap hero__text">
-        <h1 id="hero-title" className="hero__title">
-          <span>Three minds.</span> <span>One vision.</span> <span>Infinite possibilities.</span>
+      <div className="hero__text">
+        <h1 id="home-title" className="title">
+          Three developers. <br />
+          Everything in writing.
         </h1>
-        <p className="lead hero__lead">
-          <span>We are Deltaforce3ree, three developers who design and build websites, web apps and mobile apps.</span>
-          {off && <span>{lightOff[off]}</span>}
+        <p className="lead">
+          We design and build websites, web apps and mobile apps, and we document every project the way a large company
+          would: scope, design, tests, handover.
         </p>
         <div className="hero__actions">
           <a href="#contact" className="btn">
             Start a project
-            <span className="btn__tip" aria-hidden="true" />
           </a>
-          <a href="#projects" className="link">
-            See our work
+          <a href="#documents" className="link">
+            See the documents
           </a>
         </div>
       </div>
-
-      <div className="hero__lamps" role="group" aria-label="Our three lights">
-        {team.map((person) => (
-          <Lamp key={person.id} person={person} on={off !== person.id} onToggle={onToggle} wall={wall} />
-        ))}
-      </div>
-      <p className="hero__hint">Three lights, one for each of us. Together they make white. Drag one, or switch it off.</p>
-    </section>
+    </Section>
   );
 }

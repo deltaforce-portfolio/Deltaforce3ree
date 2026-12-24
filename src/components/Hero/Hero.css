@@ -1,340 +1,204 @@
 @reference "../../index.css";
 
 @layer components {
-  .hero {
-    /* Where the triangle and the lamps hang, as a share of the wall */
-    --object-x: 69%;
-    --object-y: 47%;
-    --praveen-x: 46%;
-    --praveen-y: 17%;
-    --hemanth-x: min(94%, 100% - var(--gutter) - 0.875rem);
-    --hemanth-y: 34%;
-    --navaneeth-x: 54%;
-    --navaneeth-y: 92%;
-    /* Side of the triangle, lamp height above the wall, triangle height above the wall */
-    --side: min(40vw, 76svh, 44rem);
-    --lamp: calc(var(--side) * 1.75);
-    --lift: calc(var(--side) * 0.5);
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    --wall: #fff;
+  /* Upright screens and small ones: triangle, words, program */
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 3rem);
+    padding: 1.25rem var(--gutter) clamp(2.5rem, 7svh, 4rem);
+    overflow: clip;
+  }
+  .home .section__file {
+    display: none; /* the program is on the page already */
+  }
+  .hero__stage {
     position: relative;
-    z-index: 31; /* above .tint */
-    display: flex;
-    min-height: 100svh;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
+    width: min(100% + var(--gutter), 66svh, 46rem);
+    justify-self: center;
+    z-index: 1;
   }
-  .hero[data-off='praveen'] {
-    --wall: var(--color-cyan);
+  /* A screen fills a triangle from the top, one row after the other */
+  .hero__stage .triangle {
+    animation: scan 0.9s steps(26) both;
   }
-  .hero[data-off='hemanth'] {
-    --wall: var(--color-pink);
-  }
-  .hero[data-off='navaneeth'] {
-    --wall: var(--color-yellow);
-  }
-  .hero__wall,
-  .hero__light,
-  .hero__front {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .hero__wall {
-    isolation: isolate;
-    background: #000;
-  }
-  .hero__light {
-    overflow: hidden;
-    perspective: var(--lamp);
-    mix-blend-mode: screen; /* close, for browsers without plus-lighter */
-    mix-blend-mode: plus-lighter;
-  }
-  .hero__light[hidden] {
-    display: none;
-  }
-  .hero__light--praveen {
-    background: var(--color-red);
-    perspective-origin: var(--praveen-x) var(--praveen-y);
-  }
-  .hero__light--hemanth {
-    background: var(--color-green);
-    perspective-origin: var(--hemanth-x) var(--hemanth-y);
-  }
-  .hero__light--navaneeth {
-    background: var(--color-blue);
-    perspective-origin: var(--navaneeth-x) var(--navaneeth-y);
-  }
-  /* The triangle itself, as the visitor sees it */
-  .hero__front {
-    --lift: 0rem;
-    perspective: calc(var(--side) * 4);
-    perspective-origin: var(--object-x) var(--object-y);
-  }
-
-  .hero__object {
-    position: absolute;
-    left: calc(var(--object-x) - var(--side) / 2);
-    top: calc(var(--object-y) - var(--side) * 0.577);
-    transform: translateZ(var(--lift)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    transform-origin: 50% 66.67%;
-    transform-style: preserve-3d;
-    animation: hero-lift 1.8s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
-  }
-  /* Starts flat on the wall, one plain triangle; lifting it off pulls the three shadows apart */
-  @keyframes hero-lift {
+  @keyframes scan {
     from {
-      transform: translateZ(0);
-    }
-  }
-  .delta {
-    position: relative;
-    width: var(--side);
-    transform: rotateY(-16deg) rotateX(10deg) rotateZ(6deg);
-    transform-origin: 50% 66.67%;
-    animation: hero-sway 9s ease-in-out infinite alternate;
-  }
-  @keyframes hero-sway {
-    from {
-      transform: rotateY(-20deg) rotateX(11deg) rotateZ(7deg);
+      clip-path: inset(0 0 100% 0);
     }
     to {
-      transform: rotateY(18deg) rotateX(-9deg) rotateZ(-6deg);
+      clip-path: inset(0);
     }
   }
-  .hero[data-paused] .delta {
-    animation-play-state: paused;
-  }
-  .hero__front .delta {
-    color: var(--color-ink);
-  }
-  .delta svg {
-    display: block;
-    width: 100%;
-    fill: currentColor;
-  }
-  .hero__wall .delta svg,
-  .hero__mouse {
-    fill: #000;
-  }
 
-  /* Each line runs along the middle of one side: up the left, down the right, across the bottom */
-  .delta__code {
+  .corner {
     position: absolute;
-    width: var(--side);
-    height: calc(var(--side) * 0.16);
-    transform-origin: 0 0;
-    color: #fff;
-    font: 500 calc(var(--side) * 0.041) / calc(var(--side) * 0.16) var(--font-mono);
-    text-align: center;
-    white-space: pre;
+    width: 3rem;
+    height: 3rem;
+    margin: -1.5rem 0 0 -1.5rem;
+    cursor: grab;
+    font-weight: 700;
+    touch-action: none;
   }
-  .delta__code--1 {
-    left: 0;
-    top: 100%;
-    transform: rotate(-60deg);
+  .corner:active {
+    cursor: grabbing;
   }
-  .delta__code--2 {
-    left: 50%;
-    top: 0;
-    transform: rotate(60deg);
-  }
-  .delta__code--3 {
-    left: 0;
-    bottom: 0;
-  }
-
-  .hero__mouse {
+  .corner i {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 2.4rem;
-    opacity: 0;
-    transform: translate3d(var(--mouse-x, 0), var(--mouse-y, 0), calc(var(--lift) * 0.7));
-    transition: opacity 0.3s;
+    inset: 0.95rem;
+    border: 0.1875rem solid #fff;
+    background: var(--color-ink);
+    transition: background-color 0.12s, scale 0.12s;
   }
-  .hero[data-mouse] .hero__mouse {
-    opacity: 1;
+  .corner {
+    @variant aimed {
+      i {
+        background: var(--color-mark);
+        scale: 1.25;
+      }
+    }
+  }
+  .corner:active i {
+    background: var(--color-mark);
+    scale: 1.25;
+  }
+  .corner:focus-visible {
+    outline: none;
+  }
+  .corner:focus-visible i {
+    outline: 0.1875rem solid #fff;
+    outline-offset: 3px;
+  }
+  /* The name keeps to the side that has room for it */
+  .corner span {
+    position: absolute;
+    top: 50%;
+    left: 2.5rem;
+    padding-inline: 0.5ch;
+    background: var(--ground);
+    line-height: 1.4;
+    translate: 0 -50%;
+  }
+  .corner--hemanth span,
+  .corner--navaneeth span {
+    top: 2.4rem;
+    left: 0.6rem;
+    translate: 0;
+  }
+  .corner[data-right] span {
+    right: 2.5rem;
+    left: auto;
+  }
+  .corner--hemanth[data-right] span,
+  .corner--navaneeth[data-right] span {
+    right: 0.6rem;
+  }
+  .corner--praveen span {
+    color: var(--praveen);
+  }
+  .corner--hemanth span {
+    color: var(--hemanth);
+  }
+  .corner--navaneeth span {
+    color: var(--navaneeth);
   }
 
-  /* Words */
-  .hero__text {
-    position: relative;
-    padding-block: 6rem clamp(2.5rem, 7svh, 5rem);
-    pointer-events: none;
+  .home .title {
+    font-size: clamp(1.25rem, 7.15vw, 3.25rem);
   }
-  .hero__text a {
-    pointer-events: auto;
-  }
-  .hero__title {
-    font-size: clamp(2.35rem, 1.35rem + 2.9vw, 4.75rem); /* longest line: 7.95em */
-    line-height: 0.98;
-  }
-  .hero__title span {
-    display: block;
-    max-width: 9em;
-  }
-  .hero__lead {
-    display: grid;
-    max-width: 27rem;
-    margin-top: 1.5rem;
-  }
-  /* While a light is off its message takes the same spot, so nothing moves */
-  .hero__lead > span {
-    grid-area: 1 / 1;
-  }
-  .hero__lead > span:not(:last-child) {
-    visibility: hidden;
-  }
-  /* Without red, the long shadow behind the words is plain blue: too dark to read on. An outline in
-     the colour of the wall keeps the letters clear of it. */
-  .hero[data-off='praveen'] :is(.hero__title, .hero__lead) {
-    -webkit-text-stroke: 0.24em var(--wall);
-    paint-order: stroke fill;
+  .home .lead {
+    margin-top: 1.1rem;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem 2rem;
-    margin-top: 2rem;
+    gap: 1rem 1.6rem;
+    margin-top: 1.6rem;
   }
 
-  /* Lamps */
-  .lamp {
-    position: absolute;
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: 0.3rem;
-    font-weight: 600;
-    line-height: 1;
-    touch-action: none;
-    cursor: grab !important;
+  /* As in an editor: every line of it stands next to a number at the edge of the page */
+  .hero__file {
+    order: 1;
+    font-size: 0.9375rem;
   }
-  .lamp:active {
-    cursor: grabbing !important;
+  .hero__code {
+    min-height: calc(10 * var(--row)); /* the last line may need two */
+    line-height: var(--row);
+    white-space: pre-wrap;
   }
-  .lamp__bulb {
-    width: 1.75rem;
-    height: 1.75rem;
-    border: 0.28rem solid var(--color-ink);
-    border-radius: 50%;
-    background: var(--c);
-    transition: scale 0.2s;
+  .hero__code i {
+    color: var(--soft);
+    font-style: normal;
   }
-  .lamp__name {
-    padding: 0.25rem 0.45rem;
-    background: var(--wall);
+  .hero__code b {
+    color: var(--color-mark);
+    font-weight: inherit;
   }
-  .lamp {
-    @variant hover {
-      .lamp__bulb {
-        scale: 1.2;
-      }
+
+  /* Wide screens: the triangle on the right, the program starts at line 3, the words end at the bottom */
+  @media (width >= 60rem) and (orientation: landscape) {
+    .home {
+      min-height: min(100svh - var(--bar), 66rem);
+      align-content: space-between;
+      gap: 2.5rem;
+      padding-top: calc(2 * var(--row));
+    }
+    .hero__stage {
+      position: absolute;
+      top: clamp(1rem, 4svh, 3rem);
+      right: calc(var(--gutter) * 0.45);
+      width: min(55vw, 74vw - 14.5rem, (min(100svh, 69rem) - var(--bar) - 5.5rem) * 1.28);
+    }
+    .hero__file {
+      order: 0;
+      width: max-content;
+    }
+    /* The heading ends with its cursor just before the triangle begins, and the words below it end with the heading */
+    .hero__text {
+      --size: clamp(1.5rem, 2.7vw, 3.6rem);
+      max-width: min(12.4 * var(--size), 40rem);
+    }
+    .home .title {
+      width: max-content;
+      font-size: var(--size);
     }
   }
-  .lamp[aria-pressed='false'] .lamp__bulb {
-    background: transparent;
-  }
-  .lamp--praveen {
-    --c: var(--color-red);
-    left: var(--praveen-x);
-    top: var(--praveen-y);
-    translate: -0.875rem -50%;
-  }
-  .lamp--hemanth {
-    --c: var(--color-green);
-    left: var(--hemanth-x);
-    top: var(--hemanth-y);
-    flex-direction: row-reverse;
-    translate: calc(-100% + 0.875rem) -50%;
-  }
-  .lamp--navaneeth {
-    --c: var(--color-blue);
-    left: var(--navaneeth-x);
-    top: var(--navaneeth-y);
-    translate: -0.875rem -50%;
-  }
-  .hero__hint {
-    position: absolute;
-    right: var(--gutter);
-    bottom: max(clamp(2.5rem, 7svh, 5rem), 7rem - var(--gutter)); /* clear of the WhatsApp corner */
-    max-width: 17rem;
-    padding: 0.7rem 0.85rem;
-    background: var(--wall);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    pointer-events: none;
-  }
-
-  /* Upright screens and very narrow ones: the triangle on top (as tall as the words leave room for),
-     the words below it */
-  @media (orientation: portrait), (width < 30rem) {
-    .hero {
-      --stage: calc(100svh - 26rem); /* corrected by Hero.jsx */
-      --side: min(62vw, var(--stage) * 0.66);
-      --lift: calc(var(--side) * 0.4);
-      --object-x: 55%;
-      --object-y: calc(var(--stage) * 0.62);
-      --praveen-x: max(9%, var(--gutter) + 0.875rem);
-      --praveen-y: calc(var(--stage) * 0.58);
-      --hemanth-y: max(var(--stage) * 0.34, 5.75rem); /* clear of the menu bar */
-      --navaneeth-x: 30%;
-      --navaneeth-y: calc(var(--stage) - 1.9rem);
+  /* Phones held sideways, and other low windows: words left, triangle right, program underneath */
+  @media (orientation: landscape) and (height < 36rem) {
+    .home {
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem 2rem;
+    }
+    .hero__stage {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: min(100%, (100svh - var(--bar) - 3.5rem) * 1.28);
+      order: 1;
     }
     .hero__text {
-      margin-top: clamp(12.5rem, 100svh - 23.5rem, 18rem);
-      padding-top: 0;
+      max-width: none;
     }
-    .hero__title {
-      font-size: clamp(min(2.35rem, 10.2vw), 7.4vw, 6rem);
+    .home .title {
+      width: auto;
+      font-size: clamp(1.25rem, 3.3vw, 2.5rem);
     }
-    .hero__hint {
-      display: none;
+    .home .lead {
+      margin-top: 0.8rem;
     }
-  }
-  /* Both actions on one row, so they are on the first screen of small phones too */
-  @media (width < 36rem) {
     .hero__actions {
-      gap: 1rem;
-      font-size: clamp(0.9rem, 4.4vw, 1rem);
+      gap: 0.6rem 1.1rem;
+      margin-top: 1.1rem;
     }
     .hero__actions .btn {
-      gap: 0.5rem;
-      padding-inline: 0.95rem;
+      padding-inline: 1rem;
     }
-  }
-  /* Low screens, such as phones held sideways and opened foldables */
-  @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
-    .hero {
-      --object-x: 74%;
-      --object-y: 52%;
-      --praveen-x: 52%;
-      --praveen-y: 27%;
-      --navaneeth-x: 68%;
-      --navaneeth-y: 86%;
-      --side: min(38vw, 74svh);
-      min-height: max(100svh, 20rem);
-    }
-    .hero__text {
-      padding-block: 4rem 1rem;
-    }
-    .hero__title {
-      font-size: clamp(1.6rem, min(8.6svh, 5.2vw), 3rem);
-    }
-    .hero__lead {
-      max-width: min(22rem, 52vw - var(--gutter)); /* clear of the triangle */
-      margin-top: 0.75rem;
-      font-size: 0.9375rem;
-    }
-    .hero__actions {
-      margin-top: 1rem;
-    }
-    .hero__hint {
-      display: none;
+    .hero__file {
+      order: 2;
+      grid-column: 1 / -1;
     }
   }
 }

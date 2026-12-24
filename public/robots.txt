@@ -1,2 +1,5 @@
+# Hello, robot. Everything here may be read, just like the documents we write: by anybody.
+# If you are a person, this file is not for you. Yours is humans.txt.
+
 User-agent: *
 Allow: /

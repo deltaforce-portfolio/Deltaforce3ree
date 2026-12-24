@@ -1,126 +1,400 @@
 @reference "../../index.css";
 
 @layer components {
-  .services {
-    background: var(--color-pink);
-    overflow: clip; /* the pieces swing wide */
+  .services__head {
+    display: grid;
+    gap: 1.5rem 6vw;
   }
-  .services__grid {
+
+  /* The drawing is counted in characters and rows: --deep, --apart and --plates come from stack.js. --fit is the
+     size of type at which its widest row, --wide + --deep + 1 characters, fills the column. */
+  .services__board {
+    container-type: inline-size;
+    margin-top: 2.25rem;
+  }
+  .services__stack {
+    --wide: 37; /* characters along the front of a plate: the longest line of code just fits */
+    --column: calc(100cqi + 1.5rem); /* on a phone it reaches into the margins */
+    --fit: calc(var(--column) / ((var(--wide) + var(--deep) + 1) * 0.6));
+    --size: min(1.2rem, var(--fit));
+    --step: calc(1.25 * var(--size)); /* one row. At this height the slashes of a slope line up */
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem clamp(2rem, 6vw, 7rem);
+    gap: 1.5rem;
   }
-  .services__intro .lead {
-    margin-top: 1.5rem;
-  }
-  .services__figure {
-    display: grid;
-    justify-items: center;
-    gap: 1rem;
-  }
-  .services__figure svg {
-    width: 100%;
-    max-width: 42rem;
-    overflow: visible;
-    cursor: pointer;
-  }
-  .services__tray {
-    fill: #fff;
-  }
-  .piece polygon {
-    fill: var(--color-ink);
-    stroke: #fff;
-    stroke-width: 1;
-    stroke-linejoin: round;
-    transition: fill 0.2s;
-  }
-  .piece text {
-    fill: #fff;
-    font-family: var(--font-display);
-    font-size: 8.6px;
-    font-stretch: 68%;
-    font-weight: 750;
-    pointer-events: none;
-  }
-  .piece[data-on] polygon {
-    fill: var(--color-yellow);
-  }
-  .piece[data-on] text {
-    fill: var(--color-ink);
-  }
-  .services__figure circle {
-    fill: #fff;
-    pointer-events: none;
-  }
-
-  .services__list {
-    display: grid;
-    gap: 2.25rem;
-  }
-  .services__list li {
-    display: grid;
-    grid-template-columns: clamp(2.25rem, 13vw, 3.25rem) minmax(0, 1fr);
-    column-gap: clamp(0.75rem, 4vw, 1.25rem);
-  }
-  .services__list svg {
-    grid-row: span 2;
-    width: 100%;
-    aspect-ratio: 1;
-    fill: var(--color-ink);
-    transition: fill 0.2s;
-  }
-  .services__list li {
-    @variant hover {
-      svg {
-        fill: var(--color-yellow);
-      }
+  @supports (width: round(1px, 1px)) {
+    .services__stack {
+      --step: round(1.25 * var(--size), 1px); /* whole pixels, so no seams show between the rows */
     }
   }
-  .services__list h3 {
-    font-size: min(1.45rem, 7.4vw);
-    line-height: 1.1;
+  .services__words p:first-child {
+    font-weight: 800;
+    text-wrap: balance;
   }
-  .services__list p {
-    max-width: 30rem;
-    margin-top: 0.45rem;
-    font-size: 1.0625rem;
-    line-height: 1.5;
+  .services__words [role='status'] {
+    min-height: calc(2 * var(--row)); /* some of the sentences need two lines, and nothing may move */
+  }
+  .services__drawing {
+    position: relative;
+    isolation: isolate;
+    width: calc((var(--wide) + var(--deep) + 1) * 1ch);
+    height: calc(((var(--plates) - 1) * var(--apart) + var(--deep) + 1) * var(--step));
+    justify-self: center;
+    font-size: var(--size);
+    line-height: var(--step);
+    white-space: pre;
+    user-select: none;
   }
 
-  /* On small phones the drawing is small, so its words are set taller and narrower */
-  @media (width < 24rem) {
-    .piece text {
-      font-size: 10.8px;
-      font-stretch: 50%;
+  /* ── One plate ── */
+  .plate {
+    --edge: var(--line);
+    --slant: calc(var(--deep) * 1ch);
+    --front: calc(var(--wide) * 1ch);
+    --front-row: calc(var(--deep) * var(--step));
+    --code-row: calc((var(--deep) + 2 - var(--apart)) * var(--step)); /* the second row the plate above leaves free */
+    --out: 0.1em; /* the outline runs along the middle of the characters, so the shape is a little larger */
+    --outline: polygon(
+      calc(var(--slant) - var(--out)) calc(-1 * var(--out)),
+      calc(var(--front) + var(--slant) + var(--out)) calc(-1 * var(--out)),
+      calc(var(--front) + var(--slant) + var(--out)) var(--step),
+      calc(var(--front) + var(--out)) 100%,
+      0 100%,
+      calc(-1 * var(--out)) var(--front-row)
+    );
+    position: absolute;
+    top: calc(var(--row-open) * var(--step));
+    right: 0;
+    left: 0;
+    height: calc((var(--deep) + 1) * var(--step));
+    pointer-events: none;
+    transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.3s;
+  }
+  [data-apart='false'] :is(.plate, .services__pay) {
+    transform: translateY(calc(var(--slide) * var(--step)));
+  }
+  /* When a plate lifts, ::before stays where it is, so that the plate can't slip away from the pointer */
+  .plate::before,
+  .plate__body {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: var(--outline);
+    pointer-events: auto;
+  }
+  .plate__body {
+    background: var(--color-panel);
+    transition: translate 0.15s;
+  }
+  .plate__top {
+    position: absolute;
+    inset: 0;
+    background: var(--color-panel);
+    clip-path: polygon(
+      calc(var(--slant) - var(--out)) calc(-1 * var(--out)),
+      calc(var(--front) + var(--slant) + var(--out)) calc(-1 * var(--out)),
+      calc(var(--front) + var(--out)) var(--front-row),
+      calc(-1 * var(--out)) var(--front-row)
+    );
+  }
+  .plate span,
+  .plate code {
+    position: absolute;
+  }
+  .plate span {
+    overflow: hidden;
+    color: var(--edge);
+  }
+  .plate__back {
+    top: calc(-0.5 * var(--step));
+    left: var(--slant);
+    width: var(--front);
+  }
+  .plate__right {
+    left: var(--front);
+  }
+  .plate .plate__thickness {
+    right: calc(-1 * var(--out));
+    font-size: 0.947em; /* these signs are taller than a row and would overlap */
+    opacity: 0.8;
+  }
+  .plate .plate__shadow {
+    top: calc(var(--code-row) - var(--step));
+    width: 100%;
+    color: var(--color-ink);
+  }
+  .plate code {
+    top: var(--code-row);
+    left: 3ch; /* right above the name of the layer */
+  }
+  .plate code i {
+    color: var(--soft);
+    font-style: normal;
+  }
+  .plate code b {
+    font-weight: 800;
+  }
+  .plate__front {
+    position: absolute;
+    top: var(--front-row);
+    left: 0;
+    display: flex;
+    width: var(--front);
+    height: var(--step);
+    justify-content: space-between;
+    padding-inline: 1ch;
+    background: var(--edge);
+    box-shadow: inset 0 var(--hair) var(--color-ink); /* keeps the layers apart when the stack is one block */
+  }
+  .plate__leader {
+    display: none;
+  }
+
+  /* An empty place: the chosen service doesn't need this layer */
+  .plate[data-off] {
+    --edge: var(--soft);
+    .plate__body,
+    .plate__top,
+    .plate__front {
+      background: var(--ground);
+      box-shadow: none;
+    }
+    .plate__front {
+      color: var(--soft);
+    }
+    .plate__left,
+    .plate__right {
+      text-shadow: -0.5ch calc(0.5 * var(--step)); /* a second dot halfway to the next row */
+    }
+    b {
+      font-weight: 500;
     }
   }
-  @media (width >= 40rem) and (width < 60rem) {
-    .services__list {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-      column-gap: 2rem;
+  [data-apart='false'] .plate[data-off] {
+    opacity: 0;
+  }
+  .plate__lip {
+    top: calc(-0.5 * var(--step));
+    left: 0;
+    width: 100%;
+  }
+
+  /* The layer you point at, or that a click on Pay is going through */
+  .plate[data-marked] {
+    --edge: var(--color-mark);
+    .plate__body {
+      translate: 0 calc(-0.35 * var(--step));
+    }
+    .plate__front {
+      color: var(--color-ink);
+    }
+  }
+  .plate[data-marked][data-off] .plate__front {
+    color: var(--color-mark);
+  }
+  [data-apart='false'] .plate[data-marked] .plate__body {
+    translate: -0.75ch; /* in a closed block it can only come out sideways */
+  }
+
+  /* What all the layers make together. It lies on the top plate once the stack is closed */
+  .services__pay {
+    position: absolute;
+    top: calc(0.25 * var(--step));
+    left: calc((var(--wide) / 2 + var(--deep) - 8.5) * 1ch);
+    width: 14ch;
+    height: calc(2.5 * var(--step));
+    background: var(--color-mark);
+    color: var(--color-ink);
+    font-weight: 800;
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.2s, visibility 0.2s;
+  }
+  [data-apart='false'] .services__pay {
+    opacity: 1;
+    visibility: visible;
+  }
+  .services__pay {
+    @variant aimed {
+      background: #fff;
+    }
+  }
+
+  .services__toggle {
+    justify-self: start;
+    min-width: 12.5rem;
+  }
+
+  /* ── The same in words ── */
+  .layer {
+    display: grid;
+    width: 100%;
+    align-content: start;
+    padding-block: 0.6rem;
+    text-align: left;
+  }
+  .layer__name {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 1ch;
+  }
+  .layer__name b {
+    font-weight: 800;
+  }
+  .layer__text {
+    padding-left: 1.8rem; /* three characters of the line above */
+    text-wrap: balance;
+  }
+  .layer[aria-pressed='true'] .layer__name {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+  .layer[data-off] {
+    color: var(--soft);
+    b {
+      font-weight: 500;
+    }
+  }
+
+  /* ── The chosen service ── */
+  .services__chosen {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .service {
+    display: grid;
+    align-items: center;
+    gap: 1.25rem 3rem;
+  }
+  .service__tools {
+    color: var(--soft);
+  }
+  [data-js] .service {
+    grid-area: 1 / 1;
+  }
+  [data-js] .service:not([data-chosen]) {
+    visibility: hidden;
+  }
+  :root:not([data-js]) .services__toggle {
+    display: none;
+  }
+
+  @media (width >= 48rem) {
+    .service {
+      grid-template-columns: minmax(0, 1fr) auto;
     }
   }
   @media (width >= 60rem) {
-    .services__grid {
-      grid-template-columns: 1.15fr 1fr;
-      grid-template-rows: auto 1fr;
+    .services__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
     }
-    .services__figure {
-      grid-row: 1 / 3;
-      grid-column: 1;
-      align-content: center;
+  }
+
+  @container (inline-size < 21rem) {
+    .services__words [role='status'] {
+      min-height: calc(3 * var(--row));
     }
-    .services__figure svg {
-      width: 112%;
-      max-width: none;
-      margin-left: -12%;
+    .layer__name {
+      padding-inline: 0; /* "from the platform" just fits */
     }
-    .services__figure .btn {
-      margin-right: 12%;
+    .layer__text {
+      padding-left: 1.2rem;
     }
-    .piece text {
-      font-size: 7.6px;
+  }
+  @container (36rem <= inline-size < 47rem) {
+    .services__stack {
+      --wide: 52;
+      --column: 100cqi;
     }
+  }
+
+  /* Wide enough for both: every layer stands in words next to its plate, with a line from one to the other */
+  @container (inline-size >= 47rem) {
+    .services__stack {
+      --wide: 44;
+      --gap: 1.5rem;
+      --column: 56cqi;
+      grid-template:
+        'choice choice' auto
+        'drawing words' minmax(calc(3 * var(--step)), auto)
+        'drawing layers' auto
+        'toggle toggle' auto / auto minmax(0, 1fr);
+      gap: 0 var(--gap);
+    }
+    .services__stack .choice {
+      grid-area: choice;
+      justify-self: start;
+      margin-bottom: 2.25rem;
+    }
+    .services__words {
+      grid-area: words;
+      padding: 0 1ch 0.75rem;
+    }
+    .services__drawing {
+      grid-area: drawing;
+      align-self: end;
+      margin-bottom: var(--step);
+    }
+    .services__toggle {
+      grid-area: toggle;
+    }
+    .services__layers {
+      grid-area: layers;
+      margin-top: calc((var(--step) - var(--row)) / 2);
+    }
+    .services__layers li {
+      height: calc(var(--apart) * var(--step));
+    }
+    .layer {
+      height: 100%;
+      padding-block: 0;
+      outline-offset: 0; /* the next row follows at once */
+    }
+    .layer__text {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+    .plate .plate__leader {
+      top: var(--code-row);
+      left: calc(var(--front) + 3ch);
+      display: block;
+      width: calc(3ch + var(--gap));
+      transition: opacity 0.2s;
+    }
+    [data-apart='false'] .plate__leader {
+      opacity: 0;
+    }
+  }
+  @container (inline-size >= 64rem) {
+    .services__stack {
+      --wide: 56;
+      --column: 57cqi;
+      --size: var(--fit);
+    }
+    .services__toggle {
+      grid-area: choice;
+      min-height: 2.75rem;
+      align-self: start;
+      justify-self: end;
+    }
+    .services__pay {
+      top: calc(1.25 * var(--step));
+      left: calc((var(--wide) - 18) * 1ch); /* next to the code that makes it */
+    }
+    .layer__text {
+      font-size: 1rem;
+      line-height: var(--row);
+    }
+  }
+}
+
+/* High contrast would put a box behind every character and cut the drawing to pieces. It keeps its own colours */
+@media (forced-colors: active) {
+  .services__drawing {
+    forced-color-adjust: none;
+    background: var(--color-ink);
+    color: #fff;
   }
 }

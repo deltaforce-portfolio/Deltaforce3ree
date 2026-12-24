@@ -26,7 +26,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run build # base path /Deltaforce3ree/ comes from vite.config.js
+      # Builds dist/ and opens it in the runner's own Chrome. Nothing goes online that fails, as the site itself says
+      - run: npm test # base path /Deltaforce3ree/ comes from vite.config.js
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

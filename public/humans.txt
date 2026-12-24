@@ -1,0 +1,27 @@
+/* humans.txt: who is behind this page. Robots have a file of their own. */
+
+        /\
+       /  \
+      / /\ \
+     / /  \ \
+    / /____\ \
+   /__________\
+
+
+/* TEAM */
+  Praveen    Software Engineer           github.com/Praveen240
+  Hemanth    Web & Mobile App Developer  github.com/Hemanthviky
+  Navaneeth  Developer                   github.com/Navaneeth2224
+
+  Write to all three of us: deltaforce3ree@gmail.com
+
+
+/* SITE */
+  Made of    React, Vite, Tailwind CSS, a great many characters
+  Typeface   JetBrains Mono, by JetBrains
+  Portraits  IBM Plex Mono, by IBM
+  Indent     Two spaces
+
+
+/* YOU */
+  Whoever opens this file reads things to the end. We should talk.

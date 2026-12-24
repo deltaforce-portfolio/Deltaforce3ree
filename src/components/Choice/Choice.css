@@ -1,0 +1,72 @@
+@reference "../../index.css";
+
+@layer components {
+  /* Cells of one box. They wrap onto further lines when there are many, and share their borders */
+  .choice {
+    display: inline-flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    padding: var(--hair) 0 0 var(--hair);
+  }
+  .choice label {
+    position: relative;
+    min-width: 0;
+    flex: 1 1 auto;
+    margin: calc(-1 * var(--hair)) 0 0 calc(-1 * var(--hair));
+    cursor: pointer;
+  }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choice span {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: var(--hair) solid var(--line);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .choice label {
+    @variant hover {
+      span {
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+    }
+  }
+  .choice input:checked + span {
+    border-color: var(--color-mark);
+    background: var(--color-mark);
+    color: var(--color-ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .section--white .choice input:checked + span,
+  .section--desk .choice input:checked + span {
+    border-color: var(--color-ink);
+  }
+  .section--mark .choice input:checked + span {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .choice input:checked + span {
+    position: relative;
+  }
+  .choice input:focus-visible + span {
+    position: relative;
+    z-index: 1;
+    outline: 0.1875rem solid currentColor;
+    outline-offset: 3px;
+  }
+  .section--ink .choice input:focus-visible + span {
+    outline-color: #fff;
+  }
+}

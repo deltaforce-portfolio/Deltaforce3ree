@@ -1,0 +1,89 @@
+@reference "../../index.css";
+
+@layer components {
+  .promises__head {
+    display: grid;
+    gap: 1.5rem 6vw;
+  }
+  .promises__head .choice {
+    margin-top: 1.5rem;
+  }
+  .promises__diff {
+    margin-top: 3.5rem;
+    padding: 1.35rem 0;
+  }
+  .promises__diff li + li {
+    margin-top: 0.9rem;
+  }
+  .promises__diff p:not(.panel__name, .panel__foot) {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding: 0.55rem 1.35rem 0.55rem 3.2rem;
+    font-size: clamp(1rem, 0.8rem + 0.75vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .promises__diff p:not(.panel__name, .panel__foot)::before {
+    position: absolute;
+    left: 1.35rem;
+    font-weight: 800;
+  }
+  .promises__diff .promises__usual {
+    background: #fdecea;
+    color: #7d2a20;
+  }
+  .promises__usual::before {
+    content: '-';
+  }
+  .promises__diff .promises__ours {
+    --praveen: #c22512; /* a little darker, to stand out from the green */
+    --hemanth: #0a713c;
+    background: #e3f5ea;
+  }
+  .promises__ours::before {
+    content: '+';
+    color: var(--color-green);
+  }
+  /* Only the words that differ */
+  .promises__diff del {
+    background: #f9cfca;
+    text-decoration: none;
+  }
+  .promises__diff ins {
+    background: #b5e6c8;
+    text-decoration: none;
+  }
+  .promises__diff small {
+    flex: none;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.9;
+    letter-spacing: 0;
+  }
+  /* One of the two versions alone. The other keeps its place, so nothing on the page moves */
+  [data-view='before'] .promises__ours,
+  [data-view='after'] .promises__usual {
+    visibility: hidden;
+  }
+
+  @media (width < 48rem) {
+    .promises__diff .promises__ours {
+      flex-direction: column;
+    }
+    .promises__diff p:not(.panel__name, .panel__foot) {
+      padding-inline: 2.35rem 0.9rem;
+    }
+    .promises__diff p:not(.panel__name, .panel__foot)::before {
+      left: 0.9rem;
+    }
+  }
+  @media (width >= 60rem) {
+    .promises__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+}

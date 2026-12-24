@@ -1,0 +1,54 @@
+@reference "../../index.css";
+
+@layer components {
+  .gutter {
+    display: none;
+  }
+  @media (width >= 64rem) and (height >= 36rem) {
+    .gutter {
+      position: fixed;
+      z-index: 20;
+      inset: 0 auto 0 0;
+      display: block;
+      width: var(--rail);
+      overflow: hidden;
+      border-right: var(--hair) solid #353c47;
+      background: var(--color-ink);
+      color: #7f8995;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      user-select: none;
+    }
+    .gutter span {
+      position: relative;
+      display: block;
+      height: var(--row);
+      padding-right: 0.7rem;
+      cursor: pointer;
+    }
+    /* A breakpoint. Under the mouse it shows where one would go */
+    .gutter span::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0.4rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: #ff5a45;
+      opacity: 0;
+      translate: 0 -50%;
+      pointer-events: none;
+    }
+    .gutter span:hover::before {
+      opacity: 0.45;
+    }
+    .gutter span[data-stop] {
+      color: #fff;
+    }
+    .gutter span[data-stop]::before {
+      opacity: 1;
+    }
+  }
+}

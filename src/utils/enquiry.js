@@ -9,14 +9,15 @@ export const emailUrl = (subject, body) =>
 
 export const GREETING = `Hi ${site.shortName}, I'd like to talk about a project.`;
 
-/** The message a client sends us, built from the enquiry form's fields. */
-export const enquiryMessage = ({ name, service, budget, timeline, message }) =>
+/** The project brief as a message, the way the client sends it to us. */
+export const briefMessage = ({ name, service, budget, timeline, message }) =>
   [
-    `Hi ${site.shortName}, I'm ${name.trim()}.`,
+    `Hi ${site.shortName}, here is my project brief.`,
     '',
-    `Service: ${service}`,
+    `From: ${name.trim()}`,
+    `Wanted: ${service}`,
     `Budget: ${budget}`,
-    `Timeline: ${timeline}`,
+    `Timing: ${timeline}`,
     '',
     message.trim(),
   ].join('\n');

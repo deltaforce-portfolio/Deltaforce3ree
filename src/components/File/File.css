@@ -1,0 +1,61 @@
+@reference "../../index.css";
+
+@layer components {
+  .file {
+    /* White, whatever the section lies on, so the colours go back to the ones for white */
+    --ground: #fff;
+    --line: var(--color-ink);
+    --soft: var(--color-soft);
+    --praveen: var(--color-red);
+    --hemanth: var(--color-green);
+    --navaneeth: var(--color-blue);
+    min-width: 0;
+    container-type: inline-size;
+    color: var(--color-ink);
+  }
+  .file__name {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.6rem 1.5ch;
+    background: var(--ground);
+    font-weight: 700;
+  }
+  .file__text {
+    padding: 1rem clamp(1rem, 4cqi, 1.75rem) 1.5rem 0;
+    background: var(--ground);
+    counter-reset: ln;
+  }
+  .ln {
+    position: relative;
+    min-height: var(--row);
+    padding-left: 5.5ch;
+  }
+  .ln::before {
+    position: absolute;
+    left: 0;
+    width: 3.75ch;
+    color: var(--soft);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: var(--row);
+    text-align: right;
+    counter-increment: ln;
+    content: counter(ln);
+    content: counter(ln) / ''; /* nobody wants these read aloud */
+  }
+  .file__rule,
+  .file__facts dt {
+    color: var(--soft);
+  }
+  .file__facts div {
+    display: flex;
+    flex-wrap: wrap; /* very large letters on a small phone: the value goes below its name */
+  }
+  .file__facts dt {
+    width: 11ch;
+  }
+  .file__facts dd {
+    flex: 1 1 8ch;
+    font-weight: 700;
+  }
+}

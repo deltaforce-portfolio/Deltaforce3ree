@@ -1,0 +1,182 @@
+@reference "../../index.css";
+
+@layer components {
+  .documents__head {
+    display: grid;
+    gap: 1.5rem 6vw;
+  }
+  .documents__folder {
+    margin-top: 3.5rem;
+  }
+  .documents__name {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 1.25ch;
+    font-weight: 800;
+  }
+
+  /* The lines of the tree: one down, and one across to every file */
+  .documents__entry {
+    position: relative;
+    scroll-margin-top: 6rem;
+    padding-left: 2.1rem;
+    font-weight: inherit;
+    letter-spacing: normal;
+  }
+  .documents__entry::before,
+  .documents__entry::after,
+  .documents__open::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    border: 0 solid var(--color-ink);
+  }
+  .documents__entry::before,
+  .documents__open::before {
+    top: 0;
+    bottom: 0;
+    border-left-width: var(--hair);
+  }
+  .documents__entry::after {
+    top: 50%;
+    width: 1.15rem;
+    border-top-width: var(--hair);
+  }
+  .documents__item:last-child .documents__entry::before {
+    bottom: 50%;
+  }
+  .documents__item:last-child .documents__open::before {
+    display: none;
+  }
+  .documents__entry button {
+    display: flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 1.25ch;
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .documents__entry button > :first-child {
+    font-weight: 700;
+  }
+  .documents__entry button > :last-child {
+    flex: none;
+  }
+  .documents__entry button {
+    @variant hover {
+      background: #fff;
+    }
+  }
+  .documents__entry [aria-expanded='true'] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .documents__open {
+    position: relative;
+    padding: 0.75rem 0 1.5rem 2.1rem;
+  }
+  .documents__item:not([data-open]) .documents__open {
+    display: none;
+  }
+  .documents__mark {
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .documents__title {
+    margin-top: var(--row);
+    font-size: clamp(1.25rem, 1rem + 2.4cqi, 1.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .documents__title::before {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .documents__title.ln {
+    padding-left: calc(5.5 * 0.6rem); /* in line with the smaller text */
+  }
+  .documents__title::before {
+    width: calc(3.75 * 0.6rem);
+  }
+  .documents__what {
+    margin-block: 0.4rem var(--row);
+    text-wrap: pretty;
+  }
+  .documents__intro {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .documents__row {
+    display: grid;
+    padding-block: 0.3rem;
+  }
+  .documents__row dt {
+    font-weight: 700;
+  }
+  .documents__step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1ch;
+    padding-block: 0.3rem;
+  }
+  .documents__step small {
+    display: block;
+    color: var(--soft);
+    font-size: inherit;
+  }
+  .documents__link {
+    margin-top: var(--row);
+  }
+  @container (width >= 34rem) {
+    .documents__row {
+      grid-template-columns: 17ch minmax(0, 1fr);
+      gap: 1ch;
+    }
+  }
+
+  @media (width >= 60rem) {
+    .documents__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    /* The folder on the left, whatever is open on the right */
+    .documents__folder {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: repeat(13, auto) 1fr;
+      column-gap: 4vw;
+    }
+    .documents__item {
+      display: contents;
+    }
+    .documents__entry,
+    .documents__name {
+      grid-column: 1;
+    }
+    .documents__open {
+      grid-area: 1 / 2 / -1;
+      padding: 0;
+    }
+    .documents__open::before {
+      display: none;
+    }
+  }
+
+  /* Without JavaScript nothing opens, so everything is open, one file below the other */
+  @media (scripting: none) {
+    .documents__folder,
+    .documents__open {
+      display: block !important;
+    }
+    .documents__open {
+      padding-block: 0.75rem 1.5rem;
+    }
+  }
+}

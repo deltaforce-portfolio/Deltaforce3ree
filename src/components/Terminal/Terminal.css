@@ -1,0 +1,197 @@
+@reference "../../index.css";
+
+@layer components {
+  /* It stands on the bar */
+  .terminal {
+    --line: #59636f;
+    --soft: #aab2bd;
+    --ground: var(--color-ink);
+    position: fixed;
+    inset: auto auto var(--bar) var(--notch);
+    width: min(100% - 2 * var(--notch), 46rem);
+    max-width: none;
+    max-height: calc(100svh - var(--bar));
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--ground);
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .terminal:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+  .terminal__screen {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .terminal__screen:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+  .terminal::backdrop {
+    background: rgb(20 23 29 / 0.6);
+  }
+  @media (width >= 46.1rem) {
+    .terminal {
+      border: solid var(--line);
+      border-width: var(--hair) var(--hair) 0 0;
+    }
+  }
+
+  .terminal__files {
+    padding: 0.75rem 0;
+  }
+  .terminal__files a {
+    display: grid;
+    min-height: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.5rem;
+    padding-inline: 1.1rem;
+  }
+  .terminal__files b {
+    font-weight: 750;
+  }
+  .terminal__files span {
+    color: var(--color-mark);
+  }
+  .terminal__files small {
+    display: none;
+    color: var(--soft);
+    font-size: inherit;
+  }
+  .terminal__files a {
+    @variant aimed {
+      background: var(--color-mark);
+      color: var(--color-ink);
+      outline: none;
+      span,
+      small {
+        color: inherit;
+      }
+    }
+  }
+  .terminal__none {
+    padding: 0.5rem 1.1rem;
+    color: var(--soft);
+  }
+
+  .terminal__printed,
+  .terminal__vim {
+    padding: 1.1rem 1.1rem 0.5rem;
+  }
+  .terminal__printed dl {
+    margin-top: 0.4rem;
+  }
+  .terminal__printed dl div {
+    display: grid;
+    grid-template-columns: 15ch minmax(0, 1fr);
+    gap: 1ch;
+  }
+  .terminal__printed dt {
+    color: var(--color-mark);
+  }
+  .terminal__printed pre {
+    margin-top: 0.4rem;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .terminal__printed b {
+    color: var(--color-mark);
+  }
+  .terminal__vim p {
+    min-height: var(--row);
+    color: var(--hemanth, #46cf89);
+    overflow-wrap: anywhere;
+  }
+  .terminal__vim p:last-child {
+    margin-top: 0.75rem;
+    color: #fff;
+  }
+
+  .terminal__line {
+    display: none;
+    align-items: center;
+    gap: 1ch;
+    padding: 0 1.1rem;
+    border-top: var(--hair) solid var(--line);
+  }
+  [data-js] .terminal__line {
+    display: flex;
+  }
+  .terminal__line b {
+    color: var(--color-mark);
+    font-weight: 800;
+  }
+  .terminal__line input {
+    min-width: 0;
+    min-height: 3.25rem;
+    flex: 1;
+    background: none;
+    caret-color: var(--color-mark);
+    font: inherit;
+    font-size: 1rem; /* smaller, and an iPhone zooms in */
+  }
+  .terminal__line input::placeholder {
+    color: var(--soft);
+    opacity: 1;
+  }
+  .terminal__line input:focus-visible {
+    outline: none; /* the whole line lights up instead */
+  }
+  .terminal__line:has(input:focus-visible) {
+    box-shadow: inset 0 0.1875rem var(--color-mark);
+  }
+  .terminal__write {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0.85rem 1.1rem 1rem;
+    border-top: var(--hair) solid var(--line);
+    color: var(--soft);
+  }
+  .terminal__write .link {
+    color: #fff;
+  }
+  .terminal__help {
+    display: none;
+    margin-left: auto;
+  }
+  [data-js] .terminal__help {
+    display: inline;
+  }
+
+  @media (width < 26rem) {
+    .terminal__printed dl div {
+      grid-template-columns: 12ch minmax(0, 1fr);
+    }
+  }
+  @media (width >= 40rem) {
+    .terminal__files a {
+      min-height: 2.25rem;
+      grid-template-columns: 9.5rem 9.5rem minmax(0, 1fr);
+    }
+    .terminal__files small {
+      display: block;
+    }
+  }
+  /* Low windows: the list in two columns */
+  @media (orientation: landscape) and (height < 36rem) {
+    .terminal__files {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0.25rem 0;
+    }
+    .terminal__files a {
+      min-height: 2.1rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .terminal__files small {
+      display: none;
+    }
+  }
+}

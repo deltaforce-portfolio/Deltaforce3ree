@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -20,7 +21,19 @@ const csp = [
   "form-action 'none'",
 ].join('; ');
 
-const PRELOAD_FONTS = /(anybody|onest)-latin-.*\.woff2$/;
+const PRELOAD_FONTS = /jetbrains-mono-.*\.woff2$/;
+
+const today = new Date();
+
+/** The Git commit the page is built from: GitHub names it, on your own computer Git does. */
+function revision() {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short=7 HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return ''; // a copy without its history: the page then shows only the date
+  }
+}
 
 /** Fills %SITE_URL% in index.html, before Vite looks for asset URLs in it. */
 const fillSiteUrl = {
@@ -54,9 +67,15 @@ const buildHeadTags = {
 export default defineConfig({
   base,
   plugins: [react(), tailwindcss(), fillSiteUrl, buildHeadTags],
+  // The ngrok tunnel used to share the local dev server
+  server: { allowedHosts: ['subarctic-mustang-superhero.ngrok-free.dev'] },
   define: {
     __SITE_URL__: JSON.stringify(siteUrl),
     // Fixed at build time so the pre-rendered HTML and the browser always agree
-    __BUILD_YEAR__: new Date().getFullYear(),
+    __BUILD_YEAR__: today.getFullYear(),
+    __BUILD_DATE__: JSON.stringify(
+      today.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }),
+    ),
+    __REVISION__: JSON.stringify(revision()),
   },
 });

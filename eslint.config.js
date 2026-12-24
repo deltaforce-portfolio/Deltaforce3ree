@@ -10,7 +10,13 @@ export default defineConfig([
     files: ['src/**/*.{js,jsx}'],
     extends: [reactHooks.configs.flat.recommended],
     languageOptions: {
-      globals: { ...globals.browser, __SITE_URL__: 'readonly', __BUILD_YEAR__: 'readonly' },
+      globals: {
+        ...globals.browser,
+        __SITE_URL__: 'readonly',
+        __BUILD_YEAR__: 'readonly',
+        __BUILD_DATE__: 'readonly',
+        __REVISION__: 'readonly',
+      },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
@@ -19,7 +25,7 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['tests/**/*.js'],
+    files: ['tests/**/*.js', 'scripts/images.mjs'],
     languageOptions: { globals: globals.browser }, // for the parts that run in the page
   },
 ]);

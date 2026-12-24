@@ -1,0 +1,330 @@
+@reference "../../index.css";
+
+@layer components {
+  .debugger__front {
+    --whole: 1.66667px; /* multiples of this make every character a whole number of pixels wide: no seams */
+    container: front / inline-size;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .debugger__front > .panel__name,
+  .debugger__front > .panel__foot {
+    z-index: 4; /* above the frames of the places */
+  }
+  .front__address {
+    padding: 1.25rem 0.75rem 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .front__address span {
+    margin-right: 1ch;
+    color: var(--soft);
+  }
+  .front {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ── A place to pick ────────────────────────────────────── */
+
+  .front__place {
+    container: place / inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    cursor: pointer;
+  }
+  /* The radio button is the frame around the drawing */
+  .front__place input {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    appearance: none;
+    cursor: pointer;
+  }
+  .front__place input:checked {
+    z-index: 2;
+    inset: calc(-1 * var(--hair)); /* over the lines around it */
+    border: 0.1875rem solid var(--color-mark);
+  }
+  .front__place input:focus-visible {
+    outline-offset: -0.4375rem; /* inside the frame, where no neighbour covers it */
+  }
+  .front__name {
+    align-self: start;
+    font-weight: 700;
+  }
+  .front__place input:checked + .front__name {
+    background: var(--color-mark);
+    box-shadow: 0 0 0 0.25rem var(--color-mark);
+    color: var(--color-ink);
+  }
+  .front__drawing {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    color: var(--soft);
+    font-size: 0.8125rem;
+    font-size: round(0.8125rem, var(--whole));
+    line-height: 1.26; /* the blocks are 1.32 high. They overlap a little, so no screen shows a gap between them */
+    line-height: round(down, 1.26em, 1px);
+  }
+  /* On coarse screens Windows smooths letters with coloured edges, which would turn the shades ░▒▓ blue and green.
+     In a layer of their own they stay grey */
+  @media (resolution < 1.5dppx) {
+    .front__drawing {
+      will-change: transform;
+    }
+  }
+  .front__place input:checked ~ .front__drawing {
+    color: var(--color-mark);
+  }
+  .front__place {
+    @variant hover {
+      .front__name {
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+      input:not(:checked) ~ .front__drawing {
+        color: inherit;
+      }
+    }
+  }
+
+  .front--browser .front__place {
+    border-top: var(--hair) solid var(--line);
+  }
+  .front--browser .front__place:nth-of-type(even) {
+    border-left: var(--hair) solid var(--line);
+  }
+
+  /* ── What the drawings are made of ──────────────────────── */
+
+  .front__picture {
+    display: block;
+    width: 100%;
+    width: calc(round(down, 100% + var(--gap), var(--piece)) - var(--gap));
+    flex: none;
+    overflow: hidden;
+    white-space: pre;
+  }
+  .front__line {
+    display: flex;
+    width: 100%;
+    width: round(down, 100%, 1ch);
+    white-space: pre;
+  }
+  .front__fill {
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+  .front__fill[style] {
+    width: calc(var(--share) * 100%);
+    width: round(calc(var(--share) * 100%), 1ch);
+    flex: none;
+  }
+  .front__field {
+    padding: 0.3rem 0.25ch 0.3rem 1ch;
+    border: var(--hair) solid;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .front__send {
+    width: 8ch;
+    padding-block: 0.3rem;
+    background: currentColor;
+    text-align: center;
+  }
+  .front__send span {
+    color: var(--ground);
+    font-weight: 800;
+  }
+  .front__tall {
+    display: none; /* only where the screens are high enough */
+  }
+  .front__vault {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2ch;
+  }
+  .front__vault .front__picture {
+    width: auto;
+  }
+  .front__vault .front__picture:not(:nth-child(2)) {
+    display: none;
+  }
+
+  /* ── Four phones, 15 characters wide ────────────────────── */
+
+  .front--phones {
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem 0.75rem 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 10.5rem));
+  }
+  .front--phones .front__place input:not(:checked) {
+    border: var(--hair) solid var(--line);
+  }
+  .front--phones .front__drawing {
+    align-items: center;
+    gap: 1.25rem;
+    font-size: calc(100cqi / 9);
+    font-size: round(down, 100cqi / 9, var(--whole));
+  }
+  .front--phones .front__picture {
+    width: 15ch;
+  }
+  .front--phones .front__picture--code {
+    width: 21ch;
+    font-size: calc((100cqi - 1.5rem) / 12.6);
+    font-size: round(down, (100cqi - 1.5rem) / 12.6, var(--whole));
+    line-height: 1.26;
+    line-height: round(down, 1.26em, 1px);
+  }
+  .front__paper {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    background: currentColor;
+  }
+  .front__paper .front__picture {
+    color: var(--ground);
+  }
+  .front__paper--torn {
+    position: relative;
+  }
+  .front__paper--torn::after {
+    content: '▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼';
+    position: absolute;
+    top: calc(100% - 1px);
+    inset-inline: 0;
+    overflow: hidden;
+    line-height: 0.62;
+    white-space: nowrap;
+  }
+  .front__tabs {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.75rem 0.5rem 0;
+    border-top: var(--hair) solid;
+    margin-top: auto;
+  }
+  .front__tabs > :not([data-here]) {
+    opacity: 0.35;
+  }
+
+  /* ── The pipe: a grid of characters, every place 18 of them wide ── */
+
+  .front--pipe {
+    justify-content: center;
+    padding-block: 1.5rem 1.25rem;
+    grid-template-columns: repeat(2, 18ch);
+    font-size: calc(100cqi / 21.6);
+    font-size: round(down, 100cqi / 21.6, var(--whole));
+  }
+  .front--pipe .front__place {
+    padding-inline: 0;
+  }
+  .front--pipe .front__name {
+    margin-left: 0.75rem;
+    font-size: 1rem;
+  }
+  .front--pipe .front__drawing {
+    gap: 0;
+    font-size: inherit;
+  }
+  .front__row {
+    min-height: 1lh; /* an empty row is a row as well */
+    overflow-x: clip; /* only sideways, so the rows overlap */
+    white-space: pre;
+  }
+  /* Messages move while you look at the stream, for four seconds */
+  .front__place input:checked ~ .front__drawing [data-moving] {
+    animation: front-messages 1s steps(4) 4;
+  }
+  @keyframes front-messages {
+    from {
+      text-indent: -4ch;
+    }
+  }
+
+  @container front (width < 17rem) {
+    .front__place {
+      padding-inline: 0.375rem;
+    }
+    .front--phones .front__name {
+      font-size: 0.8125rem;
+    }
+  }
+  @container place (width >= 17rem) {
+    .front__drawing {
+      font-size: 1rem;
+      font-size: round(1rem, var(--whole));
+    }
+    .front__picture--large {
+      font-size: 1.25rem;
+      font-size: round(1.25rem, var(--whole));
+      line-height: 1.26;
+      line-height: round(down, 1.26em, 1px);
+    }
+  }
+  /* The lock alone, until there is room for all three pictures: 31 characters */
+  @container place (width >= 19.5rem) {
+    .front__vault .front__picture:not(:nth-child(2)) {
+      display: block;
+    }
+  }
+  @container front (width >= 28rem) {
+    .front--pipe {
+      grid-template-columns: repeat(4, 18ch);
+      font-size: calc(100cqi / 43.2);
+      font-size: round(down, 100cqi / 43.2, var(--whole));
+    }
+    .front--pipe .front__tall {
+      display: block;
+    }
+  }
+  @container front (width >= 38rem) {
+    .front--phones {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .front__tall {
+      display: block;
+    }
+    .front__tabs {
+      display: flex;
+    }
+    .front__picture--month {
+      line-height: 1.8;
+    }
+    .front--phones .front__drawing > :first-child {
+      margin-top: auto;
+    }
+  }
+
+  /* Where the system chooses the colours, paper and button have none of their own: outlines instead */
+  @media (forced-colors: active) {
+    .front__paper,
+    .front__send {
+      border: var(--hair) solid;
+    }
+    .front__place input:checked + .front__name {
+      box-shadow: 0 0 0 0.25rem Highlight;
+    }
+  }
+}

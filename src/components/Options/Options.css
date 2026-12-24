@@ -1,0 +1,205 @@
+@reference "../../index.css";
+
+@layer components {
+  .options__head,
+  .options__grid {
+    display: grid;
+    gap: 1.5rem 6vw;
+  }
+  .options__grid {
+    gap: 3rem;
+    margin-top: 3.5rem;
+  }
+
+  /* Each track is a grid of characters, as large as the width allows. Places in it are counted in characters (--x)
+     and rows (--y). A row is just as high as a │, so that the lines touch. */
+  .options__tracks {
+    container-type: inline-size;
+    min-width: 0;
+  }
+  .options__way {
+    --columns: 29;
+    position: relative;
+    display: block;
+    width: calc(var(--columns) * 1ch);
+    font-size: min(1.25rem, 100cqi / (var(--columns) * 0.6));
+    line-height: 1.3;
+    color: var(--soft);
+    text-rendering: geometricPrecision; /* no rounding to whole pixels, or the names would drift off their stops */
+    cursor: pointer;
+    user-select: none;
+  }
+  .options__way + .options__way {
+    margin-top: 1.4em;
+  }
+  /* It covers the whole track, because a tap on a label can make the page jump. As drawn by the browser it would be
+     round, and not react in its corners */
+  .options__way input {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .options__name {
+    position: relative;
+    z-index: 1; /* the line comes out from behind it */
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 1ch;
+    border: var(--hair) solid var(--line);
+    background: var(--ground);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .options__comment {
+    position: absolute;
+    right: 0;
+  }
+  .options__track {
+    position: relative;
+    display: block;
+    white-space: pre;
+  }
+  .options__track--wide {
+    display: none;
+  }
+  .options__row {
+    display: block;
+    height: 1.3em;
+  }
+  .options__signs,
+  .options__stop,
+  .options__cursor {
+    position: absolute;
+    top: calc(var(--y, 0) * 1.3em);
+    left: calc(var(--x, 0) * 1ch);
+  }
+  .options__signs {
+    font-weight: 800;
+  }
+  .options__stop {
+    margin-left: 3ch;
+    font-weight: 600;
+  }
+  .options__cursor {
+    width: 1ch;
+    height: 1.3em;
+    background: var(--color-ink);
+  }
+  .options__row mark,
+  .options__stop[data-here],
+  .options__way input:checked + .options__name {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+
+  .options__way[data-chosen] {
+    color: var(--color-ink);
+  }
+  .options__way[data-chosen] .options__name {
+    font-weight: 800;
+  }
+  .options__way {
+    @variant hover {
+      color: var(--color-ink);
+      .options__name {
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+    }
+  }
+  .options__way input:focus-visible + .options__name {
+    outline: 0.1875rem solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* All three answers lie in the same place, so choosing never moves the page */
+  .options__answers {
+    display: grid;
+    align-content: start;
+    gap: 2rem;
+  }
+  [data-js] .options__answers article {
+    grid-area: 1 / 1;
+  }
+  [data-js] .options__answers article:not([data-chosen]) {
+    visibility: hidden;
+  }
+  .options__answers dl {
+    display: grid;
+    gap: 1.25rem 2rem;
+  }
+  .options__answers dt {
+    font-weight: 800;
+  }
+  .options__answers dd {
+    text-wrap: pretty;
+  }
+  .options__answers .btn {
+    margin-top: 1.5rem;
+  }
+
+  /* Room for the answers next to the tracks */
+  @media (40rem <= width < 60rem) {
+    .options__grid {
+      grid-template-columns: 18.5rem minmax(0, 1fr);
+    }
+  }
+
+  /* From left to right. Four rows for each track, its main line on the second, or on the third below the loop */
+  @media (width >= 60rem) {
+    .options__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .options__way {
+      --columns: 102;
+      --main: 2;
+      display: grid;
+      width: auto;
+      grid-template: repeat(4, 1.3em) / 23ch minmax(0, 1fr);
+      font-size: calc(100cqi / (var(--columns) * 0.6));
+    }
+    .options__way--upkeep {
+      --main: 3;
+    }
+    .options__name {
+      grid-area: var(--main) / 1;
+      height: 2.1em;
+      min-height: 0;
+      align-self: center;
+    }
+    .options__comment {
+      position: static;
+      grid-area: calc(var(--main) - 1) / 1;
+      translate: 0 -0.45em;
+    }
+    .options__track {
+      grid-area: 1 / 2;
+    }
+    .options__track--wide {
+      display: block;
+    }
+    .options__track--tall {
+      display: none;
+    }
+    .options__stop {
+      margin: 1.3em 0 0;
+    }
+    .options__answers dl {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* Without JavaScript the tracks are only there to look at */
+  @media (scripting: none) {
+    .options__way input {
+      display: none;
+    }
+  }
+}

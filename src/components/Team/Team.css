@@ -1,354 +1,114 @@
 @reference "../../index.css";
 
 @layer components {
-  .team {
-    overflow: clip;
-    background: var(--color-ink);
-    color: #fff;
-  }
-  .team__circles {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    outline: 0 solid transparent;
-    outline-offset: 0.55rem; /* read by Team.jsx: how thick the circles are */
-  }
-  .team__stage {
-    --card: min(100%, 26rem);
-    position: relative;
+  .team__head {
     display: grid;
-    gap: 4.5rem 2rem;
+    gap: 1.5rem 6vw;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
-  /* An edge in the colour of the wall keeps small letters clear of the circles behind them */
-  .team__head .lead,
-  .person__info {
-    -webkit-text-stroke: 0.2em var(--color-ink);
-    paint-order: stroke fill;
-  }
-  /* The edge would cover a normal underline, so here the line under a link is a background */
-  .person__info .link {
-    padding-bottom: 0.3em;
-    background: linear-gradient(currentColor 0 0) 0 100% / 100% 3px no-repeat;
-    text-decoration: none;
-  }
-  .person__info .link {
-    @variant hover {
-      background-size: 100% 6px;
-    }
-  }
-  .team__head .lead {
+  .team__people {
     display: grid;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
-  .team__stop {
-    display: inline-block;
-    width: 0.2em;
-    height: 0.2em;
-    margin-left: 0.07em;
-    background: currentColor;
-  }
-  .team__distance {
-    display: inline-block;
-    width: 3.2em; /* room for four digits, so the text never moves while they change */
-    background: var(--color-red);
-    color: var(--color-ink);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.35;
-    text-align: center;
-    -webkit-text-stroke: 0;
-  }
-  .team__distance--hemanth {
-    background: var(--color-green);
-  }
-  .team__distance--navaneeth {
-    background: var(--color-blue);
-    color: #fff;
-  }
-  .team__lamps {
-    display: grid;
-  }
-  .team__lamps span {
-    grid-area: 1 / 1;
-  }
-  .team__lamps[data-off] span:first-child,
-  .team__lamps:not([data-off]) span:last-child {
-    visibility: hidden;
-  }
-  @media (scripting: none) {
-    .team__head .lead {
-      display: none;
-    }
-  }
-
-  /* Where the circles cross once the visitor has moved: a full stop like the headline's */
-  .team__you {
-    position: absolute;
-    top: -0.45rem;
-    left: -0.45rem;
-    width: 0.9rem;
-    height: 0.9rem;
-    background: #fff;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .team__you b {
-    position: absolute;
-    top: 1.35rem;
-    left: 1.35rem;
-    padding: 0.2rem 0.5rem;
-    background: #fff;
-    color: var(--color-ink);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  /* On touch screens it runs down the margin, where a label has no room */
-  @media (hover: none) {
-    .team__you b {
-      display: none;
-    }
-  }
-  .team[data-moved] .team__you:not(.team__you--other, [data-hidden]),
-  .team[data-off] .team__you:not([data-hidden]) {
-    opacity: 1;
-  }
-
   .person {
-    --c: var(--color-red);
-    --on: var(--color-ink);
+    --ground: #fff;
+    background: var(--ground);
   }
-  .person--hemanth {
-    --c: var(--color-green);
-  }
-  .person--navaneeth {
-    --c: var(--color-blue);
-    --on: #fff;
-  }
-  .person__card {
-    container-type: inline-size;
-    position: relative;
-    width: var(--card);
-    padding: 1rem;
-    background: var(--c);
-    color: var(--on);
-  }
-  .person__centre {
-    position: absolute;
-    left: 50%;
-    top: 45%;
-  }
-  .person__name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 0.75rem;
-  }
-  .person__name h3 {
-    /* At most what leaves room for the lamp beside the longest name, which is 6.9em wide */
-    font-size: min(clamp(1.9rem, 1.4rem + 1.1vw, 2.5rem), (100cqi - 2.6rem) / 6.9);
-    line-height: 1.1;
-  }
-  /* The same lamp as in the hero */
-  .bulb {
+  .person__words {
     display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-right: -0.4rem;
-    place-items: center;
-  }
-  .bulb::before {
-    content: '';
-    width: 1.75rem;
-    height: 1.75rem;
-    border: 0.28rem solid currentColor;
-    border-radius: 50%;
-    background: #fff;
-    transition: scale 0.2s;
-  }
-  .person--navaneeth .bulb::before {
-    border-color: var(--color-ink);
-  }
-  .bulb {
-    @variant hover {
-      &::before {
-        scale: 1.2;
-      }
-    }
-  }
-  .bulb[aria-pressed='false']::before {
-    background: transparent;
-  }
-
-  .person__info {
-    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     gap: 1rem;
-    margin-top: 1.5rem;
-    line-height: 1.5;
+    padding: 1.4rem clamp(1.1rem, 2vw, 1.75rem) 1.75rem;
+  }
+  .person h3 {
+    font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+    line-height: 1;
   }
   .person__role {
-    margin-bottom: 0.4rem;
-    font-size: 1.125rem;
-    font-weight: 700;
+    margin-top: -0.4rem;
+    font-weight: 800;
   }
-  .person__skills {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 750;
-    line-height: 1.35;
-  }
-  .person__info dl {
+  .person dl {
     display: grid;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    gap: 0.6rem;
   }
-  .person__info dt {
-    font-size: 0.875rem;
+  .person dt {
+    color: var(--soft);
   }
-  .person__info dd {
-    font-weight: 600;
+  .person dd {
+    font-weight: 650;
   }
   .person__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
+    gap: 0.5rem 1.5rem;
     margin-top: 0.25rem;
   }
 
-  .portrait {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: var(--color-paper);
-    color: var(--color-ink);
+  .team__job {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem 4vw;
+    margin-top: 3.5rem;
+    padding-block: 1.75rem 1.6rem;
   }
-  .portrait img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .team__job .choice {
+    justify-self: start;
   }
-  .portrait__photo {
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.5s;
+  .team__job dl {
+    display: grid;
+    gap: 0.25rem 3vw;
+    font-size: 1.125rem;
   }
-  .portrait__photo.is-visible {
-    pointer-events: auto;
-    opacity: 1;
+  .team__job dl div {
+    display: flex;
+    flex-wrap: wrap;
   }
-  .portrait button {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    background: var(--color-ink);
-    color: #fff;
-    font-weight: 600;
+  .team__job dt {
+    width: 13ch;
+    color: var(--soft);
   }
-  .portrait button {
-    @variant hover {
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
+  /* One name after the other, in the order they get to it */
+  .team__job dd {
+    font-weight: 800;
+    animation: team-name 0.01s calc(var(--turn) * 0.28s) backwards;
+  }
+  @keyframes team-name {
+    from {
+      visibility: hidden;
     }
-  }
-  .portrait button:focus-visible {
-    outline-offset: -6px;
   }
 
-  /* One column: the middles take turns at the edges, because circles around a straight line of
-     middles would cross twice */
-  @media (width < 35rem) {
-    .person:nth-of-type(odd) .person__centre {
-      left: 0;
-    }
-    .person:nth-of-type(even) .person__centre {
-      left: 100%;
-    }
-  }
-  /* Phones held sideways and small tablets: words beside the portrait, on alternating sides */
-  @media (width >= 35rem) and (width < 48rem) {
+  /* Phones held sideways and small tablets: words beside the portrait */
+  @media (width >= 40rem) {
     .person {
       display: grid;
-      grid-template-columns: 45% minmax(0, 1fr);
-      align-items: center;
-      column-gap: 2rem;
-    }
-    .person--hemanth {
-      grid-template-columns: minmax(0, 1fr) 45%;
-    }
-    .person--hemanth .person__card {
-      order: 1;
-    }
-    .person__info {
-      margin-top: 0;
+      grid-template-columns: 42% minmax(0, 1fr);
     }
   }
-  /* Tablets: two side by side, the third below them with the words in the free half */
-  @media (width >= 48rem) and (width < 80rem) {
-    .team__stage,
-    .person--navaneeth {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @media (width >= 60rem) {
     .team__head {
-      grid-column: 1 / -1;
-      max-width: 46rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
-    .person--hemanth {
-      margin-top: 9rem;
+    .team__people {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2vw, 2rem);
     }
-    .person--navaneeth {
-      display: grid;
-      grid-column: 1 / -1;
-      align-items: center;
-      column-gap: 2rem;
+    .person {
+      display: block;
     }
-    .person--navaneeth .person__info {
-      margin-top: 0;
+    .team__job {
+      grid-template-columns: auto minmax(0, 1fr);
     }
-  }
-  /* The headline in the middle, the three of us around it */
-  @media (width >= 80rem) {
-    .team__stage {
-      --card: 28.5cqi;
-      grid-template-columns: 28.5% minmax(0, 1fr) 28.5%;
-      grid-template-rows: auto 1fr;
-      gap: 3rem clamp(2.5rem, 3.6vw, 3.5rem);
-      container-type: inline-size;
+    .team__job dl {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
     }
-    .team__head {
-      grid-area: 1 / 2;
-    }
-    .team__head .title {
-      font-size: 4cqi;
-    }
-    .person--praveen,
-    .person--navaneeth {
-      margin-top: 7rem;
-    }
-    .person--praveen {
-      grid-area: 1 / 1 / 3 / 2;
-    }
-    .person--hemanth {
-      grid-area: 2 / 2;
-    }
-    .person--hemanth .person__card {
-      margin-inline: auto;
-    }
-    .person--hemanth .person__info {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 2rem;
-    }
-    .person--hemanth .person__links {
-      grid-column: 1 / -1;
-    }
-    .person--navaneeth {
-      grid-area: 1 / 3 / 3 / 4;
+    .team__job dl div {
+      display: block;
     }
   }
 }

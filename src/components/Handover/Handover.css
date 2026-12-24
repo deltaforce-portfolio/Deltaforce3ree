@@ -1,0 +1,137 @@
+@reference "../../index.css";
+
+@layer components {
+  .handover__head {
+    display: grid;
+    gap: 1.5rem 6vw;
+  }
+  .handover__grid {
+    display: grid;
+    align-items: start;
+    gap: 3.5rem 4vw;
+    margin-top: 3.5rem;
+  }
+  .handover__columns,
+  .handover__folder li {
+    display: grid;
+    grid-template-columns: 7ch minmax(0, 1fr);
+    gap: 0 1ch;
+  }
+  .handover__folder li {
+    padding-block: 0.85rem;
+    border-top: var(--hair) solid var(--line);
+  }
+  .handover__folder h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .handover__folder h3 + p {
+    margin-top: 0.3rem;
+    text-wrap: pretty;
+  }
+  .handover__owner {
+    width: 5ch;
+    height: var(--row);
+    font-weight: 700;
+    text-align: center;
+  }
+  [data-yours] .handover__owner {
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 800;
+  }
+  .handover__give {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1.25rem;
+    border-top: var(--hair) solid var(--line);
+  }
+  .handover__give p {
+    flex: 1 1 26ch;
+    min-height: calc(2 * var(--row));
+    align-content: center;
+    font-weight: 700;
+  }
+
+  .handover__yours {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--ground);
+  }
+  .handover__yours h3 {
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    line-height: 1.1;
+  }
+  .handover__yours figcaption p {
+    margin-top: 0.75rem;
+  }
+  .handover__yours .triangle {
+    max-width: 34rem;
+    margin: 1.5rem auto 1.25rem;
+  }
+  /* A long record scrolls by itself */
+  .handover__yours ol {
+    max-height: calc(6.5 * 2.75rem);
+    border-block: var(--hair) solid var(--line);
+    overflow-y: auto;
+  }
+  .handover__yours li {
+    display: grid;
+    min-height: 2.75rem;
+    grid-template-columns: 2.5ch minmax(0, 1fr) 7ch 8ch;
+    align-items: center;
+    gap: 1ch;
+    padding: 0.4rem 0.35rem 0.4rem 0;
+    line-height: 1.3;
+  }
+  .handover__yours li + li {
+    border-top: var(--hair) solid #353c47;
+  }
+  .handover__yours li > :is(:first-child, :nth-child(3)) {
+    color: var(--soft);
+  }
+  .handover__yours li .link {
+    justify-self: end;
+  }
+  .handover__take {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  /* This part lies on ink, so its buttons look the way they do there */
+  .handover__yours .btn {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+  .handover__yours .btn {
+    @variant aimed {
+      background: #fff;
+    }
+  }
+  .handover__yours .link {
+    @variant hover {
+      background: var(--color-mark);
+      color: var(--color-ink);
+    }
+  }
+
+  @media (width < 30rem) {
+    .handover__yours li {
+      grid-template-columns: 2.5ch minmax(0, 1fr) 8ch;
+    }
+    .handover__yours li > :nth-child(3) {
+      display: none;
+    }
+  }
+  @media (width >= 60rem) {
+    .handover__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .handover__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}

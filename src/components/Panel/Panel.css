@@ -1,0 +1,33 @@
+@reference "../../index.css";
+
+@layer components {
+  .panel {
+    position: relative;
+    min-width: 0; /* in a grid, wide content scrolls inside instead of widening the page */
+    padding: 1.6rem 1.35rem 1.35rem;
+    border: var(--hair) solid var(--line);
+  }
+  .panel__name,
+  .panel__foot {
+    position: absolute;
+    max-width: calc(100% - 2ch);
+    padding-inline: 1ch;
+    overflow: hidden;
+    background: var(--ground); /* interrupts the line it sits in */
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .panel__name {
+    top: 0;
+    left: 1ch;
+    translate: 0 -50%;
+  }
+  .panel__foot {
+    right: 1ch;
+    bottom: 0;
+    color: var(--soft);
+    font-weight: 500;
+    translate: 0 50%;
+  }
+}

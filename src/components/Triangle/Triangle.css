@@ -1,0 +1,44 @@
+@reference "../../index.css";
+
+@layer components {
+  .triangle {
+    display: block;
+    width: 100%;
+    background: none !important; /* also in high contrast */
+  }
+  /* Three lights, added up: the way every screen makes its colours */
+  .triangle__face {
+    isolation: isolate;
+  }
+  .triangle__face polygon {
+    mix-blend-mode: screen;
+  }
+  .triangle__praveen {
+    stop-color: #ff3b26;
+  }
+  .triangle__hemanth {
+    stop-color: #1fd97b;
+  }
+  .triangle__navaneeth {
+    stop-color: #3f63ff;
+  }
+  /* A character is 0.6 times as wide as the type is high */
+  .triangle__code {
+    fill: var(--color-ink);
+    font-size: 17px;
+    font-weight: 600;
+    dominant-baseline: central;
+  }
+  .triangle__code--coarse {
+    display: none;
+    font-size: 27px;
+  }
+  @media (width < 48rem) {
+    .triangle__code--fine {
+      display: none;
+    }
+    .triangle__code--coarse {
+      display: block;
+    }
+  }
+}

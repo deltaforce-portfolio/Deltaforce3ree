@@ -11,10 +11,12 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "playwright test"
+    "test": "playwright test --project=chrome",
+    "test:browsers": "playwright install firefox webkit && playwright test --project=firefox --project=safari"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/national-park": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "lucide-react": "^1.89.0",

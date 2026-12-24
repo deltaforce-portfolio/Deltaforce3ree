@@ -1,24 +1,16 @@
 /*
- * Self-hosted fonts (from the @fontsource packages): no requests to Google, so nothing about
- * visitors is shared with a third party. Latin subset only; other scripts use the system font.
- * The two used above the fold are preloaded by vite.config.js.
+ * Self-hosted fonts: no requests to Google, so nothing about visitors is shared with a third party.
  */
-/* Headlines. Has a width axis (font-stretch 50% – 150%) as well as weight */
+/* Everything. JetBrains Mono, a typeface made for reading code. This file holds the characters the site needs
+   (letters, signs, arrows, the lines and blocks that text-mode drawings are made of), in weights 400 to 800. How
+   it was made: see "Typeface" in README.md. Preloaded by vite.config.js. */
 @font-face {
-  font-family: 'Anybody';
-  font-weight: 100 900;
-  font-stretch: 50% 150%;
+  font-family: 'JetBrains Mono';
+  font-weight: 400 800;
   font-display: swap;
-  src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2');
+  src: url('./fonts/jetbrains-mono.woff2') format('woff2');
 }
-/* Text */
-@font-face {
-  font-family: 'Onest';
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2');
-}
-/* Code, and the characters in the team portraits (BinaryPortrait.jsx) */
+/* Only the characters in the team portraits (BinaryPortrait.jsx) */
 @font-face {
   font-family: 'IBM Plex Mono';
   font-weight: 500;

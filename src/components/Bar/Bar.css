@@ -1,0 +1,138 @@
+@reference "../../index.css";
+
+@layer components {
+  .bar {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    display: flex;
+    height: var(--bar);
+    align-items: stretch;
+    padding: 0 var(--notch) var(--home-bar);
+    border-top: var(--hair) solid var(--color-ink);
+    background: #fff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .bar > :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-inline: clamp(0.7rem, 3.2vw, 1.1rem);
+    white-space: nowrap;
+  }
+  .bar > :is(a, button) {
+    @variant aimed {
+      background: var(--color-ink);
+      color: #fff;
+    }
+  }
+  .bar > :focus-visible {
+    outline: 0.1875rem solid var(--color-mark);
+    outline-offset: -0.1875rem;
+  }
+  .bar__name svg {
+    width: 1.9rem;
+  }
+  .bar__name {
+    @variant aimed {
+      svg path:first-child {
+        fill: #fff;
+        stroke: #fff;
+      }
+      svg path:last-child {
+        stroke: var(--color-ink);
+      }
+    }
+  }
+  .bar__name span {
+    display: none;
+    font-weight: 800;
+  }
+  .bar__menu {
+    border-inline: var(--hair) solid var(--color-ink);
+  }
+  .bar__menu kbd {
+    display: none;
+    font: inherit;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+  .bar__where,
+  .bar__warning {
+    display: none !important;
+  }
+  .bar__whatsapp {
+    margin-left: auto;
+  }
+  .bar__whatsapp span {
+    display: none;
+  }
+  .bar > .bar__start {
+    gap: 1ch;
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .bar > .bar__start {
+    @variant aimed {
+      background: var(--color-mark);
+      color: var(--color-ink);
+    }
+  }
+  /* Browsers from before popovers would show the terminal in the middle of the page */
+  @supports not selector(:popover-open) {
+    .bar__menu,
+    .terminal {
+      display: none !important;
+    }
+  }
+
+  /* The narrowest phones show just "Start". Screen readers still say all of it */
+  @media (width < 21.5rem) {
+    .bar__start span {
+      @apply sr-only;
+    }
+  }
+  /* Very large letters on a small phone. WhatsApp is also in the menu */
+  @media (width < 15rem) {
+    .bar__whatsapp {
+      display: none !important;
+    }
+    .bar__start {
+      margin-left: auto;
+    }
+  }
+  @media (width >= 40rem) {
+    .bar__name span,
+    .bar__whatsapp span {
+      display: inline;
+    }
+  }
+  @media (width >= 64rem) and (hover: hover) {
+    .bar__menu kbd {
+      display: inline;
+    }
+  }
+  @media (width >= 64rem) {
+    .bar__where {
+      display: flex !important;
+      align-items: center;
+      gap: 2.5ch;
+      padding-inline: 1.1rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar__where b {
+      font-weight: 700;
+    }
+    .bar > .bar__warning {
+      display: flex !important;
+      margin-left: auto;
+      font-weight: 500;
+    }
+    .bar__whatsapp {
+      margin-left: 0;
+    }
+  }
+}

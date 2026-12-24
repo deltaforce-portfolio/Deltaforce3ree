@@ -1,0 +1,182 @@
+@reference "../../index.css";
+
+@layer components {
+  /* A hidden file turned up. At the top, because the terminal opens at the bottom */
+  .found {
+    position: fixed;
+    inset: 0.75rem var(--gutter) auto auto;
+    width: min(25rem, 100vw - 2 * var(--gutter));
+    margin: 0;
+    padding: 1rem 1.25rem 0.6rem;
+    border: var(--hair) solid var(--color-ink);
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+  .found p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2ch;
+    text-wrap: pretty;
+  }
+  .found b {
+    font-weight: 800;
+  }
+  .found p:nth-child(2) {
+    margin-block: 0.4rem 0.5rem;
+  }
+  .found .link {
+    padding-block: 0.4rem;
+    @variant hover {
+      background: var(--color-ink);
+      color: #fff;
+    }
+  }
+
+  /* The page behind a window keeps still. The space of its scrollbar stays, so nothing moves sideways */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  .paused {
+    position: fixed;
+    inset: auto auto calc(var(--bar) + 1.5rem) 50%;
+    width: min(34rem, 100vw - 2 * var(--gutter));
+    max-height: calc(100dvh - var(--bar) - 3rem);
+    margin: 0;
+    padding: 1.5rem clamp(1.1rem, 4vw, 1.75rem);
+    border: var(--hair) solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
+    overflow-y: auto;
+    translate: -50%;
+  }
+  /* The line it stopped on, right across the page */
+  .paused::backdrop {
+    background: linear-gradient(rgb(255 225 74 / 0.5) var(--row), rgb(20 23 29 / 0.28) var(--row));
+  }
+  .paused h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .paused h2 + p {
+    margin-top: 0.5rem;
+  }
+  .paused dl {
+    margin-block: 1rem;
+    padding-block: 0.6rem;
+    border-block: var(--hair) solid var(--color-ink);
+  }
+  .paused dl div {
+    display: grid;
+    grid-template-columns: 13ch minmax(0, 1fr);
+  }
+  .paused dt {
+    color: var(--color-soft);
+  }
+  .paused dd {
+    font-weight: 700;
+  }
+  .paused .link {
+    white-space: nowrap;
+  }
+  .paused > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  /* Phones held sideways: everything has to fit above the bar */
+  @media (orientation: landscape) and (height < 36rem) {
+    .paused {
+      width: min(46rem, 100vw - 2 * var(--gutter));
+      max-height: calc(100dvh - var(--bar) - 1rem);
+      bottom: calc(var(--bar) + 0.5rem);
+      padding-block: 0.9rem 1rem;
+    }
+    .paused dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-block: 0.7rem;
+    }
+    .paused > div {
+      margin-top: 0.7rem;
+    }
+  }
+
+  /* Every box, in our three colours: what divides the page, what lies in it, what can be pressed */
+  [data-boxes] body :not(.boxes, .boxes *, .drawing *) {
+    outline: 1px solid rgb(35 71 216 / 0.45);
+  }
+  [data-boxes] body :is(section, header, footer, main, article, figure):not(.boxes *) {
+    outline: 2px solid var(--color-red);
+  }
+  [data-boxes] body :is(a, button, input, select, textarea):not(.boxes *) {
+    outline: 2px solid var(--color-green);
+  }
+  .boxes > p {
+    position: fixed;
+    z-index: 40;
+    inset: 0.75rem auto auto 50%;
+    display: flex;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    flex-wrap: wrap;
+    gap: 0.4rem 2ch;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-mark);
+    color: var(--color-ink);
+    font-weight: 700;
+    translate: -50%;
+  }
+  .boxes .link {
+    @variant hover {
+      background: var(--color-ink);
+      color: #fff;
+    }
+  }
+  .boxes__box {
+    position: absolute;
+    z-index: 39;
+    background: rgb(255 225 74 / 0.3);
+    box-shadow: 0 0 0 2px var(--color-ink);
+    pointer-events: none;
+  }
+  .boxes__box span {
+    position: absolute;
+    bottom: 100%;
+    left: -2px;
+    padding: 0.1rem 0.6rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    white-space: pre;
+  }
+
+  .moth {
+    position: absolute;
+    z-index: 2;
+    top: 1.4rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1.12;
+    text-align: left;
+    white-space: pre;
+  }
+  /* It notices you a little earlier than you touch it */
+  .moth::before {
+    content: '';
+    position: absolute;
+    inset: -1.1rem -1.6rem;
+  }
+}
+
+@media print {
+  .moth,
+  .found,
+  .boxes {
+    display: none !important;
+  }
+}

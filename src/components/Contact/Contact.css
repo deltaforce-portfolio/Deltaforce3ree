@@ -1,67 +1,175 @@
 @reference "../../index.css";
 
 @layer components {
-  .contact {
-    background: var(--color-ink);
-    color: #fff;
-  }
   .contact__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'head' 'fields' 'message' 'send' 'direct';
-    gap: 2rem clamp(2rem, 6vw, 6rem);
-  }
-  .contact__head {
-    grid-area: head;
+    gap: 2.5rem 6vw;
   }
   .contact__head .lead {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
-  .contact__direct {
+  .contact__form {
     display: grid;
-    grid-area: direct;
-    justify-items: start;
+    gap: 1.25rem 1rem;
     align-content: start;
-    gap: 1.1rem;
-    margin-top: 1rem;
   }
-  .contact__mail {
-    font-size: clamp(1.15rem, 0.9rem + 1vw, 1.6rem);
+  .contact__field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: end;
+    font-weight: 700;
   }
-  .contact__buttons {
+  .contact__field small {
+    color: var(--soft);
+    font-size: inherit;
+    font-weight: 500;
+  }
+  .contact__field :is(input, select, textarea) {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.7rem 1rem;
+    border: var(--hair) solid var(--line);
+    border-radius: 0;
+    background: var(--color-panel);
+    caret-color: var(--color-mark);
+    color: #fff;
+    font-weight: 500;
+  }
+  .contact__field textarea {
+    display: block;
+    resize: vertical;
+  }
+  .contact__field select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background: var(--color-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M0 0h14L7 12z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right 1rem center / 0.8rem;
+    text-overflow: ellipsis;
+  }
+  .contact__field option {
+    background: var(--color-panel);
+  }
+  .contact__field :focus-visible {
+    outline: 0.1875rem solid var(--color-mark);
+    outline-offset: 0;
+  }
+  .contact__send {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-  .contact__buttons > * {
-    display: inline-flex;
-    min-height: 2.75rem;
     align-items: center;
-    gap: 0.6rem;
-    padding-inline: 1rem;
-    border: 2px solid #fff;
-    font-weight: 600;
-    transition: background-color 0.15s, color 0.15s;
+    gap: 0.9rem 1.25rem;
+    margin-top: 0.5rem;
   }
-  .contact__buttons > * {
-    @variant hover {
-      background: #fff;
-      color: var(--color-ink);
+  .contact__status {
+    max-width: 36rem;
+    min-height: calc(3 * var(--row));
+    color: var(--soft);
+  }
+  @media (width >= 30rem) {
+    .contact__form {
+      grid-template-columns: 1fr 1fr;
     }
+    .contact__form > :not(.contact__field),
+    .contact__field:nth-child(3) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width < 30rem) {
+    .contact__send .btn {
+      width: 100%;
+    }
+  }
+
+  /* The brief itself */
+  .brief__title {
+    margin-block: var(--row) 0.5rem;
+    font-size: 1.5rem;
+    line-height: var(--row);
+  }
+  .brief .brief__title {
+    padding-left: calc(5.5 * 0.6rem); /* in line with the smaller text */
+  }
+  .brief__title::before {
+    width: calc(3.75 * 0.6rem);
+    font-size: 1rem;
+  }
+  .brief__title span {
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .brief dl:not(.file__facts) > div {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: 0.35rem;
+  }
+  .brief dl:not(.file__facts) > div::before {
+    top: 0.35rem;
+  }
+  .brief dt {
+    width: 11ch;
+    color: var(--soft);
+  }
+  .brief dd {
+    min-width: 0;
+    flex: 1 1 8ch;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .brief__blank {
+    display: block;
+    height: 1.35em;
+    border-bottom: 2px dotted var(--soft);
+  }
+  .brief .signature {
+    max-width: 14rem;
+    white-space: pre;
+  }
+  .brief__state {
+    width: fit-content;
+    margin-top: var(--row);
+    padding-right: 1ch;
+    font-weight: 800;
+  }
+  .brief__state[data-ready] {
+    background: linear-gradient(var(--color-mark) 0 0) no-repeat 4.75ch 0 / 100%;
+  }
+
+  .contact__address {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+  .contact__address > p:first-child {
+    font-weight: 700;
+  }
+  .contact__address a span {
+    font-size: clamp(1.0625rem, 0.9rem + 0.8vw, 1.375rem);
+  }
+  .contact__address [role='status'] {
+    margin-left: 0.75rem;
   }
   .contact__socials {
     display: flex;
     gap: 0.6rem;
+    margin-top: 0.75rem;
   }
 
   @media (width >= 60rem) {
     .contact__grid {
-      grid-template-columns: 1.1fr 1fr;
-      grid-template-rows: auto 1fr auto;
-      grid-template-areas: 'head fields' 'message fields' 'direct send';
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
     }
-    .contact__direct {
-      margin-top: 0;
+    .contact__form {
+      grid-column: 1;
+    }
+    .contact__address {
+      grid-column: 1;
+    }
+    .brief {
+      grid-area: 1 / 2 / -1;
+      position: sticky;
+      top: 3.75rem;
+      align-self: start;
     }
   }
 }

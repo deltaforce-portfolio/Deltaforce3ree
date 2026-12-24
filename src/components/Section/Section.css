@@ -1,0 +1,46 @@
+@reference "../../index.css";
+
+@layer components {
+  /* The tab of the file, hanging from the top edge of its section */
+  .section__file {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: var(--gutter);
+    display: none;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 1.25ch;
+    padding-inline: 1.5ch;
+    border: solid var(--line);
+    border-width: 0 var(--hair) var(--hair);
+    font-weight: 700;
+  }
+  [data-js] .section__file {
+    display: inline-flex;
+  }
+  .section__file > [aria-hidden] {
+    color: var(--soft);
+    letter-spacing: -0.1em;
+  }
+  .section__file {
+    @variant aimed {
+      border-color: var(--color-mark);
+      background: var(--color-mark);
+      color: var(--color-ink);
+      > [aria-hidden] {
+        color: inherit;
+      }
+    }
+  }
+  .section--mark .section__file {
+    @variant aimed {
+      border-color: var(--color-ink);
+      background: var(--color-ink);
+      color: #fff;
+    }
+  }
+  .section__file:focus-visible {
+    outline-offset: 2px;
+  }
+}

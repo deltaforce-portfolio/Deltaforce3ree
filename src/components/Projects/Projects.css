@@ -1,153 +1,308 @@
 @reference "../../index.css";
 
 @layer components {
-  .projects {
-    background: var(--mix);
-    transition: background-color 1.2s;
-  }
-  .projects[data-dark] {
-    color: #fff;
-  }
-  .projects__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem clamp(2rem, 4vw, 4.5rem);
-  }
   .projects__head {
     display: grid;
-    gap: 1.25rem 4rem;
+    gap: 1.5rem;
+  }
+  .projects__head .title {
+    max-width: none;
+    padding-right: 0.75em; /* room for its cursor */
+  }
+  .projects__all {
+    display: grid;
+    gap: 5rem;
+    margin-top: 2.5rem;
   }
 
-  /* An ink frame on two legs */
-  .billboard {
-    position: relative;
-    padding: clamp(0.5rem, 1vw, 0.9rem);
-    background: var(--color-ink);
+  /* Without JavaScript, and on paper, the four projects stand one below the other with everything behind them written
+     out, and there is nothing to press */
+  .projects .choice,
+  .debugger__keys,
+  .debugger__rest,
+  .debugger__front > .panel__foot {
+    display: none;
   }
-  .billboard__face {
-    aspect-ratio: 16 / 10;
-    container-type: inline-size;
+
+  /* On a screen they lie on top of each other. They share their rows, so nothing moves from one to the next */
+  @media screen {
+    [data-js] .projects .choice {
+      display: inline-flex;
+      margin-top: 2.5rem;
+    }
+    [data-js] .projects__all {
+      grid-template-rows: repeat(4, auto);
+      row-gap: 0;
+    }
+    [data-js] .project {
+      display: grid;
+      grid-area: 1 / 1 / span 4;
+      grid-template-rows: subgrid;
+    }
+    [data-js] .debugger {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+    [data-js] .debugger__layers {
+      grid-area: 1 / 1;
+    }
+    [data-js] .project[data-away],
+    [data-js] .debugger__layers[data-away] {
+      visibility: hidden;
+    }
+    [data-js] .debugger__rest {
+      display: block;
+    }
+    [data-js] .debugger__keys {
+      display: grid;
+    }
+    @container front (width >= 17rem) {
+      [data-js] .debugger__front > .panel__foot {
+        display: block;
+      }
+    }
+  }
+
+  /* Three frames that share their lines */
+  .debugger {
     display: grid;
-    grid-template-columns: repeat(16, 1fr);
-    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .slat {
-    --deep: 1.804cqw; /* from a side to the axle: a slat's width ÷ (2 × √3) */
-    position: relative;
-    transform: perspective(90cqw) translateZ(calc(var(--deep) * -1)) rotateY(calc(var(--turn) * -120deg));
-    transform-style: preserve-3d;
-    transition: transform 1.1s calc(var(--i) * 45ms) cubic-bezier(0.55, 0, 0.2, 1);
+  .debugger .debugger__stack,
+  .debugger .debugger__keys {
+    border-top: 0;
   }
-  .slat__side {
+
+  /* ── The call stack ─────────────────────────────────────── */
+
+  .debugger__stack {
+    container: stack / inline-size;
+    display: grid;
+    align-content: start;
+    gap: var(--row);
+    padding: var(--row) 0;
+  }
+  .debugger__rest {
     position: absolute;
-    inset: 0 -0.5px 0 0;
-    background: var(--color-ink) calc(var(--i) / 15 * 100%) 0 / 1600% 100%;
-    backface-visibility: hidden;
-    transform: rotateY(calc(var(--side) * 120deg)) translateZ(var(--deep));
+    inset: var(--row) auto 0 2ch;
+    height: round(down, 100% - 1.5 * var(--row), var(--row));
+    overflow: hidden;
+    color: var(--soft);
+    white-space: pre;
   }
-
-  .projects__switch {
+  /* Everything in here is a whole number of rows high, so the signs behind it are never cut */
+  .debugger__layers {
+    --indent: 2ch;
+    --margin: 4ch;
+    --pad: calc(var(--row) / 4);
+    --gap: calc(var(--row) / 2);
+    position: relative;
+    align-self: start;
+    background: var(--ground);
+  }
+  .debugger__place {
+    padding: 0 0.75rem var(--gap) 2ch;
+    color: var(--soft);
+  }
+  .debugger__layers li {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5ch;
+    padding: var(--pad) 0.75rem var(--pad) calc(var(--margin) + var(--depth) * var(--indent));
   }
-  .projects__switch button {
-    min-height: 3.25rem;
-    padding: 0.6rem 0.5rem;
-    border: 3px solid var(--color-ink);
-    font-family: var(--font-display);
-    font-size: clamp(0.8125rem, 0.65rem + 0.6vw, 1rem);
-    font-stretch: 92%;
-    font-weight: 750;
-    line-height: 1.15;
-    transition: background-color 0.15s, color 0.15s;
+  .debugger__layers li + li {
+    margin-top: var(--gap);
   }
-  .projects__switch button {
-    @variant hover {
+  .debugger__layers strong {
+    font-size: clamp(1.125rem, 4.5cqi, 1.375rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .debugger__layers small {
+    color: var(--soft);
+    font-size: 1rem;
+  }
+  .debugger__layers li > span {
+    grid-column: 1 / -1;
+  }
+  /* The branch that leads to it from the layer above */
+  .debugger__layers li + li::after {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--gap));
+    left: calc(var(--margin) + (var(--depth) - 1) * var(--indent) + 0.4ch);
+    width: calc(var(--indent) - 0.9ch);
+    height: calc(var(--gap) + var(--pad) + var(--row) / 2);
+    border: solid var(--line);
+    border-width: 0 0 var(--hair) var(--hair);
+  }
+  .debugger__layers [data-reached='ahead'] {
+    color: var(--soft);
+  }
+  /* The current line */
+  .debugger__layers [data-reached='here'] {
+    background: var(--color-mark);
+    color: var(--color-ink);
+    animation: debugger-arrive 0.25s;
+  }
+  .debugger__layers [data-reached='here'] small {
+    color: inherit;
+  }
+  @keyframes debugger-arrive {
+    from {
       background: #fff;
-      color: var(--color-ink);
     }
   }
-  .projects__switch button[aria-pressed='true'] {
-    background: var(--color-ink);
-    color: #fff;
+  .debugger__layers [data-reached='here']::before {
+    content: '▶';
+    position: absolute;
+    top: var(--pad);
+    left: 1.5ch;
+    font-size: 1.25rem;
   }
 
-  @media (width < 21.5rem) {
-    .projects__switch {
-      grid-template-columns: 1fr;
-    }
-  }
+  /* ── The keys ───────────────────────────────────────────── */
 
-  .projects__details {
+  .debugger__keys {
+    grid-template-rows: 1fr auto;
+    gap: 1rem 2rem;
+    padding: 1.5rem 0.75rem 0.75rem;
+  }
+  .debugger__keys [role='status'] {
     display: grid;
   }
-  .projects__details > article {
-    grid-area: 1 / 1;
+  .debugger__keys [role='status']::after {
+    content: attr(data-longest);
     visibility: hidden;
-    line-height: 1.55;
   }
-  .projects__details > .is-active {
-    visibility: visible;
+  .debugger__keys [role='status'] > span,
+  .debugger__keys [role='status']::after {
+    grid-area: 1 / 1;
   }
-  @media (scripting: none) {
-    .projects__details {
-      gap: 3rem;
-    }
-    .projects__details > article {
-      grid-area: auto;
-      visibility: visible;
-    }
+  .debugger__keys strong {
+    font-weight: 800;
   }
-  /* The same lamps as in the hero */
-  .makers {
+  .debugger__keys > div {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    gap: 0.75rem;
   }
-  .makers li {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
+  .debugger__keys .btn {
+    min-width: 14ch; /* the longest of its words */
+    flex: 1 1 0;
+    padding-inline: 0.5rem;
   }
-  .makers span {
-    width: 1.35rem;
-    height: 1.35rem;
-    border: 0.22rem solid var(--color-ink);
-    border-radius: 50%;
-    background: var(--c);
-  }
-  .projects__details p {
-    max-width: 38rem;
-  }
-  .projects__details h3 {
-    font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.5rem);
-    line-height: 1.05;
-  }
-  .projects__category {
-    margin-block: 0.5rem 0.9rem;
-    font-weight: 700;
-  }
-  .projects__tech {
-    margin-top: 1rem;
-    font-weight: 700;
-  }
-  .projects__mix {
-    margin-block: 1rem 1.75rem;
+  .debugger .debugger__keys [aria-disabled='true'] {
+    background: transparent;
+    color: var(--soft);
+    cursor: default;
   }
 
-  @media (width >= 60rem) {
-    .projects__grid {
-      grid-template-columns: 1.75fr 1fr;
+  /* ── What it is, and who built it ───────────────────────── */
+
+  .project__facts {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .project__facts h3 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    line-height: 1.2;
+  }
+  .project__category {
+    margin-top: 0.25rem;
+    color: var(--soft);
+  }
+  .project__what {
+    max-width: 37rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+  .project__facts dl {
+    container: facts / inline-size;
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .project__facts dt {
+    color: var(--soft);
+  }
+
+  @container stack (width < 19rem) {
+    .debugger__layers small {
+      display: none;
     }
-    .projects__head {
+  }
+  @container stack (width >= 20rem) {
+    .debugger__layers {
+      --indent: 3ch;
+    }
+  }
+  @container stack (width >= 25rem) {
+    .debugger__place,
+    .debugger__layers li {
+      padding-right: 1.35rem;
+    }
+  }
+  @container facts (width >= 26rem) {
+    .project__facts dl > div {
+      display: grid;
+      grid-template-columns: 13ch minmax(0, 1fr);
+    }
+  }
+  @media (width >= 40rem) {
+    .debugger__keys {
+      padding: 1.5rem 1.35rem 1.35rem;
+    }
+    .debugger__keys .btn {
+      min-width: 16ch;
+      flex-grow: 0;
+    }
+  }
+  /* The product on the left, what is behind it on the right. Heading and facts keep to the same line between them */
+  @media screen and (width >= 60rem), screen and (width >= 48rem) and (orientation: landscape) and (height < 36rem) {
+    .projects__head,
+    [data-js] .debugger,
+    .project__facts {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    }
+    [data-js] .debugger__front,
+    [data-js] .debugger__stack {
+      grid-row: 1 / span 2;
+    }
+    [data-js] .debugger {
+      isolation: isolate;
+    }
+    [data-js] .debugger .debugger__stack {
+      z-index: -1; /* under the frame of the picked place, which reaches over the line between them */
+      border-top: var(--hair) solid var(--line);
+      border-left: 0;
+    }
+    [data-js] .debugger__keys {
       grid-column: 1 / -1;
-      grid-template-columns: 1.75fr 1fr;
-      align-items: end;
+      grid-template: auto / minmax(0, 1fr) auto;
+      align-items: center;
+      font-size: 1.125rem;
+    }
+    .debugger__keys [role='status'] {
+      align-items: center;
+    }
+    .project__facts > div {
+      padding-right: 2rem;
+    }
+  }
+  @media (width >= 80rem) {
+    .debugger__layers {
+      --pad: calc(var(--row) / 2);
+      --gap: var(--row);
     }
   }
 }

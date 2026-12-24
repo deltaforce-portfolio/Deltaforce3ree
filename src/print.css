@@ -1,100 +1,221 @@
 /*
- * On paper: the words, all of them, in black on white. Drawings, buttons and whatever floats over the page
- * stay on the screen. Not in a layer, so it wins from every component's own styles.
+ * On paper: the words, all of them, in black on white. Drawings, buttons and whatever floats over the page stay on
+ * the screen. Not in a layer, so it wins from every component's own styles.
  */
 @media print {
   @page {
-    margin: 1.8cm;
+    margin: 1.7cm 1.8cm;
   }
   html {
-    font-size: 11pt;
+    font-size: 9pt;
+    background: none;
+  }
+  body {
+    padding: 0;
+    overflow: visible;
   }
   *,
   ::before,
   ::after {
     background: none !important;
     color: #000 !important;
-    -webkit-text-stroke: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
   }
+  .section,
+  .footer {
+    min-height: 0 !important;
+    padding: 0 0 1cm !important;
+    overflow: visible;
+  }
+  .wrap {
+    width: auto;
+  }
+  .title {
+    max-width: none;
+    font-size: 17pt !important;
+  }
+  .lead {
+    max-width: none;
+    margin-top: 0.3cm !important;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .title + *,
+  .projects__head,
+  .file__name,
+  .file__rule,
+  .file__facts,
+  .file__facts .ln {
+    break-after: avoid;
+  }
+  p,
+  li,
+  table,
+  article,
+  .ln {
+    break-inside: avoid;
+  }
+  /* Everything one below the other, and whatever opens with a click is open */
+  .promises__head,
+  .services__head,
+  .services__chosen,
+  .documents__head,
+  .documents__folder,
+  .documents__item,
+  .documents__open,
+  .process__head,
+  .process__line,
+  .projects__head,
+  .projects__all,
+  .project,
+  .project__facts,
+  .team__head,
+  .team__people,
+  .person,
+  .backup__head,
+  .backup__people,
+  .options__head,
+  .options__grid,
+  .options__answers,
+  .options__answers dl,
+  .handover__head,
+  .handover__grid,
+  .handover__folder li,
+  .questions__head,
+  .questions__list > li,
+  .questions__answer,
+  .contact__grid,
+  .footer__grid {
+    display: block !important;
+    padding-inline: 0;
+  }
+  .panel {
+    margin-top: 0.5cm;
+  }
+  .service,
+  .project,
+  .options__answers article {
+    display: block !important;
+    visibility: visible !important;
+  }
+  .project__links {
+    margin-bottom: 0.3cm;
+  }
+  .documents__open {
+    padding-block: 0.5cm 0 !important;
+  }
+  .file__name {
+    padding: 0;
+  }
+  .file__text {
+    padding: 0.1cm 0 0;
+  }
+  .process__stage,
+  .person,
+  .handover__folder li {
+    margin-top: 0.45cm;
+    padding: 0;
+  }
+  .person__words {
+    padding: 0;
+  }
+  /* One line for each kind of work, as on a wide screen */
+  .backup__table :is(th, td, th span) {
+    position: static !important;
+    width: auto !important;
+    padding-block: 0.1cm !important;
+    font-size: inherit !important;
+  }
+  .options__answers dl > div {
+    margin-bottom: 0.2cm;
+  }
+  .questions__list h3 {
+    padding-block: 0.35cm 0.1cm;
+    font-size: inherit;
+  }
+  .questions__list h3 > span {
+    display: inline;
+  }
+  .questions__answer {
+    padding-block: 0 0.35cm !important;
+  }
+  .footer__grid > * {
+    margin-top: 0.5cm;
+  }
+  /* The name of a frame interrupts its line */
+  .panel__name,
+  .panel__foot {
+    background: #fff !important;
+  }
+  /* A link can't be pressed on paper, so it says where it leads */
+  :is(.person__links, .project__links) a::after {
+    content: ' ' attr(href);
+    position: static;
+    font-weight: 400;
+  }
+  :is(.person__links, .project__links) a {
+    text-decoration: none;
+  }
+
   svg,
   canvas,
   form,
+  button,
+  .btn,
+  .choice,
   .skip-link,
-  .nav,
-  .whatsapp-button,
-  .lights-note,
-  .tint,
-  .hero > :not(.hero__text),
+  .bar,
+  .gutter,
+  .title::after,
+  .hero__stage,
+  .hero__file,
   .hero__actions,
-  .section:not(.about) .lead, /* these explain the drawings */
-  .about__prompt,
-  .about__pushes,
-  .services__figure,
-  .team__you,
+  .services__stack,
+  .documents__name,
+  .documents__entry,
+  .documents__open::before,
+  .process__gate,
+  .process__status,
+  .process__note,
+  .process__stage::before,
+  .process__stage::after,
+  .signing,
+  .debugger,
   .portrait,
-  .bulb,
-  .projects__board,
-  .makers span,
-  .projects__mix,
-  .projects__details .btn,
-  .ride,
-  .bridge,
-  .bridge__ends,
-  .faq__list button span,
-  .contact__buttons,
-  .contact__socials,
-  .footer__top,
-  .corners {
-    display: none;
+  .team__job,
+  .backup__ask,
+  .backup__data,
+  .backup__status,
+  .options__tracks,
+  .handover__columns,
+  .handover__owner,
+  .handover__give,
+  .handover__yours,
+  .questions__number,
+  .questions__state,
+  .questions__list > .questions__yours,
+  .contact__head,
+  .contact__status,
+  .brief,
+  .footer__hidden,
+  .footer__people,
+  .footer__bytes {
+    display: none !important;
   }
 
-  /* Whatever opens with a click is open */
-  .faq__list p {
-    display: block;
-    padding-left: 0;
+  /* "Save as PDF" in the contact section: the project brief and nothing else (see Contact.jsx) */
+  html[data-print='brief'] {
+    font-size: 11pt;
   }
-  .about__answers > div,
-  .projects__details > article {
-    grid-area: auto;
-    visibility: visible;
+  html[data-print='brief'] :is(main > :not(.contact), .contact__grid > :not(.brief), .footer) {
+    display: none !important;
   }
-
-  .hero,
-  .section {
-    min-height: 0;
-    padding-block: 0 1.1cm;
-    overflow: visible; /* a clipped section can't continue on the next sheet */
-  }
-  .hero__text {
-    margin-top: 0;
-    padding-block: 0;
-  }
-  .services__list li,
-  .person,
-  .contact__grid {
-    display: block;
-  }
-  .person__card {
-    width: auto;
-    padding: 0;
-  }
-  .person__info {
-    margin-top: 0.25cm;
-  }
-  .about__answers,
-  .team__stage,
-  .projects__details {
-    gap: 0.7cm;
-  }
-  .title {
-    font-size: 20pt;
-  }
-  h2,
-  h3 {
-    break-after: avoid;
-  }
-  article,
-  li {
-    break-inside: avoid;
+  html[data-print='brief'] .brief {
+    display: block !important;
   }
 }

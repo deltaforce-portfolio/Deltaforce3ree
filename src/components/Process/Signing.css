@@ -1,0 +1,27 @@
+@reference "../../index.css";
+
+@layer components {
+  .signing {
+    display: grid;
+  }
+  /* 36 by 7 characters, whatever the width. A character is 0.6 times as wide as the type is high */
+  .signature {
+    container-type: inline-size;
+    aspect-ratio: 36 / 14;
+    overflow: hidden;
+  }
+  .signature pre {
+    font-size: calc(100cqi / 36 / 0.6);
+    font-weight: 800;
+    line-height: calc(100cqi / 36 * 2);
+    pointer-events: none;
+    user-select: none;
+  }
+  .signature--pad {
+    border: var(--hair) dashed var(--line);
+    border-bottom: 0;
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none; /* only on the one gate that waits, so the page still scrolls everywhere else */
+  }
+}

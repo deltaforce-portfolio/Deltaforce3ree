@@ -1,0 +1,55 @@
+@reference "../../index.css";
+
+@layer components {
+  .pencil-defs {
+    position: absolute;
+  }
+  .pencil {
+    overflow: visible;
+    fill: none;
+    stroke: var(--by, var(--color-ink));
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pencil path {
+    filter: url(#pencil);
+  }
+  .pencil--praveen {
+    --by: var(--praveen);
+  }
+  .pencil--hemanth {
+    --by: var(--hemanth);
+  }
+  .pencil--navaneeth {
+    --by: var(--navaneeth);
+  }
+  .tick {
+    width: 1.75rem;
+    height: 1.5rem;
+    flex: none;
+  }
+  .signature {
+    width: 100%;
+    max-width: 13.5rem;
+    aspect-ratio: 216 / 74;
+  }
+  .delta-mark {
+    color: var(--by, var(--praveen));
+  }
+  .delta-mark__back {
+    fill: var(--under, #fff);
+  }
+  .delta-mark__line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linejoin: round;
+    filter: url(#pencil);
+  }
+  .delta-mark text {
+    fill: currentColor;
+    font-size: 32px;
+    font-weight: 800;
+  }
+}

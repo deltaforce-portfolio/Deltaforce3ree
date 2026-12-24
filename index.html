@@ -4,29 +4,44 @@
     <meta charset="UTF-8" />
     <!-- viewport-fit: colours run on under a phone's notch, text keeps clear of it (--gutter in index.css) -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+
+              /\
+             /  \            You read the source. So do we, before anything goes online.
+            / /\ \
+           / /  \ \          This page is written in React and turned into HTML before you ask for it.
+          / /____\ \         Its tests have to pass first, or the old version stays.
+         /__________\
+                             There are ten hidden files on the page. This is not one of them.
+                             The console, though ...
+
+    -->
     <!-- The colours are the design, so a phone's dark mode shouldn't repaint them -->
     <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>Deltaforce3ree — Three Minds. One Vision.</title>
+    <meta name="theme-color" content="#14171d" />
+    <title>Deltaforce3ree: websites and apps, everything in writing</title>
     <!-- page-meta:start (left out of 404.html by scripts/prerender.mjs) -->
     <meta
       name="description"
-      content="Deltaforce3ree — a team of three developers building modern digital experiences through creativity, technology, and collaboration."
+      content="Three developers who design and build websites, web apps and mobile apps, and document every project the way a large company would: scope, design, tests, handover."
     />
     <link rel="canonical" href="%SITE_URL%" />
     <!-- Link previews (WhatsApp, LinkedIn, X, Slack...). These need absolute URLs. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Deltaforce3ree" />
     <meta property="og:url" content="%SITE_URL%" />
-    <meta property="og:title" content="Deltaforce3ree — Three Minds. One Vision." />
+    <meta property="og:title" content="Three developers. Everything in writing." />
     <meta
       property="og:description"
-      content="A team of three developers building modern digital experiences through creativity, technology, and collaboration."
+      content="We design and build websites, web apps and mobile apps, and document every project the way a large company would."
     />
     <meta property="og:image" content="%SITE_URL%og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Three Minds. One Vision. Infinite Possibilities. — Deltaforce3ree" />
+    <meta
+      property="og:image:alt"
+      content="A red, green and blue triangle made of its own source code. Three developers. Everything in writing. Deltaforce3ree"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- page-meta:end -->
     <!-- Favicons: SVG for modern browsers, ICO fallback, Apple home-screen icon, Android/PWA manifest -->
@@ -34,6 +49,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="author" type="text/plain" href="/humans.txt" />
   </head>
   <body>
     <div id="root"></div>

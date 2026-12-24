@@ -1,29 +1,57 @@
 # Deltaforce3ree — Team Portfolio
 
-React + Vite + Tailwind CSS v4 + Lucide icons.
+React + Vite + Tailwind CSS v4.
 
-## The idea: three lights
-A screen makes every colour from three lights: red, green and blue. Here they are the three of us (Praveen red,
-Hemanth green, Navaneeth blue), and every other colour on the site is two of them added together. Each section
-shows something true about threes or triangles that also says something about the team:
+## The idea: everything is written
+Everything on this page is written, the pictures too. One typeface in which every character is equally wide, one grid
+of rows, frames and trees like in a program without windows. Praveen is red, Hemanth green, Navaneeth blue, and
+yellow is the cursor: where you are, what is chosen, what to press next.
 
-| Section | What it shows | Where |
-| --- | --- | --- |
-| Hero | Three lamps cast three coloured shadows. Drag a lamp, or click it to switch that person off for the whole site | `Hero/`, `Lights/` |
-| Menu | The nine sections are the nine cells of a triangle, which fills up as you scroll | `Nav/` |
-| About | A square gives way when pushed, a triangle holds | `About/` |
-| Services | Four pieces make a triangle, and the same four make a square (Dudeney, 1907) | `Services/dissection.js` |
-| Team | A circle from each of us runs through wherever you are. Two circles would fit two spots, three fit only one: that is how phone masts find a phone | `Team/circles.js` |
-| Projects | A billboard of three-sided slats, one side per project | `Projects/` |
-| Process | Rounded triangles roll without bumping what rides on them | `Process/reuleaux.js` |
-| Skills | A bridge of triangles. Each beam shows the force it really carries | `Skills/truss.js` |
-| FAQ | A folded paper hexagon that turns inside out | `Faq/flexagon.js` |
-| Contact | Your message, shone from three lamps that meet when nothing is missing | `EnquiryForm/` |
-| Footer | The three corners of a triangle always make a straight line | `Footer/` |
+Each section takes one real idea from programming and uses it to say something true about working with us:
 
-Colours, fonts (Anybody, Onest, IBM Plex Mono) and the shared classes `.wrap`, `.section`, `.title`, `.lead`,
-`.btn` and `.link` are in `src/index.css`. The style is flat colour and square corners. Visitors who ask
-their device for less motion get still versions.
+| Section | File on the page | What it shows | Where |
+| --- | --- | --- | --- |
+| Hero | `main.js` | The red, green and blue triangle every graphics programmer draws first, with one of us at each corner. Its text is its own source code. Pull a corner and the numbers in the code follow | `Hero/`, `Triangle/` |
+| Promises | `promises.diff` | The usual promises and ours, as the lines that go and the lines that stay | `Promises/` |
+| Services | `stack/` | What a product is made of, layer by layer, and which layers each service needs. One Pay button goes through all of them | `Services/` |
+| Documents | `docs/` | The twelve documents every project gets. The samples are the real ones of this page | `Documents/`, `File/` |
+| Process | `release.yml` | A release pipeline that waits at every gate until the visitor signs | `Process/` |
+| Projects | `debugger` | Our work, drawn in characters. Pick a part and step into the layers behind it | `Projects/` |
+| Team | `AUTHORS` | Who writes, who checks, who approves, the way Git signs a change | `Team/`, `Portrait/` |
+| Backup | `backup.bin` | One of us is away, and the other two and the documents have it all: the arithmetic that lets a server lose a disk, really calculated | `Backup/` |
+| Quality | `tests/` | Tests of this page that the visitor starts, in their own browser. One fails, on purpose | `Quality/` |
+| Ways to start | `start.sh` | New, repair or upkeep: steps, a decision, a loop | `Options/` |
+| Handover | `OWNER` | One command changes the owner of everything | `Handover/` |
+| Questions | `issues/` | Answered questions are closed issues. The next one is the visitor's | `Questions/` |
+| Contact | `brief.md` | The visitor's answers write the first document | `Contact/` |
+| Footer | `CHANGELOG.md` | What changed on this page, and what is hidden in it | `Footer/` |
+
+Around them: a status bar at the bottom of every screen (`Bar/`), line numbers on large screens (`Gutter/`), and the
+menu, which is a small terminal (`Terminal/`). The tab in the corner of a section opens the code it is made of (`Source/`).
+
+### Hidden files
+There are ten. The list, the hints and the explanations are in `src/components/Eggs/eggs.js`; the end of the page
+shows which ones a visitor has found. Nothing is stored, so a reload starts from zero. `Eggs/` is loaded after the
+page and lives in a React root of its own, so it can never slow down or break the page.
+
+<details>
+<summary>Where they are (spoilers)</summary>
+
+| File | How to find it |
+| --- | --- |
+| `.semicolon` | "1 warning" in the status bar, or the end of the program in the hero: it is a Greek question mark |
+| `.moth` | Sits above the heading of a random section. Fails one of our tests until it is caught |
+| `.sudo` | Terminal: `sudo make me a website` |
+| `.vim` | Terminal: `vim`, then find the way out (`:q!`) |
+| `.teapot` | Terminal: `make coffee` |
+| `.qrcode` | The code on the ID card of Velantra Smart ID can be scanned. Terminal: `hello world` |
+| `.backup` | Terminal: `rm -rf /` |
+| `.konami` | ↑ ↑ ↓ ↓ ← → ← → B A, or `debug` in the terminal |
+| `.breakpoint` | Click a line number and scroll past it, or `break` in the terminal |
+| `.console` | Developer tools: `delta()` |
+
+A new one needs an entry in `eggs.js` and a call of `find('its-id')` where it is found.
+</details>
 
 ```bash
 npm install
@@ -32,47 +60,87 @@ npm run build    # production build in /dist (pre-rendered HTML, see below)
 npm run preview  # preview the production build
 npm run lint     # ESLint (also runs in CI)
 npm test         # opens the built site in Chrome and checks it (also runs in CI, see "Tests")
+npm run test:browsers  # the same in Firefox and in the engine of Safari
 ```
 
 ## Editing content
-All text, links, team details, projects and skills live in **`src/data/content.js`**.
-Navaneeth's intro is still a stand-in — replace it with one they've written.
+All text, links, team details and projects are in **`src/data/content.js`**, the twelve sample documents next to it in
+**`src/data/documents.js`**. Navaneeth's intro is still a stand-in: replace it with one they've written.
 
-- **How many:** some drawings need a fixed number of things: 9 menu links, 4 services, 3 projects, 4 process steps
-  and 6 questions. Change the words freely, but keep the number (extra questions still show in the list). With a
-  wrong number the build stops and says which list it is. The bridge takes any number of skills (`bridge`, from
-  the screen to the data).
-- **Photos:** team photos and portraits are explained below. Billboard pictures are 1600×1000 WebP files in
-  `public/projects/`, made with `scripts/posters.html`; the steps are at the top of that file.
+- **Promises:** everything marked `PROMISE` is something the three of us do on every project. Only keep what is true.
+- **The samples are true as well.** They describe this page: when it changes, change them too, and add a line to
+  `history` in `documents.js`.
+- **What belongs together:** the build stops, and says why, if the page would promise twelve documents and show
+  eleven, name a layer that doesn't exist, and so on (`checkContent` in `src/entry-server.jsx`).
+- **Photos:** team photos and portraits are explained below.
 - **Links:** replace the `'#'` values. Real URLs automatically open in a new tab; links left as `'#'` or `''`
   (team socials, a project's `link` / `code`) are not shown.
-- **Page title, description and link previews:** in `index.html`. The preview image is `public/og-image.png`;
-  edit `scripts/og-image.html` and re-export it with the command at the top of that file.
+- **Page title, description and link previews:** in `index.html`.
+
+## Look
+Colours and the shared classes `.wrap`, `.section`, `.title`, `.lead`, `.btn` and `.link` are in `src/index.css`.
+
+- A section says which ground it lies on in `content.js` (white, desk, mark or ink). Its colours follow by
+  themselves: use `var(--praveen)`, `var(--soft)`, `var(--line)` and `var(--ground)`, not fixed ones.
+- Heights are multiples of `--row`, one line of text.
+- One yellow button per screen, `.btn--plain` or `.link` for everything else.
+- `<Panel>` is a frame with its name in the top line, `<File>` a file open in an editor, `<Choice>` one of several.
+
+### Typeface
+JetBrains Mono, under the SIL Open Font License (`src/fonts/OFL.txt`). `src/fonts/jetbrains-mono.woff2` holds only the
+characters the site needs: Latin letters, arrows, and the lines and blocks text-mode drawings are made of. **A
+character that isn't in it shows up in another font and breaks the columns.** (₹ is the one exception: the typeface
+doesn't have it, and it only appears in the budget choices.) To add one, make the file again from the original
+(`JetBrainsMono[wght].ttf` in the Google Fonts repository), for example with the npm package `subset-font`:
+
+```js
+subsetFont(ttf, characters, {
+  targetFormat: 'woff2',
+  noLayoutClosure: true,
+  variationAxes: { wght: { min: 400, max: 800, default: 500 } },
+});
+```
+
+The portraits use IBM Plex Mono.
 
 ## Screen sizes
 The site fits everything from a folded phone (280 px wide) to an ultrawide monitor. When you add something:
 
 - **Text and spacing** are in `rem`, not `px`, so the page also grows with the visitor's own text size. From
   2200 px wide the whole layout scales up (`src/index.css`).
-- **Hero** has three layouts: wide, upright (triangle on top) and low (phones held sideways). **Team** has four:
-  one column, words beside the portrait, two columns, and the headline in the middle.
 - **`@variant short { … }`** is for phones held sideways.
 - **`@variant hover { … }`** is for hover effects. It leaves out touch screens, where they would stick after a tap.
   `@variant aimed { … }` is the same plus keyboard focus.
-- **Notches and home bars:** colours run on underneath them, content doesn't. `--gutter`, `--status-bar` and
-  `--home-bar` already include them, so use those for anything at the edge of the screen.
+- **Notches and home bars:** colours run on underneath them, content doesn't. `--gutter`, `--notch` and `--home-bar`
+  already include them, so use those for anything at the edge of the screen. `--bar` is what the status bar takes
+  from the bottom.
 - **Paper and high contrast** have their own styles: `src/print.css`, and `forced-colors` in `src/index.css`.
+- **Without JavaScript** everything that opens with a click is open: `@media (scripting: none)`.
 
 ## Tests
-`npm test` builds the site and opens it in the Chrome on your computer. It checks fourteen screen sizes (no text off
-the screen, main button visible right away, whole menu visible, last corner folded at the end, no errors),
-accessibility (axe), the menu, the lamps, the team's circles, the enquiry form, and that everything can be read
-without JavaScript. The tests are in `tests/site.spec.js`. Close `npm run preview` first: Vite allows only one
-preview at a time.
+`npm test` builds the site and opens it in the Chrome on your computer. The tests are in `tests/site.spec.js`. R1 to R6
+are the requirements list visitors can read on the page (document 03):
 
-## Team portraits (0/1 art)
-The team section shows animated portraits made of 0s and 1s. They start as all 0s, reveal top-to-bottom when
-scrolled into view, and the digits move away from the cursor. The art is generated with Pillow:
+- **R1** fits fourteen screen sizes, with no text off the screen, no scrolling sideways and no errors
+- **R2** can be read without JavaScript
+- **R3** works with the keyboard alone
+- **R4** passes an accessibility check (axe)
+- **R5** asks nothing of other companies' servers and stores nothing
+- **R6** turns the visitor's answers into a finished brief
+
+Plus the triangle's record, the portraits, the sections that work something out, and all ten hidden files. Screens
+under 1000 px wide are tested as touch screens, and scrollbars are visible, as on most computers.
+
+A pull request is tested before it is merged and the site again before it goes online (`.github/workflows/`). Close
+`npm run preview` first: Vite allows only one preview at a time.
+
+`npm run test:browsers` runs the same tests in Firefox and in WebKit, the engine inside Safari. The first run
+downloads both (they take about 550 MB on the disk). It takes much longer than in Chrome, so run it before a bigger
+change goes online. On a computer with 8 GB of memory, add `-- --workers=1`.
+
+## Team portraits
+The team section shows portraits made of characters. They start as all 0s, reveal top-to-bottom when scrolled into
+view, and the characters move away from the cursor. The art is generated with Python and Pillow:
 
 ```bash
 pip install pillow
@@ -96,23 +164,20 @@ shading, thin marks (`~ : - .`) for light areas. A higher `PHOTO_GAMMA` puts hea
 `PHOTO_CONTRAST` sets the brightness range used. Keep `GLYPH_RAMP` in sync with `BinaryPortrait.jsx`. If a face sits off-centre or too
 small, adjust `PHOTO_FRAMING` in the script; `GRID_COLS` sets how fine the grid is.
 
-## Contact section, enquiry form and WhatsApp
+## Contact, project brief and WhatsApp
 - The email address and WhatsApp number are `site.email` and `site.whatsapp` in `src/data/content.js`.
-- The enquiry form writes the client's answers into a WhatsApp message or an email, which they send from
-  their own app. The site itself sends and stores nothing, so there is no form service to set up. The message
-  wording is in `src/utils/enquiry.js`; the budget and timeline choices are `enquiryOptions` in `content.js`.
-- The WhatsApp button in the corner is on every screen except the Contact section, which has its own. It also
-  steps aside while it would cover other buttons (`src/hooks/useCovering.js`).
+- The form writes the client's answers into a WhatsApp message or an email, which they send from their own app, or
+  prints them as a PDF. The site itself sends and stores nothing, so there is no form service to set up. The wording
+  is in `src/utils/enquiry.js`; the budget and timing choices are `briefOptions` in `content.js`.
 
-## FAQ
-Questions and answers are `faqs` in `src/data/content.js`. `short` is the word printed on the paper.
-
-## Icons
-The logo is drawn in `public/favicon.svg`. `python scripts/favicons.py` makes the other sizes from the same shapes.
+## Icons and preview image
+The logo is drawn in `public/favicon.svg`, and again in `src/components/Logo/Logo.jsx`. `node scripts/images.mjs` makes
+the other sizes and the link-preview image `public/og-image.png` from it, from the triangle and from the headline.
 
 ## Deploying (GitHub Pages)
 The site is published to **https://deltaforce-portfolio.github.io/Deltaforce3ree/** by
-`.github/workflows/deploy.yml`, which runs `npm run build` and uploads `dist/` on every push to `main`.
+`.github/workflows/deploy.yml`, which builds and tests the site on every push to `main` and then uploads `dist/`.
+If a test fails, nothing is published and the old version stays online.
 Never upload the raw source; Pages must serve the built `dist/` output.
 
 One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
@@ -134,6 +199,7 @@ otherwise the browser blocks it. The dev server doesn't apply the policy, so che
 - `npm run build` pre-renders the page to static HTML (`src/entry-server.jsx` + `scripts/prerender.mjs`),
   so content appears before any JavaScript runs; React then hydrates it (`src/main.jsx`). Anything that
   touches `window`/`document` must stay inside `useEffect` or event handlers.
+- What few people open is only loaded when they do: the commands of the terminal, the code window, the hidden files.
 - `404.html` is generated at the same time from `src/components/NotFound/NotFound.jsx`, and so is `sitemap.xml`.
 - If one section breaks in somebody's browser, only that section disappears (`ErrorBoundary.jsx`, used in `App.jsx`).
 - Fonts are self-hosted (`src/fonts.css`) and preloaded; the portrait canvases only draw near the viewport.
@@ -144,27 +210,27 @@ otherwise the browser blocks it. The dev server doesn't apply the policy, so che
 ```
 src/
   data/content.js          ← all editable content
+  data/documents.js        ← the twelve documents, and what changed on this page
   data/memberArt.json      ← the team portraits (generated)
-  index.css                ← global: colours, fonts, base styles, shared classes
+  index.css                ← global: colours, base styles, shared classes
   fonts.css                ← self-hosted fonts
-  print.css                ← what the page looks like on paper
-  hooks/useSeen.js         ← true once an element has been on screen
-  hooks/useCovering.js     ← lets the WhatsApp button step aside
+  print.css                ← what the page and the brief look like on paper
+  hooks/useTriangle.js     ← the triangle and the record of its changes
+  utils/bus.js             ← short messages between parts that don't know each other
   utils/motion.js          ← animation helper that respects "reduce motion"
   utils/enquiry.js         ← wording of the WhatsApp and email messages
   utils/links.js           ← placeholder-link check, new-tab attributes
   components/
-    Nav/
-      Nav.jsx              ← markup + behaviour
-      Nav.css              ← styles for this component only
-    Skills/
-      truss.js             ← the maths behind a drawing sits next to it
+    Process/
+      Process.jsx          ← markup + behaviour
+      Process.css          ← styles for this component only
+      signature.js         ← the logic behind a drawing sits next to it
     ...                    ← every component follows the same pattern
 tests/site.spec.js         ← the checks behind `npm test`
 ```
 
 ### Component CSS
-Each component imports its own stylesheet (`import './Nav.css'`). Component CSS files start with
+Each component imports its own stylesheet (`import './Bar.css'`). Component CSS files start with
 `@reference "../../index.css";` so they can use Tailwind's `@apply` with the project's colours and fonts,
 and wrap their rules in `@layer components` so one-off utility classes in the JSX can still override them.
 Keep `import './index.css'` first in `main.jsx` — it defines the layer order the component styles rely on.
