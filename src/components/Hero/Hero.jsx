@@ -71,6 +71,7 @@ function Lamp({ person, on, onToggle, wall }) {
     <button
       type="button"
       className={`lamp lamp--${person.id}`}
+      aria-label={`${person.name}'s light. Arrow keys move it.`}
       aria-pressed={on}
       onPointerDown={(e) => {
         dragged.current = false;
@@ -81,10 +82,7 @@ function Lamp({ person, on, onToggle, wall }) {
       onClick={() => !dragged.current && onToggle(person.id)}
     >
       <span className="lamp__bulb" aria-hidden="true" />
-      <span className="lamp__name">
-        {person.name}
-        <span className="sr-only">&apos;s light. Arrow keys move it.</span>
-      </span>
+      <span className="lamp__name">{person.name}</span>
     </button>
   );
 }

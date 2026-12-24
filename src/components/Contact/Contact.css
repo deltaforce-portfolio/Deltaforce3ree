@@ -43,9 +43,11 @@
     font-weight: 600;
     transition: background-color 0.15s, color 0.15s;
   }
-  .contact__buttons > :hover {
-    background: #fff;
-    color: var(--color-ink);
+  .contact__buttons > * {
+    @variant hover {
+      background: #fff;
+      color: var(--color-ink);
+    }
   }
   .contact__socials {
     display: flex;

@@ -20,7 +20,7 @@
   .bridge {
     container-type: inline-size;
     position: relative;
-    width: min(100%, 88rem);
+    width: min(100% - 2 * var(--notch), 88rem);
     margin: clamp(2rem, 5vw, 4rem) auto 0;
   }
   .bridge svg {
@@ -127,6 +127,12 @@
     }
     .bridge__ends span:nth-child(3) {
       text-align: right;
+    }
+  }
+  @media (width < 24rem) {
+    .bridge text {
+      font-size: 48px;
+      font-stretch: 50%;
     }
   }
 }

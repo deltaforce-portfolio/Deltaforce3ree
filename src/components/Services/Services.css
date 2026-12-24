@@ -69,8 +69,12 @@
     fill: var(--color-ink);
     transition: fill 0.2s;
   }
-  .services__list li:hover svg {
-    fill: var(--color-yellow);
+  .services__list li {
+    @variant hover {
+      svg {
+        fill: var(--color-yellow);
+      }
+    }
   }
   .services__list h3 {
     font-size: min(1.45rem, 7.4vw);
@@ -83,6 +87,20 @@
     line-height: 1.5;
   }
 
+  /* On small phones the drawing is small, so its words are set taller and narrower */
+  @media (width < 24rem) {
+    .piece text {
+      font-size: 10.8px;
+      font-stretch: 50%;
+    }
+  }
+  @media (width >= 40rem) and (width < 60rem) {
+    .services__list {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      column-gap: 2rem;
+    }
+  }
   @media (width >= 60rem) {
     .services__grid {
       grid-template-columns: 1.15fr 1fr;

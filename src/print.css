@@ -1,0 +1,100 @@
+/*
+ * On paper: the words, all of them, in black on white. Drawings, buttons and whatever floats over the page
+ * stay on the screen. Not in a layer, so it wins from every component's own styles.
+ */
+@media print {
+  @page {
+    margin: 1.8cm;
+  }
+  html {
+    font-size: 11pt;
+  }
+  *,
+  ::before,
+  ::after {
+    background: none !important;
+    color: #000 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+  svg,
+  canvas,
+  form,
+  .skip-link,
+  .nav,
+  .whatsapp-button,
+  .lights-note,
+  .tint,
+  .hero > :not(.hero__text),
+  .hero__actions,
+  .section:not(.about) .lead, /* these explain the drawings */
+  .about__prompt,
+  .about__pushes,
+  .services__figure,
+  .team__you,
+  .portrait,
+  .bulb,
+  .projects__board,
+  .makers span,
+  .projects__mix,
+  .projects__details .btn,
+  .ride,
+  .bridge,
+  .bridge__ends,
+  .faq__list button span,
+  .contact__buttons,
+  .contact__socials,
+  .footer__top,
+  .corners {
+    display: none;
+  }
+
+  /* Whatever opens with a click is open */
+  .faq__list p {
+    display: block;
+    padding-left: 0;
+  }
+  .about__answers > div,
+  .projects__details > article {
+    grid-area: auto;
+    visibility: visible;
+  }
+
+  .hero,
+  .section {
+    min-height: 0;
+    padding-block: 0 1.1cm;
+    overflow: visible; /* a clipped section can't continue on the next sheet */
+  }
+  .hero__text {
+    margin-top: 0;
+    padding-block: 0;
+  }
+  .services__list li,
+  .person,
+  .contact__grid {
+    display: block;
+  }
+  .person__card {
+    width: auto;
+    padding: 0;
+  }
+  .person__info {
+    margin-top: 0.25cm;
+  }
+  .about__answers,
+  .team__stage,
+  .projects__details {
+    gap: 0.7cm;
+  }
+  .title {
+    font-size: 20pt;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  article,
+  li {
+    break-inside: avoid;
+  }
+}

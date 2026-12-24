@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary.jsx';
 import Nav from './components/Nav/Nav.jsx';
 import Lights from './components/Lights/Lights.jsx';
 import Hero from './components/Hero/Hero.jsx';
@@ -21,20 +22,26 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Nav />
+      <ErrorBoundary>
+        <Nav />
+      </ErrorBoundary>
       <main id="main" tabIndex={-1}>
-        <Hero off={off} onToggle={toggle} />
-        <About />
-        <Services />
-        <Team />
-        <Projects />
-        <Process />
-        <Skills />
-        <Faq />
-        <Contact />
+        <ErrorBoundary>
+          <Hero off={off} onToggle={toggle} />
+          <About />
+          <Services />
+          <Team off={off} onToggle={toggle} />
+          <Projects />
+          <Process />
+          <Skills />
+          <Faq />
+          <Contact />
+        </ErrorBoundary>
       </main>
-      <Footer />
-      <Lights off={off} onToggle={toggle} />
+      <ErrorBoundary>
+        <Footer />
+        <Lights off={off} onToggle={toggle} />
+      </ErrorBoundary>
     </>
   );
 }

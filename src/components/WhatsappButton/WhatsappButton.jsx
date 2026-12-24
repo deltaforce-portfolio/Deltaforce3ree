@@ -11,7 +11,7 @@ import './WhatsappButton.css';
  */
 export default function WhatsappButton() {
   const ref = useRef(null);
-  const hidden = useCovering(ref, '#contact, .hero__actions > a, .corner a');
+  const hidden = useCovering(ref, '#contact, .hero__actions > a, .corner a, .bulb');
 
   return (
     <a

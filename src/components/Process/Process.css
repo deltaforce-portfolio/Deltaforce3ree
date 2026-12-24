@@ -16,7 +16,7 @@
     top: 0;
     z-index: 5;
     margin-top: 1.5rem;
-    padding-top: 4.5rem;
+    padding-top: calc(4.5rem + var(--status-bar)); /* room for the menu bar */
     background: var(--color-cyan);
     box-shadow: 0 0 0 100vmax var(--color-cyan);
     clip-path: inset(0 -100vmax);

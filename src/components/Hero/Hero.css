@@ -7,7 +7,7 @@
     --object-y: 47%;
     --praveen-x: 46%;
     --praveen-y: 17%;
-    --hemanth-x: 94%;
+    --hemanth-x: min(94%, 100% - var(--gutter) - 0.875rem);
     --hemanth-y: 34%;
     --navaneeth-x: 54%;
     --navaneeth-y: 92%;
@@ -21,7 +21,7 @@
     position: relative;
     z-index: 31; /* above .tint */
     display: flex;
-    min-height: max(100svh, 38rem);
+    min-height: 100svh;
     flex-direction: column;
     justify-content: flex-end;
     overflow: hidden;
@@ -229,8 +229,12 @@
     padding: 0.25rem 0.45rem;
     background: var(--wall);
   }
-  .lamp:hover .lamp__bulb {
-    scale: 1.2;
+  .lamp {
+    @variant hover {
+      .lamp__bulb {
+        scale: 1.2;
+      }
+    }
   }
   .lamp[aria-pressed='false'] .lamp__bulb {
     background: transparent;
@@ -257,7 +261,7 @@
   .hero__hint {
     position: absolute;
     right: var(--gutter);
-    bottom: clamp(2.5rem, 7svh, 5rem);
+    bottom: max(clamp(2.5rem, 7svh, 5rem), 7rem - var(--gutter)); /* clear of the WhatsApp corner */
     max-width: 17rem;
     padding: 0.7rem 0.85rem;
     background: var(--wall);
@@ -266,36 +270,46 @@
     pointer-events: none;
   }
 
-  /* Upright screens: the triangle on top (as tall as the words leave room for), the words below it */
-  @media (width < 64rem) and (orientation: portrait) {
+  /* Upright screens and very narrow ones: the triangle on top (as tall as the words leave room for),
+     the words below it */
+  @media (orientation: portrait), (width < 30rem) {
     .hero {
       --stage: calc(100svh - 26rem); /* corrected by Hero.jsx */
       --side: min(62vw, var(--stage) * 0.66);
       --lift: calc(var(--side) * 0.4);
       --object-x: 55%;
       --object-y: calc(var(--stage) * 0.62);
-      --praveen-x: 9%;
+      --praveen-x: max(9%, var(--gutter) + 0.875rem);
       --praveen-y: calc(var(--stage) * 0.58);
-      --hemanth-x: 94%;
       --hemanth-y: max(var(--stage) * 0.34, 5.75rem); /* clear of the menu bar */
       --navaneeth-x: 30%;
       --navaneeth-y: calc(var(--stage) - 1.9rem);
-      min-height: 100svh;
     }
     .hero__text {
-      margin-top: clamp(12.5rem, 100svh - 22rem, 18rem);
+      margin-top: clamp(12.5rem, 100svh - 23.5rem, 18rem);
       padding-top: 0;
     }
     .hero__title {
-      font-size: clamp(min(2.35rem, 10.2vw), 7.4vw, 4.75rem);
+      font-size: clamp(min(2.35rem, 10.2vw), 7.4vw, 6rem);
     }
     .hero__hint {
       display: none;
     }
   }
-  /* Phones held sideways */
-  .hero {
-    @variant short {
+  /* Both actions on one row, so they are on the first screen of small phones too */
+  @media (width < 36rem) {
+    .hero__actions {
+      gap: 1rem;
+      font-size: clamp(0.9rem, 4.4vw, 1rem);
+    }
+    .hero__actions .btn {
+      gap: 0.5rem;
+      padding-inline: 0.95rem;
+    }
+  }
+  /* Low screens, such as phones held sideways and opened foldables */
+  @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
+    .hero {
       --object-x: 74%;
       --object-y: 52%;
       --praveen-x: 52%;
@@ -305,31 +319,21 @@
       --side: min(38vw, 74svh);
       min-height: max(100svh, 20rem);
     }
-  }
-  .hero__text {
-    @variant short {
+    .hero__text {
       padding-block: 4rem 1rem;
     }
-  }
-  .hero__title {
-    @variant short {
-      font-size: clamp(1.6rem, 8.6svh, 2.4rem);
+    .hero__title {
+      font-size: clamp(1.6rem, min(8.6svh, 5.2vw), 3rem);
     }
-  }
-  .hero__lead {
-    @variant short {
-      max-width: 22rem;
+    .hero__lead {
+      max-width: min(22rem, 52vw - var(--gutter)); /* clear of the triangle */
       margin-top: 0.75rem;
       font-size: 0.9375rem;
     }
-  }
-  .hero__actions {
-    @variant short {
+    .hero__actions {
       margin-top: 1rem;
     }
-  }
-  .hero__hint {
-    @variant short {
+    .hero__hint {
       display: none;
     }
   }

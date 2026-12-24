@@ -8,8 +8,10 @@
     place-items: center;
     border: 2px solid currentColor;
   }
-  .social-link:hover {
-    background: #fff;
-    color: var(--color-ink);
+  .social-link {
+    @variant hover {
+      background: #fff;
+      color: var(--color-ink);
+    }
   }
 }

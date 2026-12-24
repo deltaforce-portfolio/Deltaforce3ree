@@ -24,7 +24,7 @@
 
   .frames {
     display: block;
-    width: min(100%, 84rem);
+    width: min(100% - 2 * var(--notch), 84rem);
     margin: clamp(1.5rem, 5vw, 4rem) auto 0;
     overflow: visible;
   }
@@ -75,7 +75,7 @@
   .about__pushes {
     display: grid;
     max-width: 30rem;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr)); /* two, or one where two don't fit */
     gap: 0.6rem;
   }
   .about__pushes button {
@@ -88,8 +88,10 @@
     font-weight: 700;
     transition: background-color 0.15s, color 0.15s;
   }
-  .about__pushes button:hover {
-    background: #fff;
+  .about__pushes button {
+    @variant hover {
+      background: #fff;
+    }
   }
   .about__pushes button[aria-pressed='true'] {
     background: var(--color-ink);
@@ -97,6 +99,7 @@
   }
   .about__answers {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .about__answers > div {
     grid-area: 1 / 1;
