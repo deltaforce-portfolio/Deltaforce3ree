@@ -9,7 +9,7 @@ that person's style. The three dots in the menu bar ask again, and the browser r
 | Player | Style | Hero | Process | To discover |
 | --- | --- | --- | --- | --- |
 | 1 Hemanth | `origami` | A model of three folded sheets that hold each other without glue | One sheet, four folds, and it flies | How fast the page was ready |
-| 2 Praveen | `minimal` | A cloud of 1,176 points that sorts itself into the triangle | Scattered points that fall into line | A die that picks your question, and the one line that is not straight |
+| 2 Praveen | `minimal` | The front page of an old newspaper, with 1,176 dots of ink that sort themselves into the triangle | Loose letters that set themselves into a headline | A crossword that your questions fill in, and the one line that is not straight |
 | 3 Navaneeth | `comic` | A triangle printed in three inks | A strip of four panels | It never stops talking |
 | All three | `common` | Three lamps and their shadows | Rolling triangles | |
 

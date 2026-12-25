@@ -188,6 +188,12 @@ export const styles = {
   },
   minimal: {
     hero: {
+      nameplate: {
+        motto: '“All the code that’s fit to ship.”',
+        weather: 'The weather: clear skies, no bugs expected.',
+        volume: 'Vol. III, No. 3',
+        edition: 'Praveen’s edition',
+      },
       hint: 'Every point joins the nearest of us, and together they make a triangle. Go on, stir them up.',
       off: {
         praveen: 'Without Praveen a third of the points has nowhere to go. It takes all three of us.',
@@ -202,10 +208,15 @@ export const styles = {
     projects: 'One at a time.',
     process: {
       title: 'Four steps, one straight line.',
-      lead: 'We take whatever you have and put it in order. You always know where your project is.',
+      lead: 'We take whatever you have and set it in order, like type on a page. You always know where your project is.',
     },
-    faq: { title: 'Six questions.', lead: 'Six answers. Can’t decide where to start? Roll the die.' },
-    contact: { title: 'Tell us what you need.', lead: 'Five fields, and your message writes itself.' },
+    faq: {
+      title: 'Six questions, one crossword.',
+      lead: 'Open a question and its answer goes into the grid.',
+      progress: (count) => `${count} of 6 solved`,
+      solved: 'Solved. Now you know how we work.',
+    },
+    contact: { title: 'Write to the editors.', lead: 'Fill in the coupon, and your letter writes itself.' },
     footnote: {
       crooked: 'One line on this page is not straight. It bothers Praveen.',
       straight: 'All lines are straight again. Thank you, says Praveen.',

@@ -40,6 +40,32 @@
   font-family: 'Foldit';
   override-colors: 0 #15532f, 1 #2f9457;
 }
+/* Minimal: the nameplate of an old daily, then its headlines and text, drawn after the type of around 1900 */
+@font-face {
+  font-family: 'Manufacturing Consent';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/manufacturing-consent/files/manufacturing-consent-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2') format('woff2');
+}
 /* Comic: headlines, then text */
 @font-face {
   font-family: 'Bangers';

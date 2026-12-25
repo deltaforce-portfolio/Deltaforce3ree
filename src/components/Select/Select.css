@@ -214,80 +214,56 @@
     color: #fff;
   }
 
-  /* Player 2 stands in front of a wall of points. It hangs a little crooked, until somebody looks. */
+  /* Player 2 is in the paper. The rule under his name was set a little crooked, until somebody looks. */
   .player--minimal {
-    position: relative;
-    background: #fff;
-    color: #111;
-    isolation: isolate;
-    overflow: hidden;
+    background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 40%, rgb(110 72 20 / 0.17)), #efe6d1;
+    color: #1c1814;
+    font-family: 'Old Standard TT', 'Times New Roman', serif;
   }
-  .player--minimal::before {
+  .player--minimal .player__name {
+    position: relative;
+    padding-bottom: 0.16em;
+    font: 400 clamp(2.9rem, 1.4rem + 3.3vw, 5rem) / 1 'Manufacturing Consent', 'Old Standard TT', serif;
+  }
+  .player--minimal .player__name::after {
     content: '';
     position: absolute;
-    inset: -20%;
-    z-index: -1;
-    background: radial-gradient(circle, #bcbcb7 1.5px, transparent 2.1px) 50% 50% / 1.5rem 1.5rem;
-    rotate: 4deg;
-    transition: rotate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+    inset: auto 0 0;
+    height: 3px;
+    background: currentColor;
+    rotate: -1.2deg;
+    transition: rotate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
   }
-  .player--minimal:has(:focus-visible)::before {
+  .player--minimal:has(:focus-visible) .player__name::after {
     rotate: 0deg;
   }
   .player--minimal {
     @variant hover {
-      &::before {
+      .player__name::after {
         rotate: 0deg;
       }
     }
   }
-  .player--minimal .player__name {
-    font: 500 clamp(2.4rem, 1.2rem + 2.6vw, 4rem) / 1 var(--font-sans);
-    letter-spacing: -0.045em;
-  }
-  .player--minimal .player__name::after {
-    content: '';
-    display: inline-block;
-    width: 0.17em;
-    height: 0.17em;
-    margin-left: 0.06em;
-    border-radius: 50%;
-    background: var(--color-red);
-    transform-origin: 0 100%;
-    transition: scale 0.3s;
-  }
-  .player--minimal:has(:focus-visible) .player__name::after {
-    scale: 1.8;
-  }
-  .player--minimal {
-    @variant hover {
-      .player__name::after {
-        scale: 1.8;
-      }
-    }
-  }
-  .player--minimal :is(dt, .player__number) {
-    color: #636363;
+  .player--minimal .player__number {
+    font-size: 1.0625rem;
     font-weight: 400;
   }
-  .player--minimal dd {
-    font-weight: 500;
+  .player--minimal dl {
+    font-size: 1.0625rem;
+  }
+  .player--minimal dt {
+    font-style: italic;
   }
   .player--minimal .player__pick {
-    padding: 0.6rem 1.25rem;
-    border-radius: 9rem;
-    background: #111;
-    color: #fff;
-    font-weight: 500;
+    margin: 3px;
+    padding: 0.5rem 1.25rem;
+    outline: 1px solid #1c1814;
+    outline-offset: 2px;
+    background: #1c1814;
+    color: #efe6d1;
   }
-  /* No points between the words, nor on the portrait */
-  .player--minimal .player__sheet {
-    background: #fff;
-    box-shadow: 0 0 0.6rem 0.75rem #fff;
-  }
-  .player--minimal .player__portrait {
-    position: relative;
-    z-index: 1;
+  .player--minimal .player__pick:focus-visible {
+    outline-width: 3px;
   }
 
   /* Player 3 is already talking */
@@ -516,6 +492,9 @@
     .player--origami .player__name {
       font-size: clamp(1.2rem, 8.6vw - 0.45rem, 3.6rem);
     }
+    .player--minimal .player__name {
+      font-size: clamp(2rem, 9.6vw, 4.75rem);
+    }
     .player--comic .player__number {
       padding-block: 0.05rem;
     }
@@ -546,7 +525,7 @@
       background: linear-gradient(135deg, #1d6b3d calc(100% - 0.8rem), transparent 0);
     }
     .player--minimal .player__pick {
-      padding-inline: 1rem;
+      padding-inline: 0.9rem;
     }
     .player--comic .player__pick {
       padding-inline: 0.9rem;
@@ -636,6 +615,9 @@
     }
     .player--origami .player__name {
       font-size: clamp(0.9rem, 3.1vw - 0.15rem, 2.1rem);
+    }
+    .player--minimal .player__name {
+      font-size: clamp(1.4rem, 4vw, 2.9rem);
     }
     .player__sheet dl {
       grid-area: facts;

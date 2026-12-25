@@ -7,8 +7,9 @@ import Strip from './comic/Strip.jsx';
 import WordCount from './comic/WordCount.jsx';
 import Cloud from './minimal/Cloud.jsx';
 import Crooked from './minimal/Crooked.jsx';
-import Die from './minimal/Die.jsx';
-import Line from './minimal/Line.jsx';
+import Crossword from './minimal/Crossword.jsx';
+import Press from './minimal/Press.jsx';
+import Type from './minimal/Type.jsx';
 import Jewel from './origami/Jewel.jsx';
 import Patterns from './origami/Patterns.jsx';
 import Plane from './origami/Plane.jsx';
@@ -30,6 +31,6 @@ import './origami/origami.css';
 export const scenes = {
   common: { Hero: Lamps, Process: Rollers, Extras: [] },
   origami: { Hero: Jewel, Process: Plane, Extras: [Patterns], Footnote: Stopwatch },
-  minimal: { Hero: Cloud, Process: Line, Questions: Die, Extras: [], Footnote: Crooked },
+  minimal: { Hero: Cloud, Process: Type, Questions: Crossword, Extras: [Press], Footnote: Crooked },
   comic: { Hero: Print, Process: Strip, Extras: [Chatter, Bursts], Footnote: WordCount },
 };

@@ -3,10 +3,12 @@ import { team } from '../../data/content.js';
 import { prefersReducedMotion } from '../../utils/motion.js';
 import { useStyle } from '../style.js';
 import { POINTS, SPACING } from './cloud.js';
+import Nameplate from './Nameplate.jsx';
 import './Cloud.css';
 
 /*
- * A cloud of loose points that puts itself in order: every point joins the nearest of us, and together they are the
+ * The picture on the front page, printed in dots like every picture in a paper. Only these start as a loose cloud and
+ * put themselves in order: every point joins the nearest of us, and together they are the
  * triangle. The cursor makes a mess of them, a click a bigger one, and they tidy themselves up again. With one of us
  * switched off a third of the points has nowhere to go.
  */
@@ -17,7 +19,7 @@ const HEIGHT = Math.sqrt(3) / 2; // of a triangle with sides of 1
 
 /** The boxes of the words in the hero, so that no loose point ends up behind them */
 const wordBoxes = (hero, { left, top }) =>
-  [...hero.querySelectorAll('.hero__title span, .hero__lead, .hero__actions, .hero__hint')].map((el) => {
+  [...hero.querySelectorAll('.nameplate, .hero__title span, .hero__lead, .hero__actions, .hero__hint')].map((el) => {
     const range = document.createRange();
     range.selectNodeContents(el);
     const box = range.getBoundingClientRect();
@@ -223,6 +225,7 @@ export default function Cloud({ hero, off, onToggle, children }) {
   return (
     <>
       <canvas ref={canvas} className="cloud__points" aria-hidden="true" />
+      <Nameplate />
       {children}
       <div ref={place} className="hero__lamps cloud" role="group" aria-label="Our three groups of points">
         {team.map(({ id, name }) => (

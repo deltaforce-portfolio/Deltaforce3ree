@@ -1,16 +1,31 @@
 @reference "../../index.css";
 
+/* The front page: nameplate, headline on the left, picture with its caption on the right */
 @media screen {
   @layer styles {
     [data-style='minimal'] {
       .hero {
-        --wall: #fff !important;
-        /* The triangle ends where the page ends, with a name above it and two names and the hint below */
-        --side: min(38vw, (100svh - 20.5rem) / 0.866, 41rem);
+        --wall: var(--paper) !important;
+        --name: min(13.4vw, 17svh, 13rem); /* size of the nameplate's letters */
+        --head: calc(var(--bar) + var(--name) + var(--folio)); /* everything above the news */
+        --caption: 6.5rem;
+        /* The picture ends where the page ends. It has a name above it, and two names and the caption below. */
+        --side: min(36vw, (100svh - var(--head) - var(--caption) - 7.5rem) / 0.866, 40rem);
         --object-x: calc(100% - var(--side-gap) - var(--side) / 2);
-        --object-y: calc(50svh - 0.9rem + var(--side) * 0.144);
-        background: #fff;
+        --object-y: calc((var(--head) + 100svh - var(--caption)) / 2 + var(--side) * 0.144);
+        background: none;
       }
+      /* Between the columns */
+      .hero::after {
+        content: '';
+        position: absolute;
+        top: calc(var(--head) + 1.5rem);
+        bottom: 1.5rem;
+        left: calc(var(--object-x) - var(--side) / 2 - 1.75rem);
+        width: 1px;
+        background: var(--hair);
+      }
+
       .cloud__points {
         position: absolute;
         inset: 0;
@@ -18,10 +33,11 @@
         height: 100%;
       }
       .cloud {
-        --praveen-points: var(--color-red);
-        --hemanth-points: var(--color-green);
-        --navaneeth-points: var(--color-blue);
-        --loose-points: #cfcfcb;
+        /* One ink, in three tones */
+        --praveen-points: var(--color-ink);
+        --hemanth-points: #6b5d47;
+        --navaneeth-points: #9a8a6b;
+        --loose-points: var(--hair);
         position: absolute;
         left: calc(var(--object-x) - var(--side) / 2);
         top: calc(var(--object-y) - var(--side) * 0.577);
@@ -31,54 +47,54 @@
         height: round(calc(var(--side) * 0.866), 1px);
         pointer-events: none;
       }
+      /* The names are plain words, close to their corners. A thumb still has all of the room around them. */
       .cloud .lamp {
-        --drop: 1.125rem; /* from its corner of the triangle */
         gap: 0.5rem;
         min-height: 2.75rem;
-        padding-inline: 0.9rem 1.1rem;
-        border-radius: 9rem;
-        background: #fff;
-        box-shadow: 0 0 0 1px var(--hair);
+        padding-inline: 0.75rem;
         font-weight: 500;
-        translate: -50% var(--drop);
         touch-action: manipulation;
         pointer-events: auto;
         cursor: pointer;
-        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
       }
       .cloud .lamp i {
-        width: 0.6rem;
-        height: 0.6rem;
+        width: 0.7rem;
+        height: 0.7rem;
         border-radius: 50%;
-        background: var(--c);
-        box-shadow: 0 0 0 1px var(--c);
-      }
-      .cloud .lamp {
-        @variant aimed {
-          background: var(--color-ink);
-          box-shadow: 0 0 0 1px var(--color-ink);
-          color: #fff;
-        }
+        background: var(--tone);
+        box-shadow: 0 0 0 1px var(--tone);
       }
       .cloud .lamp[aria-pressed='false'] i {
         background: none;
         box-shadow: 0 0 0 1px currentColor;
       }
+      .cloud .lamp {
+        @variant aimed {
+          .lamp__name {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.3em;
+          }
+        }
+      }
       .cloud .lamp--praveen {
+        --tone: var(--praveen-points);
         left: 50%;
         top: 0;
-        translate: -50% calc(-100% - var(--drop));
+        translate: -50% -100%;
       }
       .cloud .lamp--hemanth {
+        --tone: var(--hemanth-points);
         left: 0;
         top: 100%;
         flex-direction: row;
-        translate: -12% var(--drop);
+        translate: -0.75rem 0;
       }
       .cloud .lamp--navaneeth {
+        --tone: var(--navaneeth-points);
         left: 100%;
         top: 100%;
-        translate: -88% var(--drop);
+        translate: calc(-100% + 0.75rem) 0;
       }
       .cloud .lamp__name {
         padding: 0;
@@ -86,82 +102,132 @@
         font-size: 0.9375rem;
       }
 
+      .hero__text {
+        margin-block: auto;
+        padding-block: calc(var(--head) + 1.5rem) 1.5rem;
+      }
       .hero__title {
-        font-size: min(6vw, 14svh, 6rem);
-        letter-spacing: -0.05em;
-        line-height: 0.98;
+        font-size: min(5vw, 12svh, 4.9rem);
+        line-height: 1.02;
       }
       .hero[data-off] :is(.hero__title, .hero__lead) {
         -webkit-text-stroke: 0;
       }
       .hero__lead {
-        max-width: 29rem;
-        color: var(--grey);
+        max-width: 31rem;
+      }
+      .hero__text {
+        text-align: center;
+      }
+      .hero__title span {
+        max-width: none;
+      }
+      .hero__lead {
+        margin-inline: auto;
+        text-wrap: balance;
+      }
+      .hero__actions {
+        justify-content: center;
+      }
+      /* Centred over its column, with a dash between the headline and the news */
+      @media (orientation: landscape) and (width >= 30rem) {
+        .hero__text {
+          width: calc(100% - 2 * var(--side-gap) - var(--side) - 3.5rem);
+          margin-left: var(--side-gap);
+        }
+        .hero__lead::before {
+          content: '';
+          height: 2.25rem;
+          background: var(--dash) 50% 0.4rem no-repeat;
+        }
+        .hero__lead > span {
+          grid-area: 2 / 1;
+        }
       }
       .hero__hint {
         right: auto;
         left: calc(var(--object-x) - var(--side) / 2);
-        bottom: clamp(1.75rem, 5svh, 3.5rem);
-        max-width: min(var(--side), 25rem);
-        padding: 0;
+        bottom: 1.5rem;
+        width: min(var(--side), 100% - var(--side-gap) - 5rem);
+        max-width: none;
+        min-height: calc(var(--caption) - 2.5rem);
+        padding: 0.65rem 0 0;
+        border-top: 1px solid var(--color-ink);
         background: none;
-        color: var(--grey);
+        color: var(--color-ink);
+        font-size: 1rem;
       }
       .cloud__count {
         display: block;
-        margin-top: 0.4rem;
+        margin-top: 0.15rem;
         color: var(--color-ink);
-        font: 500 0.875rem / 1.4 var(--font-mono);
-        white-space: nowrap;
-      }
-      .cloud__count b {
-        font-weight: 500;
+        font: 700 1rem / 1.4 var(--font-display);
+        font-variant-numeric: lining-nums tabular-nums;
       }
 
+      /* No room for a nameplate here. The menu bar says whose paper it is. */
       @media (height < 42rem) {
+        .hero {
+          --name: 0.75rem;
+          --caption: 4rem;
+        }
+        .nameplate__name,
         .hero__hint p {
-          display: none; /* the count says enough */
+          display: none;
         }
       }
-      /* Upright and low screens (the same ones as in Hero.css): the triangle fills the free space under the menu bar.
-         The names are plain words here, close to their corners; a thumb still has all of the room around them. */
+      /* Upright and low screens (the same ones as in Hero.css): the triangle fills the free space under the nameplate */
       @media (orientation: portrait), (width < 30rem) {
         .hero {
-          --free: calc(var(--stage) - 4.5rem - var(--status-bar)); /* the menu bar */
-          --side: min(100vw - 2 * var(--gutter), (var(--free) - 6.25rem) / 0.866);
+          --name: min((100vw - 2 * var(--gutter)) / 6.25, 13rem);
+          --free: calc(var(--stage) - var(--head));
+          --side: min(100vw - 2 * var(--gutter), (var(--free) - 6.5rem) / 0.866);
           --object-x: 50%;
-          --object-y: calc(4.5rem + var(--status-bar) + var(--free) / 2 - 0.4rem + var(--side) * 0.144);
+          --object-y: calc(var(--head) + var(--free) / 2 - 0.25rem + var(--side) * 0.144);
+        }
+        .hero::after {
+          content: none;
+        }
+        .hero__text {
+          margin-bottom: 0;
+          padding-block: 0 clamp(2.5rem, 7svh, 5rem);
         }
         .hero__title {
-          font-size: clamp(min(2.35rem, 10.2vw), 9.6vw, 6.75rem);
+          font-size: min((100vw - 2 * var(--gutter)) / 9.05, 7rem);
         }
       }
       @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
         .hero {
-          --side: min(36vw, (100svh - 10.5rem) / 0.866);
-          --object-x: calc(100% - var(--side-gap) - max(var(--side) / 2, 17vw));
-          --object-y: calc(50svh + 2.1rem + var(--side) * 0.144);
+          --head: var(--bar);
+          --side: min(36vw, (100svh - var(--bar) - 6.5rem) / 0.866);
+          --object-y: calc((var(--bar) + 100svh) / 2 + var(--side) * 0.144);
+        }
+        .nameplate {
+          display: none;
+        }
+        .hero__text {
+          padding-block: calc(var(--bar) + 0.5rem) 0.5rem;
         }
         .hero__title {
-          font-size: clamp(1.6rem, min(10svh, 5.2vw), 3.25rem);
+          font-size: clamp(1.6rem, min(10.5svh, 5vw), 3.5rem);
+        }
+        .hero__lead::before {
+          content: none;
         }
         .hero__lead {
-          max-width: min(29rem, 100vw - 2 * var(--gutter) - var(--side) - 1.5rem);
+          max-width: min(29rem, 100vw - 2 * var(--gutter) - var(--side) - 3.5rem);
         }
       }
-      @media (orientation: portrait), (width < 30rem), (height < 35rem), ((width < 64rem) and (height < 38rem)) {
-        .cloud .lamp {
-          --drop: 0rem;
-          padding-inline: 0.75rem;
-          background: none;
-          box-shadow: none;
-        }
-      }
-      /* Small phones: one name next to the top corner, the other two as far apart as the page is wide */
+      /* Small phones: the picture is the first thing in the paper. One name next to its top corner, the other two as far
+         apart as the page is wide. */
       @media (width < 30rem) and (height < 44rem) {
         .hero {
-          --side: min(100vw - 2 * var(--gutter), (var(--free) - 3.75rem) / 0.866);
-          --object-y: calc(4.5rem + var(--status-bar) + (var(--free) - 3.25rem) / 2 + var(--side) * 0.144);
+          --head: var(--bar);
+          --side: min(100vw - 2 * var(--gutter), (var(--free) - 4rem) / 0.866);
+          --object-y: calc(var(--head) + (var(--free) - 3rem) / 2 + var(--side) * 0.144);
+        }
+        .nameplate {
+          display: none;
         }
         .hero__text {
           padding-bottom: 1.5rem;
@@ -171,13 +237,7 @@
           width: calc(100% - 2 * var(--gutter));
         }
         .cloud .lamp--praveen {
-          translate: 0.25rem -18%;
-        }
-        .cloud .lamp--hemanth {
-          translate: -0.75rem 0;
-        }
-        .cloud .lamp--navaneeth {
-          translate: calc(-100% + 0.75rem) 0;
+          translate: 0.5rem -18%;
         }
       }
     }

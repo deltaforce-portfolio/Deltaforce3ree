@@ -98,6 +98,12 @@ for (const style of STYLES) {
       await expect(inHero).toHaveAttribute('aria-pressed', 'true');
       await inHero.click();
       await expect(inHero).toHaveAttribute('aria-pressed', 'false');
+      // The first screen says so in its own words, so the note must not lie on top of them
+      const covered = () => {
+        const { x, y, width, height } = document.querySelector('.lights-note p').getBoundingClientRect();
+        return !document.elementFromPoint(x + width / 2, y + height / 2)?.closest('.lights-note');
+      };
+      await expect.poll(() => page.evaluate(covered)).toBe(true);
     });
 
     test('the form writes the message for WhatsApp', async ({ page }) => {
@@ -152,21 +158,21 @@ test("Praveen's cloud puts itself in order, and does so again after a click", as
   expect(await lost()).toBe(0);
 });
 
-test("Praveen's die opens another question with every throw, and shows its number", async ({ page }) => {
+test("Praveen's crossword fills in with every question, and its squares open them too", async ({ page }) => {
   await visit(page, 'minimal');
-  const die = page.getByRole('button', { name: /^Roll the die/ });
-  const open = page.locator('.faq__list li[data-on]');
-  let before = -1;
-  for (let i = 0; i < 6; i++) {
-    await die.click();
-    await expect(open).toHaveCount(1);
-    const now = await open.evaluate((li) => [...li.parentElement.children].indexOf(li));
-    expect(now).not.toBe(before);
-    await expect(open.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
-    const spots = await die.locator('i').evaluateAll((all) => new Set(all.map((el) => [el.offsetLeft, el.offsetTop].join())).size);
-    expect(spots).toBe(now + 1);
-    before = now;
+  const known = page.locator('.crossword__cell[data-known] .crossword__letter');
+  const questions = page.locator('.faq__list button');
+  await expect(known).toHaveCount(0);
+  for (const [i, word] of ['QUOTE', 'SCHEDULE', 'IDEA', 'YES', 'THREE', 'SUPPORT'].entries()) {
+    await questions.nth(i).click();
+    await expect(page.locator('.crossword__cell[data-on]')).toHaveCount(word.length);
+    const letters = await page.locator('.crossword__cell[data-on] .crossword__letter').allTextContents();
+    expect(letters.join('')).toBe(word);
   }
+  await expect(known).toHaveCount(await page.locator('.crossword__cell').count()); // what is in ink stays
+  await expect(page.locator('.crossword p')).toHaveText(/^Solved/);
+  await page.locator('.crossword__cell').filter({ hasText: 'Q' }).click();
+  await expect(questions.first()).toHaveAttribute('aria-expanded', 'true');
 });
 
 test.describe('without JavaScript', () => {
