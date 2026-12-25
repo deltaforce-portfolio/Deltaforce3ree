@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { navLinks, site } from '../../data/content.js';
+import { navLinks, players, site, team } from '../../data/content.js';
+import { useStyle } from '../../styles/style.js';
 import { GREETING, whatsappUrl } from '../../utils/enquiry.js';
 import { newTabProps } from '../../utils/links.js';
 import './Nav.css';
@@ -22,7 +23,37 @@ const points = ({ row, left, up }) => {
   return `${left},${flat * 1.732} ${left + 2},${flat * 1.732} ${left + 1},${tip * 1.732}`;
 };
 
-export default function Nav() {
+/** Us as the corners of a triangle: whoever the visitor plays as is lit up. */
+const CORNERS = [
+  { cx: 12, cy: 5, color: 'red' },
+  { cx: 5, cy: 17, color: 'green' },
+  { cx: 19, cy: 17, color: 'blue' },
+];
+
+function PlayerButton({ onClick }) {
+  const { style } = useStyle();
+  const player = players.find((p) => p.style === style);
+  return (
+    <button
+      type="button"
+      className={player ? 'nav__player' : 'nav__player common-only'}
+      aria-haspopup="dialog"
+      onClick={onClick}
+    >
+      <svg viewBox="0 0 24 22" aria-hidden="true">
+        {team.map(({ id }, i) => {
+          const { color, ...place } = CORNERS[i];
+          const lit = !player || player.id === id;
+          return <circle key={id} {...place} r="4" style={{ fill: lit ? `var(--color-${color})` : undefined }} />;
+        })}
+      </svg>
+      <span className="sr-only">Change player. Now: </span>
+      <span className="nav__player-name">{team.find((m) => m.id === player?.id)?.name ?? 'All three'}</span>
+    </button>
+  );
+}
+
+export default function Nav({ onChangePlayer }) {
   const [active, setActive] = useState(0);
   const menu = useRef(null);
 
@@ -50,6 +81,7 @@ export default function Nav() {
           <a href="#contact" className="nav__cta">
             Start a project
           </a>
+          <PlayerButton onClick={onChangePlayer} />
           <button type="button" className="nav__menu" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>
             <span className="nav__menu-label">Menu</span>
             <svg viewBox="-0.2 -0.2 6.4 5.6" aria-hidden="true">

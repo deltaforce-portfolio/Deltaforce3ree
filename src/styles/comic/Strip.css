@@ -1,0 +1,250 @@
+@reference "./comic.css";
+
+/* Moves the strip on phones. Not inherited, so scrolling only concerns the strip and not everything in it */
+@property --at {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .strip {
+        --gap: 0.6rem;
+        display: flex;
+        width: min(86%, 46svh);
+        gap: var(--gap);
+        margin-inline: auto;
+        translate: calc(var(--at) * (-100% - var(--gap))) 0;
+      }
+      .strip__panel {
+        @apply panel;
+        --dots: var(--color-red);
+        --sink: 2rem;
+        width: 100%;
+        flex: none;
+        overflow: hidden;
+      }
+      .strip__panel::before {
+        @apply dotted;
+      }
+      .strip__panel--listen {
+        --fill: var(--color-cyan);
+        --dots: var(--color-blue);
+      }
+      .strip__panel--sketch {
+        --fill: var(--color-yellow);
+      }
+      .strip__panel--build {
+        --fill: var(--color-pink);
+      }
+      .strip__panel--launch {
+        --fill: var(--color-yellow);
+      }
+      .strip svg {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        fill: none;
+        stroke: var(--color-ink);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .strip .cargo path {
+        stroke-width: 4;
+      }
+      .strip .cargo .cargo__sheet {
+        stroke-width: 4.5;
+      }
+      .strip .cargo__question {
+        font: 400 80px var(--font-display);
+        fill: var(--color-ink);
+        stroke: none;
+      }
+      .strip__sound {
+        font-family: var(--font-display);
+        letter-spacing: 0.03em;
+        paint-order: stroke fill;
+        stroke-width: 9;
+        text-anchor: middle;
+        transform-box: fill-box;
+        transform-origin: 50% 60%;
+      }
+      .strip__shade {
+        fill: var(--color-ink);
+      }
+      .strip__guide {
+        display: none;
+      }
+      /* Everybody brings a part of their own */
+      .strip__panel--build:not([data-state='later']) .cargo__blocks path {
+        fill: var(--color-green);
+        &:nth-child(2) {
+          fill: var(--color-red);
+        }
+        &:nth-child(3) {
+          fill: var(--color-blue);
+        }
+      }
+
+      /* Not drawn yet: light blue pencil, through which every line underneath can be seen */
+      .strip__panel[data-state='later'] {
+        --fill: #fff;
+        --dots: transparent;
+        svg :is(path, circle, rect, text) {
+          fill: none;
+          stroke: #7cc4ee;
+          stroke-width: 2.4;
+        }
+        .cargo__question {
+          fill: none;
+          stroke: #7cc4ee;
+          stroke-width: 2;
+        }
+        .strip__guide {
+          display: block;
+          stroke-width: 1.2;
+          stroke-dasharray: 9 5;
+        }
+        .strip__shade,
+        .strip__rays {
+          display: none;
+        }
+      }
+
+      /* The current panel comes alive, for a moment */
+      .strip__panel[data-state='now'] {
+        z-index: 1;
+        animation: strip-slam 0.32s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+        .strip__pop,
+        .strip__sound,
+        .strip__hero,
+        .strip__shake,
+        .strip__draw,
+        .strip__arm,
+        .strip__lift,
+        .strip__smoke {
+          transform-box: fill-box;
+          transform-origin: 50% 50%;
+        }
+        .strip__sound {
+          animation: strip-pop 0.34s 0.1s cubic-bezier(0.3, 2, 0.5, 1) backwards;
+        }
+        .strip__pop {
+          animation: strip-pop 0.34s calc(0.15s + var(--n) * 0.12s) cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
+        }
+        .strip__scribble {
+          animation: strip-write 0.5s 0.75s steps(9) backwards;
+        }
+        .strip__hero {
+          transform-origin: 50% 100%;
+          animation: strip-hop 0.5s 0.15s;
+        }
+        .strip__shake {
+          transform-origin: 50% 90%;
+          animation: strip-shake 0.5s 0.15s;
+        }
+        .strip__draw {
+          animation: strip-draw 1s 0.2s backwards;
+        }
+        .strip__arm {
+          --from: -5rem 0;
+          animation: strip-reach 0.4s calc(0.1s + var(--n) * 0.13s) cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+        }
+        .strip__arm:nth-of-type(2) {
+          --from: 0 -5rem;
+        }
+        .strip__lift {
+          animation: strip-lift 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+        }
+        .strip__smoke {
+          transform-origin: 50% 100%;
+          animation: strip-smoke 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+        }
+      }
+
+      /* On phones only the panel in the middle can be read */
+      @media (width < 40rem) {
+        .strip__panel:not([data-state='now']) text {
+          visibility: hidden;
+        }
+      }
+      @media (width >= 40rem) {
+        .strip {
+          display: grid;
+          width: 100%;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: var(--between);
+          translate: none;
+        }
+      }
+    }
+
+    @keyframes strip-slam {
+      from {
+        transform: scale(1.09) rotate(1.4deg);
+      }
+    }
+    @keyframes strip-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.1) rotate(-20deg);
+      }
+    }
+    @keyframes strip-write {
+      from {
+        clip-path: inset(-20% 100% -20% 0);
+      }
+      to {
+        clip-path: inset(-20% 0 -20% 0);
+      }
+    }
+    @keyframes strip-hop {
+      30% {
+        transform: translateY(-7%) rotate(-1.5deg);
+      }
+      60% {
+        transform: scale(1.05, 0.95);
+      }
+    }
+    @keyframes strip-shake {
+      20%, 60% {
+        transform: rotate(8deg);
+      }
+      40%, 80% {
+        transform: rotate(-7deg);
+      }
+    }
+    @keyframes strip-draw {
+      from {
+        transform: translate(-6.5rem, 1.2rem);
+      }
+      30% {
+        transform: translate(-1rem, 0.2rem);
+      }
+      45% {
+        transform: translate(-1rem, 3.5rem);
+      }
+      70% {
+        transform: translate(1rem, 3.2rem);
+      }
+    }
+    @keyframes strip-reach {
+      from {
+        translate: var(--from);
+      }
+    }
+    @keyframes strip-lift {
+      from {
+        transform: translateY(45%) scale(1.1, 0.85);
+      }
+    }
+    @keyframes strip-smoke {
+      from {
+        transform: scaleY(0.2);
+      }
+    }
+  }
+}

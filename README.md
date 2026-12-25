@@ -2,14 +2,35 @@
 
 React + Vite + Tailwind CSS v4 + Lucide icons.
 
-## The idea: three lights
+## Choose your player
+The first visit starts with a question: which of the three of us do you play as? The answer turns the whole site into
+that person's style. The three dots in the menu bar ask again, and the browser remembers the answer for the next visit.
+
+| Player | Style | Hero | Process | To discover |
+| --- | --- | --- | --- | --- |
+| 1 Hemanth | `origami` | A model of three folded sheets that hold each other without glue | One sheet, four folds, and it flies | How fast the page was ready |
+| 2 Praveen | `minimal` | Three dots, and a triangle that nobody drew | One straight line | The one line that is not straight |
+| 3 Navaneeth | `comic` | A triangle printed in three inks | A strip of four panels | It never stops talking |
+| All three | `common` | Three lamps and their shadows | Rolling triangles | |
+
+**What is the same in every style:** one triangle that takes three things to make, one for each of us. Switch one of us
+off and it fails. Also the same: the sections and their order, the portraits, the triangle menu, everybody's own
+colour, and nearly all words. The few that change with the drawing beside them are `styles` in `content.js`.
+
+**How it works:** `<html data-style="…">` says which style is on. `src/styles/scenes.js` lists what each style draws
+itself (hero, process, extras, the last line of the page); everything else it only dresses up in its own stylesheet.
+Those rules are in `@layer styles`, so they win from the components' own. Without a choice, and without JavaScript, the
+site is in the common style. `public/style.js` runs before the page is drawn, so returning visitors get their own style
+at once; only its own words and drawings wait for React.
+
+## The common idea: three lights
 A screen makes every colour from three lights: red, green and blue. Here they are the three of us (Praveen red,
-Hemanth green, Navaneeth blue), and every other colour on the site is two of them added together. Each section
+Hemanth green, Navaneeth blue), and in the common style every other colour is two of them added together. Each section
 shows something true about threes or triangles that also says something about the team:
 
 | Section | What it shows | Where |
 | --- | --- | --- |
-| Hero | Three lamps cast three coloured shadows. Drag a lamp, or click it to switch that person off for the whole site | `Hero/`, `Lights/` |
+| Hero | Three lamps cast three coloured shadows. Drag a lamp, or click it to switch that person off for the whole site | `Hero/Lamps.jsx`, `Lights/` |
 | Menu | The nine sections are the nine cells of a triangle, which fills up as you scroll | `Nav/` |
 | About | A square gives way when pushed, a triangle holds | `About/` |
 | Services | Four pieces make a triangle, and the same four make a square (Dudeney, 1907) | `Services/dissection.js` |
@@ -22,8 +43,8 @@ shows something true about threes or triangles that also says something about th
 | Footer | The three corners of a triangle always make a straight line | `Footer/` |
 
 Colours, fonts (Anybody, Onest, IBM Plex Mono) and the shared classes `.wrap`, `.section`, `.title`, `.lead`,
-`.btn` and `.link` are in `src/index.css`. The style is flat colour and square corners. Visitors who ask
-their device for less motion get still versions.
+`.btn` and `.link` are in `src/index.css`. The common style is flat colour and square corners. Visitors who ask
+their device for less motion get still versions, in every style.
 
 ```bash
 npm install
@@ -35,7 +56,8 @@ npm test         # opens the built site in Chrome and checks it (also runs in CI
 ```
 
 ## Editing content
-All text, links, team details, projects and skills live in **`src/data/content.js`**.
+All text, links, team details, projects and skills live in **`src/data/content.js`**. The players' special powers,
+weaknesses and likes are `players`; the words of each style are `styles`.
 Navaneeth's intro is still a stand-in — replace it with one they've written.
 
 - **How many:** some drawings need a fixed number of things: 9 menu links, 4 services, 3 projects, 4 process steps
@@ -61,14 +83,17 @@ The site fits everything from a folded phone (280 px wide) to an ultrawide monit
   `@variant aimed { … }` is the same plus keyboard focus.
 - **Notches and home bars:** colours run on underneath them, content doesn't. `--gutter`, `--status-bar` and
   `--home-bar` already include them, so use those for anything at the edge of the screen.
-- **Paper and high contrast** have their own styles: `src/print.css`, and `forced-colors` in `src/index.css`.
+- **Paper and high contrast** have their own styles: `src/print.css`, and `forced-colors` in `src/index.css`. On paper
+  the site looks the same whoever you play as.
+- **Every style** has to fit every screen: after a change to a component, look at it in all four.
 
 ## Tests
-`npm test` builds the site and opens it in the Chrome on your computer. It checks fourteen screen sizes (no text off
-the screen, main button visible right away, whole menu visible, last corner folded at the end, no errors),
-accessibility (axe), the menu, the lamps, the team's circles, the enquiry form, and that everything can be read
-without JavaScript. The tests are in `tests/site.spec.js`. Close `npm run preview` first: Vite allows only one
-preview at a time.
+`npm test` builds the site and opens it in the Chrome on your computer. In all four styles it checks fourteen screen
+sizes (no text off the screen, main button visible right away, whole menu visible, last corner folded at the end, no
+errors), accessibility (axe), the menu, switching one of us off, and the enquiry form (`tests/site.spec.js`). It also
+goes through the opening screen: every choice, the keys, coming back later (`tests/select.spec.js`), and makes sure
+everything can be read without JavaScript. `npx playwright test -g comic` runs only what has "comic" in its name. Close
+`npm run preview` first: Vite allows only one preview at a time.
 
 ## Team portraits (0/1 art)
 The team section shows animated portraits made of 0s and 1s. They start as all 0s, reveal top-to-bottom when
@@ -148,19 +173,25 @@ src/
   index.css                ← global: colours, fonts, base styles, shared classes
   fonts.css                ← self-hosted fonts
   print.css                ← what the page looks like on paper
+  styles/
+    style.js               ← which style is on, and changing it
+    scenes.js              ← what each style draws itself
+    origami/ minimal/ comic/ common/ ← a style: its stylesheet and its drawings
   hooks/useSeen.js         ← true once an element has been on screen
   hooks/useCovering.js     ← lets the WhatsApp button step aside
   utils/motion.js          ← animation helper that respects "reduce motion"
   utils/enquiry.js         ← wording of the WhatsApp and email messages
   utils/links.js           ← placeholder-link check, new-tab attributes
   components/
+    Select/                ← the opening screen
     Nav/
       Nav.jsx              ← markup + behaviour
       Nav.css              ← styles for this component only
     Skills/
       truss.js             ← the maths behind a drawing sits next to it
     ...                    ← every component follows the same pattern
-tests/site.spec.js         ← the checks behind `npm test`
+public/style.js            ← puts the visitor's style back before the page is drawn
+tests/                     ← the checks behind `npm test`
 ```
 
 ### Component CSS

@@ -1,0 +1,92 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* A sheet folded to and fro into sixteen pleats, as many as the picture has. Its papers are calmer ones than ours. */
+      .projects {
+        --folded: --folded-ink;
+        --plain: var(--color-ink);
+        --color-red: #f3c6b2;
+        --color-green: #c3dcbf;
+        --color-blue: #bccaea;
+        --color-yellow: #eedaa2;
+        --tooth: calc(var(--lap) * 0.2);
+        color: var(--color-ink);
+        background: var(--fibres), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.17) 0 6.25%, rgb(60 40 0 / 0.05) 6.25% 12.5%), var(--mix);
+        @media screen {
+          clip-path: polygon(
+            0 0, 6.25% var(--tooth), 12.5% 0, 18.75% var(--tooth), 25% 0, 31.25% var(--tooth), 37.5% 0, 43.75% var(--tooth), 50% 0,
+            56.25% var(--tooth), 62.5% 0, 68.75% var(--tooth), 75% 0, 81.25% var(--tooth), 87.5% 0, 93.75% var(--tooth), 100% 0,
+            100% 100%, 0 100%
+          );
+        }
+      }
+
+      /* A frame folded from four strips */
+      .billboard {
+        padding: 0;
+        border: solid clamp(0.7rem, 1.4vw, 1.25rem);
+        border-color: #fffef9 #ddd0ab #c9ba90 #f4ecd6;
+        background: #2a2c33;
+      }
+      /* The pleats rest a few degrees to and fro, so every other one is in the shade. Turned that little, a side moves off its
+         place, because the axle is behind it; the step to the side makes up for that. */
+      .slat {
+        --rest: 9deg;
+        transform: perspective(90cqw) translateX(calc(var(--deep) * -1 * sin(var(--rest)))) translateZ(calc(var(--deep) * -1))
+          rotateY(calc(var(--turn) * -120deg + var(--rest)));
+      }
+      .slat:nth-child(even) {
+        --rest: -9deg;
+      }
+      .slat__side {
+        inset-inline: -0.9%;
+      }
+      .slat__side::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgb(255 255 255 / 0.07);
+      }
+      .slat:nth-child(even) .slat__side::after {
+        background: rgb(16 18 34 / 0.24);
+      }
+
+      .projects__switch button {
+        --other-side: rgb(0 0 0 / 0.14);
+        position: relative;
+        padding-inline: 0.6rem 0.9rem;
+        border: 0;
+        background: var(--color-white);
+        font-weight: 700;
+        transition: clip-path 0.25s;
+      }
+      .projects__switch button[aria-pressed='true'] {
+        --other-side: var(--color-white);
+        background: linear-gradient(#2e3936 50%, var(--color-ink) 0);
+      }
+
+      .makers {
+        /* our own papers again */
+        --color-red: var(--sheet-red);
+        --color-green: var(--sheet-green);
+        --color-blue: var(--sheet-blue);
+      }
+      .makers span {
+        width: 1.5rem;
+        height: 1.3rem;
+        border: 0;
+        border-radius: 0;
+        background: linear-gradient(90deg, color-mix(in oklab, var(--c) 84%, #fff) 50%, color-mix(in oklab, var(--c) 80%, #1c1410) 0);
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      .projects__mix {
+        display: none;
+      }
+      .projects__tech {
+        margin-bottom: 1.75rem;
+      }
+    }
+  }
+}

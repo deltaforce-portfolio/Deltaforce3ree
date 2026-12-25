@@ -1,0 +1,206 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .faq {
+        background: none;
+        overflow: visible;
+      }
+      .faq__grid {
+        position: relative;
+        gap: var(--between);
+      }
+
+      /* The panel with the paper and what it says. An svg can't have dots of its own, so they belong to the grid */
+      .faq__grid::before,
+      .faq__grid::after {
+        grid-area: 2 / 1 / 4 / 2;
+      }
+      .faq__grid::before {
+        @apply panel;
+        --fill: var(--color-pink);
+        content: '';
+      }
+      .faq__grid::after {
+        @apply dotted;
+        --dots: var(--color-red);
+        z-index: 0;
+      }
+      .paper {
+        position: relative;
+        z-index: 1;
+        grid-area: 3 / 1;
+        align-self: center;
+        width: calc(100% - 2 * var(--inside));
+        margin-block: 0.5rem calc(var(--inside) * 1.2);
+      }
+      .side polygon {
+        stroke: var(--color-ink);
+        stroke-width: 2.6;
+      }
+      .side text {
+        font-size: 16.5px;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+      }
+      .side {
+        @variant hover {
+          polygon:first-child {
+            fill: #fff;
+          }
+          text {
+            fill: var(--color-ink);
+          }
+        }
+      }
+      .paper[data-face=''] .side:nth-child(5) text,
+      .paper[data-face='4'] .side text {
+        fill: var(--on-blue);
+      }
+      .paper .side[data-on] text {
+        fill: #fff;
+      }
+
+      /* The title and the line below it go to different panels */
+      .faq__head {
+        display: contents;
+      }
+      .faq__head .title {
+        @apply panel;
+        --fill: var(--color-yellow);
+        --dots: var(--color-red);
+        --sink: calc(var(--cell) * 7.5);
+        display: grid;
+        align-content: center;
+        padding: calc(var(--inside) * 0.9) var(--inside) calc(var(--inside) * 0.9 + var(--cell) * 3);
+      }
+      .faq__head .title::before {
+        @apply dotted;
+      }
+      .faq__head .lead {
+        @apply bubble;
+        --fill: #fff;
+        --tail: 24%;
+        z-index: 1;
+        grid-area: 2 / 1;
+        align-self: end;
+        width: fit-content;
+        margin: var(--inside) var(--inside) 2.5rem;
+        padding: 1rem 1.6rem 1.2rem;
+        font-size: clamp(1.1875rem, 1rem + 0.75vw, 1.8rem);
+        line-height: 1.3;
+      }
+
+      /* The chat: you ask from the right, we answer from the left */
+      .faq__list {
+        @apply panel;
+        --fill: var(--color-green);
+        gap: 1.15rem;
+        padding: var(--inside) var(--inside) calc(var(--inside) * 1.2);
+      }
+      .faq__list li {
+        display: grid;
+        gap: 1.15rem;
+      }
+      .faq__list button {
+        @apply bubble;
+        --fill: #fff;
+        width: fit-content;
+        max-width: 92%;
+        min-height: 3.1rem;
+        gap: 0.75rem;
+        margin-left: auto;
+        padding: 0.6rem 1.4rem 0.65rem 1.1rem;
+        border-radius: 1.6rem 1.4rem 1.7rem 1.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.2;
+        text-decoration: none;
+        transition: translate 0.16s cubic-bezier(0.3, 1.8, 0.5, 1);
+      }
+      /* Small tails: six bubbles stand close together */
+      .faq__list button::before,
+      .faq__list button::after {
+        left: auto;
+        right: 1.6rem;
+        width: 1.6rem;
+        height: 1.35rem;
+        scale: -1 1;
+      }
+      .faq__list button {
+        @variant aimed {
+          --fill: var(--color-yellow);
+          text-decoration: none;
+          translate: -0.3rem 0;
+        }
+      }
+      .faq__list li[data-on] button {
+        --fill: var(--color-ink);
+        color: #fff;
+      }
+      .faq__list button:focus-visible {
+        outline-color: var(--color-ink);
+        box-shadow: 0 0 0 3px #fff;
+      }
+      .faq__list button span {
+        position: relative;
+        width: 1.6rem;
+        height: 1.6rem;
+        background: var(--color-ink);
+        transition: rotate 0.3s cubic-bezier(0.3, 1.9, 0.5, 1);
+      }
+      .faq__list button span::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--c);
+        clip-path: polygon(15% 20%, 78% 50%, 15% 80%);
+      }
+      .faq__list li[data-on] button span {
+        background: #fff;
+      }
+      .faq__list p {
+        @apply bubble;
+        --fill: var(--color-yellow);
+        --tail: 1.6rem;
+        max-width: min(34rem, 94%);
+        margin-bottom: 1.4rem;
+        padding: 1rem 1.5rem 1.15rem;
+        font-size: 1.1875rem;
+        line-height: 1.4;
+        transform-origin: 2rem 100%;
+        animation: faq-answer 0.35s 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+      }
+      .faq__list p::before,
+      .faq__list p::after {
+        width: 2.2rem;
+        height: 1.9rem;
+      }
+
+      @media (width >= 60rem) {
+        .faq__grid::before,
+        .faq__grid::after {
+          grid-area: 1 / 1 / 3 / 2;
+        }
+        .faq__head .title {
+          grid-area: 1 / 2;
+        }
+        .faq__head .lead {
+          grid-area: 1 / 1;
+        }
+        .paper {
+          grid-area: 2 / 1;
+        }
+        .faq__list {
+          min-height: 38rem;
+        }
+      }
+    }
+
+    @keyframes faq-answer {
+      from {
+        opacity: 0;
+        transform: scale(0.2) rotate(-6deg);
+      }
+    }
+  }
+}

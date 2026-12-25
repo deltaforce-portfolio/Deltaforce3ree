@@ -15,7 +15,10 @@
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/foldit": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/comic-neue": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",

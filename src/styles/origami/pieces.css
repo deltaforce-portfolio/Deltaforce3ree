@@ -1,0 +1,196 @@
+@reference "../../index.css";
+
+/* What all sections are made of: sheets, folded letters, strips, slips and patterned paper */
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* Letters folded from strips of paper. The plain colour is for browsers that can't show their two tones. */
+      .title,
+      .hero__title {
+        font-family: 'Foldit', var(--font-sans);
+        font-palette: var(--folded, --folded-green);
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--plain, #1d6b3d);
+        /* On paper and in high contrast some of these tones would be too pale to read */
+        @media print, (forced-colors: active) {
+          font-family: var(--font-sans);
+        }
+      }
+      :is(.about__answers, .services__list, .person__name, .projects__details, .process__steps, .skills__groups, .corner) :is(h2, h3) {
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      /* Every section is a new sheet, laid over the end of the last one */
+      .section {
+        @media screen {
+          margin-top: calc(var(--lap) * -1);
+          padding-block: var(--space) calc(var(--space) + var(--lap) * 0.7);
+        }
+      }
+
+      /* A piece of the jewel or the plane: one flat colour between the darkest and the lightest tone of its paper. How far it
+         faces the light is --shine (paper.js). */
+      .facet {
+        --paper-tone: color-mix(in oklab, var(--paper-lit) var(--shine, 50%), var(--paper-dim));
+      }
+      .facet > polygon {
+        fill: var(--paper-tone);
+        stroke: var(--paper-tone);
+        stroke-linejoin: round;
+      }
+
+      /* A strip of paper with one end folded over. Aimed at, the fold opens: ::before is its white back, ::after its front,
+         and both turn on the diagonal. */
+      .btn {
+        --paper: #1d6b3d;
+        --turned: var(--color-white);
+        --end: 3.25rem;
+        position: relative;
+        padding-right: calc(var(--end) + 0.55rem);
+        background:
+          linear-gradient(var(--paper) 0 0) 0 0 / calc(100% - var(--end) + 0.5px) 100% no-repeat,
+          linear-gradient(to bottom right, var(--paper) calc(50% - 2px), transparent calc(50% - 1.5px)) 100% 0 / var(--end) 100% no-repeat;
+        font-weight: 700;
+      }
+      .btn--light {
+        --paper: var(--color-white);
+        --turned: #1d6b3d;
+      }
+      @media (width < 24rem) {
+        .btn {
+          --end: 2.75rem;
+          min-height: 2.75rem;
+          gap: 0.5rem;
+          padding-inline: 1rem calc(var(--end) + 0.4rem);
+        }
+      }
+      .btn {
+        @variant aimed {
+          translate: none;
+          box-shadow: none;
+        }
+      }
+      .btn:focus-visible {
+        outline-color: var(--focus, var(--color-ink));
+      }
+      .btn::before,
+      .btn::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: var(--end);
+        background: var(--turned);
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+        backface-visibility: hidden;
+        transform: perspective(30rem) rotate3d(1, -1, 0, 0deg);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .btn::after {
+        background: var(--paper);
+        clip-path: polygon(calc(100% - 4px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 4px));
+        transform: perspective(30rem) rotate3d(1, -1, 0, 180deg);
+      }
+      .btn {
+        @variant aimed {
+          &::before {
+            transform: perspective(30rem) rotate3d(1, -1, 0, -180deg);
+          }
+          &::after {
+            transform: perspective(30rem) rotate3d(1, -1, 0, 0deg);
+          }
+        }
+      }
+      .btn__tip {
+        display: none;
+      }
+
+      /* A slip of paper with a corner turned over, which shows its other side. Pointed at, the corner opens further. */
+      :is(.nav__brand, .nav__cta, .nav__player, .nav__menu, .menu__close, .about__pushes button, .projects__switch button, .contact__buttons > *) {
+        --ear: 0.8rem;
+        clip-path: polygon(0 0, calc(100% - var(--ear)) 0, 100% var(--ear), 100% 100%, 0 100%);
+        transition: clip-path 0.25s;
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 0.8rem;
+          height: 0.8rem;
+          background: var(--other-side, var(--color-white));
+          clip-path: polygon(0 0, 100% 100%, 0 100%);
+          transform-origin: 100% 0;
+          transition: scale 0.25s;
+        }
+      }
+      :is(.nav__brand, .nav__cta, .nav__player, .nav__menu, .menu__close, .about__pushes button, .projects__switch button, .contact__buttons > *) {
+        @variant aimed {
+          --ear: 1.08rem;
+          &::after {
+            scale: 1.35;
+          }
+        }
+      }
+      /* An outline around it would be cut off with the paper */
+      :is(.nav__brand, .nav__cta, .nav__player, .nav__menu, .menu__close, .about__pushes button, .projects__switch button, .contact__buttons > *):focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -5px;
+        box-shadow: none;
+      }
+
+      /* A dashed line is the sign for "fold here" */
+      .link {
+        text-decoration: underline dashed 2px;
+        text-underline-offset: 0.35em;
+      }
+      .link {
+        @variant hover {
+          text-decoration: underline solid 2px;
+        }
+      }
+
+      /* The papers in Patterns.jsx */
+      .washi {
+        position: absolute;
+      }
+      .washi__paper--red { --c: var(--sheet-red); }
+      .washi__paper--yellow { --c: var(--color-yellow); }
+      .washi__paper--green { --c: var(--sheet-green); }
+      .washi__paper--cyan { --c: var(--color-cyan); }
+      .washi__paper--blue { --c: var(--sheet-blue); }
+      .washi__paper--pink { --c: var(--color-pink); }
+      .washi__paper {
+        --paper-print: color-mix(in oklab, var(--c) 91%, #fff); /* no more, or white words are hard to read on it */
+      }
+      .washi__paper:is(.washi__paper--yellow, .washi__paper--cyan, .washi__paper--pink) {
+        --paper-print: color-mix(in oklab, var(--c) 88%, #5a2b10);
+      }
+      .washi__print {
+        --paper-print: rgb(255 255 255 / 0.12);
+      }
+      .washi rect {
+        fill: var(--c);
+      }
+      .washi__shapes {
+        fill: var(--paper-print);
+      }
+      .washi__lines {
+        fill: none;
+        stroke: var(--paper-print);
+        stroke-width: 0.9;
+      }
+      .washi__print .washi__lines {
+        --paper-print: rgb(255 255 255 / 0.2);
+        stroke-width: 4;
+      }
+      /* Folded strips: a side in the light and a side in the shade. Those of the triangle are us. */
+      .strip--red { --c: var(--sheet-red); }
+      .strip--green { --c: var(--sheet-green); }
+      .strip--blue { --c: var(--sheet-blue); }
+      .strip__lit { fill: color-mix(in oklab, var(--c, var(--color-white)) 88%, #fff); }
+      .strip__mid { fill: var(--c); }
+      .strip__dim { fill: color-mix(in oklab, var(--c, #f1e4bd) 80%, #1c1410); }
+    }
+  }
+}

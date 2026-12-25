@@ -1,0 +1,117 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* An envelope of brown paper, open: its flap points up and shows the patterned lining. It lies on top of the footer. */
+      .contact {
+        --folded: --folded-ink;
+        --plain: var(--color-ink);
+        --cut: calc(var(--lap) * 0.16);
+        z-index: 1;
+        background: var(--fibres), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 100 0 50 46Z' fill='%23fff' opacity='.12'/%3E%3Cpath d='M100 0 100 100 50 46Z' fill='%235a3300' opacity='.1'/%3E%3Cpath d='M0 100 100 100 50 46Z' fill='%235a3300' opacity='.045'/%3E%3Cpath d='M0 0 0 100 50 46Z' fill='%23fff' opacity='.02'/%3E%3C/svg%3E") 0 var(--lap) / 100% calc(100% - var(--lap)) no-repeat, #cfa877;
+        color: var(--color-ink);
+        @media screen {
+          padding-block: calc(var(--space) * 0.8 + var(--lap)) var(--space);
+          clip-path: polygon(
+            0 var(--lap), 50% 0, 100% var(--lap),
+            100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut))
+          );
+        }
+      }
+      .contact::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--lap);
+        background: var(--asanoha), #1d6b3d;
+        clip-path: polygon(2.5% 100%, 50% 6%, 97.5% 100%);
+      }
+
+      /* Slips that have been folded in half before */
+      .enquiry__field :is(input, select, textarea) {
+        --slip: linear-gradient(90deg, var(--color-white) 50%, #faf5e8 0);
+        background: var(--slip);
+      }
+      .enquiry__field select {
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Cpath d='M0 0h7v12z' fill='%23435450'/%3E%3Cpath d='M7 0h7L7 12z' fill='%231c2321'/%3E%3C/svg%3E") no-repeat right 1rem center / 0.9rem,
+          var(--slip);
+      }
+      .enquiry__field :focus-visible {
+        outline-color: #1d6b3d;
+      }
+
+      /* One letter, folded in three. Each copy of the message is one third of it, and the upper and the lower one turn on the
+         creases. --apart is 1 while nothing is filled in; first the upper third opens, then the lower one. */
+      .beams {
+        padding: 0;
+        isolation: auto;
+        background: none;
+        perspective: 90rem;
+      }
+      .beams p {
+        --bent: 0;
+        position: relative;
+        padding: 1.9rem 2rem 2.2rem;
+        background: var(--color-white);
+        color: var(--color-ink);
+        font-size: clamp(1.05rem, 0.85rem + 0.6vw, 1.35rem);
+        font-weight: 600;
+        line-height: 1.45;
+        mix-blend-mode: normal;
+        transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.3, 1);
+      }
+      .beams p::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #5a4312;
+        opacity: calc(0.02 + var(--bent) * var(--shade));
+        transition: opacity 0.9s cubic-bezier(0.3, 0.1, 0.3, 1);
+      }
+      /* Bent towards the visitor, the upper third looks down and the lower one up, into the light */
+      .beams p:nth-child(1) {
+        --bent: max(0, var(--apart) * 1.5 - 0.5);
+        --shade: 0.3;
+        color: var(--color-ink);
+        clip-path: inset(0 0 66.6% 0);
+        transform-origin: 50% 33.35%;
+        transform: rotateX(calc(var(--bent) * -68deg));
+      }
+      .beams p:nth-child(2) {
+        --bent: 1;
+        --shade: 0.05;
+        color: var(--color-ink);
+        clip-path: inset(33.3% 0 33.3% 0);
+        transform: none;
+      }
+      .beams p:nth-child(3) {
+        --bent: min(1, var(--apart) * 1.5);
+        --shade: -0.02;
+        color: var(--color-ink);
+        clip-path: inset(66.6% 0 0 0);
+        transform-origin: 50% 66.65%;
+        transform: rotateX(calc(var(--bent) * 68deg));
+      }
+
+      .enquiry__whatsapp {
+        color: #fff;
+      }
+      .contact__buttons > * {
+        --other-side: rgb(0 0 0 / 0.14);
+        position: relative;
+        padding-right: 1.3rem;
+        border: 0;
+        background: var(--color-white);
+        color: var(--color-ink);
+        transition: clip-path 0.25s;
+      }
+      .contact__buttons > * {
+        @variant hover {
+          background: var(--color-white);
+        }
+      }
+    }
+  }
+}

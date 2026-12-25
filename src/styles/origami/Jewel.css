@@ -1,0 +1,228 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* A big sheet of washi that has been folded before. Its creases meet behind the jewel. */
+      .hero {
+        --wall: var(--color-washi);
+        --hem: calc(var(--lap) * 0.06);
+        background:
+          var(--fibres),
+          conic-gradient(
+            from 30deg at var(--object-x) var(--object-y),
+            #f4eedd 0 60deg, #f8f4e8 60.2deg 120deg, #efe8d3 120.2deg 180deg, #f3ecd9 180.2deg 240deg, #faf7ee 240.2deg 300deg, #f1ead7 300.2deg
+          );
+        @media screen {
+          clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--hem) * 3), 0 calc(100% - var(--hem)));
+        }
+        @variant short {
+          --hem: 0.2rem;
+        }
+      }
+      /* Its lower edge is folded up at a slant, and there the other side of the paper shows: green, for this is Hemanth's page */
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: calc(var(--hem) * 7);
+        background: var(--asanoha), #1d6b3d;
+        clip-path: polygon(0 57.1%, 100% 0, 100% 100%, 0 100%);
+        pointer-events: none;
+      }
+      @media (orientation: landscape) and (width >= 64rem) and (height >= 35rem) {
+        .hero {
+          --side: min(43vw, 72svh, 48rem);
+          --object-y: 51%;
+        }
+      }
+      @media (orientation: landscape) and (width >= 30rem) and (height < 32rem) {
+        .hero {
+          --side: min(36vw, 66svh); /* clear of the menu bar */
+          --object-y: 57%;
+        }
+      }
+      .hero[data-off] :is(.hero__title, .hero__lead) {
+        -webkit-text-stroke: 0;
+      }
+
+      /* Shorter, so on small phones both actions still fit in one row */
+      @media (width < 36rem) {
+        .hero__actions .btn {
+          --end: 2.75rem;
+          min-height: 2.75rem;
+          padding-right: calc(var(--end) + 0.4rem);
+        }
+      }
+
+      .jewel {
+        position: absolute;
+        left: calc(var(--object-x) - var(--side) / 2);
+        top: calc(var(--object-y) - var(--side) * 0.5774);
+        width: var(--side);
+        overflow: visible;
+        pointer-events: none;
+        user-select: none;
+        touch-action: pan-y; /* a finger that goes up or down still scrolls the page */
+      }
+      .jewel__shadow {
+        fill: #6b5520;
+        opacity: 0.13;
+      }
+      .jewel__thread {
+        fill: none;
+        stroke: var(--color-ink);
+        stroke-width: 1.5;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .jewel .facet {
+        pointer-events: auto;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+      .jewel[data-held] .facet {
+        cursor: grabbing;
+      }
+      .facet--praveen {
+        --paper-dim: #8c2313;
+        --paper-lit: #d2432b;
+        --paper-print: url(#print-praveen);
+      }
+      .facet--hemanth {
+        --paper-dim: #124a2a;
+        --paper-lit: #2f9457;
+        --paper-print: url(#print-hemanth);
+      }
+      .facet--navaneeth {
+        --paper-dim: #1a2d68;
+        --paper-lit: #4169c8;
+        --paper-print: url(#print-navaneeth);
+      }
+      .jewel .facet[data-back] {
+        --paper-dim: #a8966b;
+        --paper-lit: #fffef9;
+      }
+      /* Folding breaks the colour along a crease, so the white of the paper comes through */
+      .jewel .facet > polygon {
+        stroke: color-mix(in oklab, var(--paper-tone) 72%, #fff);
+        stroke-width: 3;
+      }
+      .facet__print {
+        pointer-events: none;
+      }
+      .facet__print polygon {
+        fill: var(--paper-print);
+      }
+      .facet[data-back] .facet__print {
+        display: none;
+      }
+      .facet text {
+        fill: #fff;
+        font: 500 46px var(--font-mono);
+        text-anchor: middle;
+        white-space: pre;
+        stroke: var(--paper-tone);
+        stroke-width: 14;
+        paint-order: stroke;
+      }
+      .facet__name {
+        fill: #fff0c4;
+      }
+
+      /* Where a sheet lies once it is out: the point is its middle, the width one short side of its half squares, and the
+         angle that of the crease along the code. Always where it covers no words. */
+      .landing {
+        position: absolute;
+        width: calc(var(--side) * var(--share, 0.4));
+        visibility: hidden;
+      }
+      .landing--praveen {
+        left: 28%;
+        top: 25%;
+        rotate: 135deg;
+      }
+      .landing--hemanth {
+        left: 92%;
+        top: 41%;
+        rotate: 195deg;
+      }
+      .landing--navaneeth {
+        --share: 0.27;
+        left: 59%;
+        top: 82.5%;
+        rotate: -45deg;
+      }
+      @media (orientation: portrait), (width < 30rem) {
+        .landing--praveen {
+          left: 11%;
+          top: calc(var(--stage) * 0.36);
+        }
+        .landing--hemanth {
+          left: 98%;
+          top: calc(var(--stage) * 0.6);
+        }
+        .landing--navaneeth {
+          left: 84%;
+          top: calc(var(--stage) * 0.9);
+        }
+      }
+      @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
+        .landing {
+          --share: 0.24;
+        }
+        .landing--praveen {
+          left: 49%;
+          top: 17%;
+        }
+        .landing--hemanth {
+          left: 97%;
+          top: 52%;
+        }
+        .landing--navaneeth {
+          left: 62%;
+          top: 90%;
+        }
+      }
+
+      /* Paper tags, tied to the sheets. Whoever's sheet is out has a tag that shows its white side. */
+      .lamp {
+        --side-up: var(--c);
+        --other-side: var(--color-white);
+        gap: 0;
+        color: #fff;
+        touch-action: manipulation;
+        cursor: pointer !important;
+      }
+      .lamp:focus-visible {
+        outline-color: var(--color-ink);
+      }
+      .lamp__name {
+        padding: 0.45rem 0.45rem 0.45rem 0.8rem;
+        background: linear-gradient(var(--side-up) 50%, color-mix(in oklab, var(--side-up) 86%, #000) 0);
+        font-size: 0.9375rem;
+      }
+      .lamp[aria-pressed='false'] {
+        --side-up: var(--color-white);
+        --other-side: var(--c);
+        color: var(--color-ink);
+      }
+      .tag__hole {
+        align-self: center;
+        width: 1.3rem;
+        height: 1.84rem;
+        background: radial-gradient(circle at 45% 50%, var(--side-up) 0.19rem, transparent 0.22rem), var(--other-side);
+        clip-path: polygon(0 0, 45% 0, 100% 34%, 100% 66%, 45% 100%, 0 100%);
+      }
+      .lamp--hemanth .lamp__name {
+        padding-inline: 0.45rem 0.8rem;
+      }
+      .lamp--hemanth .tag__hole {
+        scale: -1 1;
+      }
+      .hero__hint {
+        background: none;
+      }
+    }
+  }
+}

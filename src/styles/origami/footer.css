@@ -1,0 +1,75 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      .footer {
+        --under: calc(var(--lap) * 0.4);
+        background: var(--fibres), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 100 0 100 0 30Z' fill='%236b5a2c' opacity='.06'/%3E%3Cpath d='M50 100 0 30 26 0Z' fill='%236b5a2c' opacity='.025'/%3E%3Cpath d='M50 100 26 0 74 0Z' fill='%236b5a2c' opacity='.01'/%3E%3Cpath d='M50 100 74 0 100 30Z' fill='%236b5a2c' opacity='.045'/%3E%3Cpath d='M50 100 100 30 100 100Z' fill='%236b5a2c' opacity='.09'/%3E%3C/svg%3E") var(--facets), var(--color-washi);
+        color: var(--color-ink);
+        @media screen {
+          margin-top: calc(var(--under) * -1); /* the envelope above has its corners cut off */
+          padding-top: var(--under);
+        }
+      }
+      .footer__links a {
+        @variant hover {
+          text-decoration: underline dashed 2px;
+        }
+      }
+      .corner--praveen {
+        background: var(--uroko), var(--sheet-red);
+        color: var(--on-red);
+      }
+      .corner--hemanth {
+        background: var(--asanoha), var(--sheet-green);
+        color: var(--on-green);
+      }
+      .corner--navaneeth {
+        background: var(--seigaiha), var(--sheet-blue);
+        color: var(--on-blue);
+      }
+      /* On its way down the middle corner shows its white back, until it stands on its edge: that is 0.82s into the fold */
+      .corner--hemanth::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(75deg, #e9e1cc 50%, #fbf8ee 0);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0s 0.82s;
+      }
+      @media (scripting: enabled) {
+        .corners:not([data-folded], :focus-within) .corner--hemanth::before {
+          opacity: 1;
+        }
+      }
+      .corners:focus-within .corner--hemanth::before {
+        transition: none;
+      }
+      .footer__legal {
+        border-top: 2px dashed rgb(28 35 33 / 0.4);
+      }
+      .footer__legal p + p {
+        margin-top: 0.3rem;
+      }
+      /* Clear of the corner of the page, which lies over the end of it */
+      @media (width < 48rem) {
+        .footer__legal {
+          padding-right: 6.25rem;
+          text-align: left;
+        }
+      }
+
+      /* The corner of the page itself is turned over */
+      .whatsapp-button {
+        background: linear-gradient(135deg, var(--color-white) 50%, #1d6b3d 0);
+        clip-path: polygon(100% 0, 100% 100%, 0 100%, 22% 22%);
+        color: #fff;
+      }
+      .whatsapp-button:focus-visible {
+        background: linear-gradient(135deg, var(--color-ink) 50%, #1d6b3d 0);
+      }
+    }
+  }
+}

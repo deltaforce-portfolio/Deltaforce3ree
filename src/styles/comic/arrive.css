@@ -1,0 +1,35 @@
+/*
+ * How the comic arrives when somebody changes to it: a star pops up in the middle, holds its breath, and bursts over
+ * the whole screen. The points are those of star.js, so that it is the same star as everywhere else.
+ */
+@media screen {
+  @layer styles {
+    [data-style='comic']::view-transition-old(root),
+    [data-style='comic']::view-transition-new(root) {
+      mix-blend-mode: normal;
+    }
+    [data-style='comic']::view-transition-old(root) {
+      animation: none;
+    }
+    [data-style='comic']::view-transition-new(root) {
+      animation: comic-arrives 0.7s both;
+    }
+    @keyframes comic-arrives {
+      from {
+        clip-path: polygon(calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax), calc(50% + 0.0vmax) calc(50% + 0.0vmax));
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1);
+      }
+      32% {
+        clip-path: polygon(calc(50% + 3.8vmax) calc(50% + -35.8vmax), calc(50% + 6.5vmax) calc(50% + -20.0vmax), calc(50% + 16.6vmax) calc(50% + -24.8vmax), calc(50% + 14.9vmax) calc(50% + -16.6vmax), calc(50% + 26.3vmax) calc(50% + -21.2vmax), calc(50% + 21.6vmax) calc(50% + -9.6vmax), calc(50% + 27.9vmax) calc(50% + -3.5vmax), calc(50% + 21.7vmax) calc(50% + 0.0vmax), calc(50% + 35.7vmax) calc(50% + 4.8vmax), calc(50% + 21.0vmax) calc(50% + 9.4vmax), calc(50% + 24.7vmax) calc(50% + 19.2vmax), calc(50% + 14.0vmax) calc(50% + 15.6vmax), calc(50% + 15.7vmax) calc(50% + 31.2vmax), calc(50% + 6.9vmax) calc(50% + 21.2vmax), calc(50% + 5.4vmax) calc(50% + 28.3vmax), calc(50% + -2.5vmax) calc(50% + 23.5vmax), calc(50% + -11.5vmax) calc(50% + 31.0vmax), calc(50% + -10.8vmax) calc(50% + 18.7vmax), calc(50% + -17.6vmax) calc(50% + 20.5vmax), calc(50% + -18.6vmax) calc(50% + 13.5vmax), calc(50% + -33.2vmax) calc(50% + 11.9vmax), calc(50% + -20.5vmax) calc(50% + 4.4vmax), calc(50% + -30.5vmax) calc(50% + 1.8vmax), calc(50% + -21.8vmax) calc(50% + -4.6vmax), calc(50% + -29.3vmax) calc(50% + -13.8vmax), calc(50% + -19.1vmax) calc(50% + -13.9vmax), calc(50% + -24.1vmax) calc(50% + -26.8vmax), calc(50% + -10.8vmax) calc(50% + -18.7vmax), calc(50% + -7.3vmax) calc(50% + -29.0vmax), calc(50% + -2.4vmax) calc(50% + -22.9vmax));
+        animation-timing-function: ease-in-out;
+      }
+      50% {
+        clip-path: polygon(calc(50% + 0.0vmax) calc(50% + -29.0vmax), calc(50% + 3.5vmax) calc(50% + -16.5vmax), calc(50% + 11.2vmax) calc(50% + -21.3vmax), calc(50% + 10.6vmax) calc(50% + -14.5vmax), calc(50% + 19.3vmax) calc(50% + -19.2vmax), calc(50% + 16.5vmax) calc(50% + -9.5vmax), calc(50% + 22.0vmax) calc(50% + -5.2vmax), calc(50% + 17.3vmax) calc(50% + -1.8vmax), calc(50% + 29.0vmax) calc(50% + 0.9vmax), calc(50% + 17.6vmax) calc(50% + 5.7vmax), calc(50% + 21.4vmax) calc(50% + 13.3vmax), calc(50% + 12.6vmax) calc(50% + 11.3vmax), calc(50% + 15.2vmax) calc(50% + 23.7vmax), calc(50% + 7.3vmax) calc(50% + 16.4vmax), calc(50% + 6.7vmax) calc(50% + 22.2vmax), calc(50% + 0.0vmax) calc(50% + 19.1vmax), calc(50% + -6.6vmax) calc(50% + 25.8vmax), calc(50% + -7.1vmax) calc(50% + 15.9vmax), calc(50% + -12.3vmax) calc(50% + 17.9vmax), calc(50% + -13.8vmax) calc(50% + 12.4vmax), calc(50% + -25.6vmax) calc(50% + 12.3vmax), calc(50% + -16.1vmax) calc(50% + 5.2vmax), calc(50% + -24.3vmax) calc(50% + 4.0vmax), calc(50% + -17.9vmax) calc(50% + -1.9vmax), calc(50% + -24.6vmax) calc(50% + -8.6vmax), calc(50% + -16.5vmax) calc(50% + -9.5vmax), calc(50% + -21.6vmax) calc(50% + -19.4vmax), calc(50% + -10.3vmax) calc(50% + -14.1vmax), calc(50% + -8.3vmax) calc(50% + -22.6vmax), calc(50% + -3.9vmax) calc(50% + -18.1vmax));
+        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+      }
+      to {
+        clip-path: polygon(calc(50% + 26.4vmax) calc(50% + -124.2vmax), calc(50% + 30.1vmax) calc(50% + -67.6vmax), calc(50% + 67.5vmax) calc(50% + -80.9vmax), calc(50% + 58.5vmax) calc(50% + -52.7vmax), calc(50% + 100.3vmax) calc(50% + -64.8vmax), calc(50% + 79.4vmax) calc(50% + -25.8vmax), calc(50% + 99.0vmax) calc(50% + -2.1vmax), calc(50% + 76.0vmax) calc(50% + 8.0vmax), calc(50% + 123.4vmax) calc(50% + 30.0vmax), calc(50% + 70.2vmax) calc(50% + 40.6vmax), calc(50% + 79.6vmax) calc(50% + 76.6vmax), calc(50% + 43.5vmax) calc(50% + 59.9vmax), calc(50% + 43.4vmax) calc(50% + 115.3vmax), calc(50% + 16.4vmax) calc(50% + 77.0vmax), calc(50% + 8.5vmax) calc(50% + 101.2vmax), calc(50% + -17.4vmax) calc(50% + 81.6vmax), calc(50% + -52.0vmax) calc(50% + 104.7vmax), calc(50% + -44.9vmax) calc(50% + 61.8vmax), calc(50% + -69.2vmax) calc(50% + 65.5vmax), calc(50% + -70.2vmax) calc(50% + 40.6vmax), calc(50% + -120.9vmax) calc(50% + 29.4vmax), calc(50% + -73.6vmax) calc(50% + 7.7vmax), calc(50% + -107.8vmax) calc(50% + -5.0vmax), calc(50% + -74.9vmax) calc(50% + -24.3vmax), calc(50% + -97.8vmax) calc(50% + -59.2vmax), calc(50% + -62.0vmax) calc(50% + -55.8vmax), calc(50% + -74.6vmax) calc(50% + -102.7vmax), calc(50% + -31.1vmax) calc(50% + -69.8vmax), calc(50% + -15.0vmax) calc(50% + -104.3vmax), calc(50% + -0.0vmax) calc(50% + -81.1vmax));
+      }
+    }
+  }
+}

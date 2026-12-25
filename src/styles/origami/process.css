@@ -1,0 +1,61 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* A sheet with its upper right corner turned over at a slant. The tip lands where real paper would put it. */
+      .process {
+        --turn: calc(var(--lap) * 0.95);
+        background: var(--fibres), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0 0 0 0 34Z' fill='%23fff' opacity='.3'/%3E%3Cpath d='M50 0 0 34 0 82Z' fill='%230d4a4a' opacity='.03'/%3E%3Cpath d='M50 0 0 82 0 100 50 100Z' fill='%23fff' opacity='.12'/%3E%3Cpath d='M50 0 50 100 100 100 100 82Z' fill='%230d4a4a' opacity='.05'/%3E%3Cpath d='M50 0 100 82 100 34Z' fill='%230d4a4a' opacity='.1'/%3E%3Cpath d='M50 0 100 34 100 0Z' fill='%230d4a4a' opacity='.045'/%3E%3C/svg%3E") var(--facets), var(--color-cyan);
+        @media screen {
+          clip-path: polygon(0 0, calc(100% - var(--turn) * 2) 0, 100% var(--turn), 100% 100%, 0 100%);
+        }
+      }
+      .process::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: calc(var(--turn) * 2);
+        height: calc(var(--turn) * 1.6);
+        background: var(--color-white);
+        clip-path: polygon(-4px -4px, 100% calc(62.5% - 4px), 60% 100%);
+      }
+
+      /* A line you could fold along; the one of the step you are at has been folded */
+      .process__steps li {
+        padding-top: 1rem;
+        border-top: 2px dashed rgb(28 35 33 / 0.4);
+      }
+      .process__steps li[data-on] {
+        border-top: 2px solid var(--color-ink);
+      }
+      .ride {
+        @media (width >= 60rem) {
+          background: none;
+        }
+        @variant short {
+          background: none;
+          box-shadow: none;
+        }
+      }
+      /* On phones the strip with the plane is a sheet of its own, and the steps pass under it */
+      @media (width < 60rem) {
+        .ride::after {
+          content: '';
+          position: absolute;
+          inset: auto -100vmax 0;
+          height: 0.4rem;
+          background: var(--color-white);
+        }
+        .ride {
+          @variant short {
+            &::after {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

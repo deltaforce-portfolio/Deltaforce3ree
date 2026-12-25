@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 /**
  * True while a floating (position: fixed) element sits on top of anything matching `selector`,
  * so it can step aside. Works at any screen size: only the spot behind the element is watched.
+ * `again`: anything that changes when the elements on the page have been replaced by others.
  */
-export default function useCovering(ref, selector) {
+export default function useCovering(ref, selector, again) {
   const [covering, setCovering] = useState(false);
 
   useEffect(() => {
@@ -29,7 +30,7 @@ export default function useCovering(ref, selector) {
       window.removeEventListener('resize', watch);
       observer.disconnect();
     };
-  }, [ref, selector]);
+  }, [ref, selector, again]);
 
   return covering;
 }

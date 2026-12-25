@@ -21,14 +21,11 @@ const beams = Array.from({ length: 4 * SPANS - 1 }, (_, k) => {
 });
 const joints = Array.from({ length: 2 * SPANS + 1 }, (_, i) => [(i * SPAN) / 2, i % 2 ? -HEIGHT : 0]);
 
-/** Colour and thickness for a force between -1 (squeezed) and 1 (stretched) */
-const look = (force) => {
-  const size = Math.min(1, Math.abs(force) * 1.15);
-  return {
-    stroke: `color-mix(in srgb, var(--color-${force > 0 ? 'yellow' : 'pink'}) ${Math.round(size * 100)}%, #fff)`,
-    strokeWidth: 40 + size * 26,
-  };
-};
+/** For a force between -1 (squeezed) and 1 (stretched). Skills.css makes a colour and a thickness of it. */
+const look = (force) => ({
+  '--work': `var(--color-${force > 0 ? 'yellow' : 'pink'})`,
+  '--load': Math.min(1, Math.abs(force) * 1.15).toFixed(3),
+});
 
 export default function Skills() {
   const figure = useRef(null);

@@ -25,3 +25,37 @@
   font-display: swap;
   src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
 }
+
+/*
+ * The styles' own fonts. The opening screen shows all of them; whoever has picked loads only those of their style.
+ */
+/* Origami: letters folded from strips of paper. The colours of the paper are the palettes below */
+@font-face {
+  font-family: 'Foldit';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/foldit/files/foldit-latin-wght-normal.woff2') format('woff2');
+}
+@font-palette-values --folded-green {
+  font-family: 'Foldit';
+  override-colors: 0 #15532f, 1 #2f9457;
+}
+/* Comic: headlines, then text */
+@font-face {
+  font-family: 'Bangers';
+  font-weight: 400 900; /* there is only one, and it should never be thickened by the browser */
+  font-display: swap;
+  src: url('@fontsource/bangers/files/bangers-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Comic Neue';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/comic-neue/files/comic-neue-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Comic Neue';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/comic-neue/files/comic-neue-latin-700-normal.woff2') format('woff2');
+}

@@ -1,0 +1,263 @@
+@reference "./comic.css";
+
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .print,
+      .print__sky,
+      .print__second,
+      .print__gutter,
+      .print__gutter::before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .print {
+        --gap: 0.5rem; /* half of the white */
+        --rule: 0.35rem;
+        --slip-x: 0; /* the cursor, from -1 to 1 (Print.jsx) */
+        --slip-y: 0;
+      }
+      .print__sky {
+        color: #2b59ff;
+        transition: opacity 0.3s;
+      }
+      .print__second {
+        background: var(--color-pink);
+        clip-path: polygon(var(--cut-a) 0, 100% 0, 100% 100%, var(--cut-b) 100%);
+      }
+      .print__second .print__sky {
+        color: #ff3b2f;
+      }
+      .print__gutter {
+        --half: calc(var(--gap) + var(--rule));
+        background: var(--color-ink);
+        clip-path: polygon(calc(var(--cut-a) - var(--half)) 0, calc(var(--cut-a) + var(--half)) 0, calc(var(--cut-b) + var(--half)) 100%, calc(var(--cut-b) - var(--half)) 100%);
+      }
+      .print__gutter::before {
+        content: '';
+        background: var(--sheet);
+        clip-path: polygon(calc(var(--cut-a) - var(--gap)) 0, calc(var(--cut-a) + var(--gap)) 0, calc(var(--cut-b) + var(--gap)) 100%, calc(var(--cut-b) - var(--gap)) 100%);
+      }
+      /* The white around the page. The burst and the lettering are drawn on top of it, so they break out of the panels */
+      .print__frame {
+        position: absolute;
+        inset: 0;
+        border: solid var(--sheet);
+        border-width: var(--page) var(--page) var(--between);
+      }
+      .print__frame::after {
+        content: '';
+        position: absolute;
+        inset: -0.15rem;
+        border: 0.8rem solid transparent;
+        border-image: var(--line) 40 / 0.8rem stretch;
+      }
+
+      .print__picture {
+        --box: calc(var(--side) * 1.3);
+        position: absolute;
+        left: calc(var(--object-x) - var(--box) / 2);
+        top: calc(var(--object-y) - var(--box) / 2);
+        width: var(--box);
+        height: var(--box);
+      }
+      .print__picture > *,
+      .print__burst > *,
+      .print__ink {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .print__picture > .print__burst {
+        inset: -12%;
+        width: 124%;
+        height: 124%;
+        fill: var(--color-yellow);
+      }
+      .print__glow {
+        color: #ff3b2f;
+        transition: opacity 0.3s;
+      }
+      .print__edge {
+        fill: none;
+        stroke: var(--color-ink);
+        stroke-width: 1.7;
+      }
+      .print__block,
+      .print__line {
+        stroke: var(--color-ink);
+        stroke-width: 14;
+      }
+      .print__block {
+        stroke-linejoin: round;
+      }
+      .print__line {
+        fill: none;
+      }
+      .print__paper {
+        fill: var(--sheet);
+      }
+
+      /* The three plates */
+      .print__inks {
+        isolation: isolate;
+      }
+      .print__ink {
+        --when: 0.45s;
+        color: #ff3b2f;
+        mix-blend-mode: multiply;
+        translate: calc(var(--slip-x) * var(--far-x) * 1px + var(--off-x)) calc(var(--slip-y) * var(--far-y) * 1px + var(--off-y));
+        animation: print-slam 0.28s var(--when) cubic-bezier(0.7, 0, 0.95, 0.6) backwards;
+      }
+      .print__ink--praveen {
+        --far-x: 8;
+        --far-y: 4;
+        --off-x: -2px;
+        --off-y: 1px;
+        --from: 7deg;
+      }
+      .print__ink--hemanth {
+        --when: 0.85s;
+        --far-x: -7;
+        --far-y: 5;
+        --off-x: 2px;
+        --off-y: 2px;
+        --from: -8deg;
+        color: #22c063;
+      }
+      .print__ink--navaneeth {
+        --when: 1.25s;
+        --far-x: 4;
+        --far-y: -8;
+        --off-x: 1px;
+        --off-y: -2px;
+        --from: 6deg;
+        color: #2b59ff;
+      }
+      .print__ink[data-lifted] {
+        animation: print-lift 0.45s cubic-bezier(0.6, -0.35, 0.9, 0.7) forwards;
+      }
+      /* The table shakes with every plate */
+      .print__picture {
+        animation: print-thud 0.26s 0.73s, print-thud 0.26s 1.13s, print-thud 0.26s 1.53s;
+      }
+      .print__burst {
+        animation: print-bang 0.4s 0.1s cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+      }
+      .print[data-again] {
+        .print__ink {
+          --when: 0s;
+        }
+        .print__picture {
+          animation: print-thud 0.26s 0.28s;
+        }
+      }
+      .print[data-off] .print__picture {
+        animation: none;
+      }
+      /* Shadows and glow are printed in two of the inks as well */
+      .print[data-off='navaneeth'] > .print__sky,
+      .print[data-off='praveen'] :is(.print__second .print__sky, .print__glow) {
+        opacity: 0;
+      }
+
+      .print__picture > .print__code {
+        inset: auto;
+        left: calc(50% - var(--side) / 2);
+        top: calc(50% - var(--side) * 0.57735);
+        width: var(--side);
+        height: calc(var(--side) * 0.866);
+        transform-origin: 50% 66.67%;
+      }
+      .print__code p {
+        position: absolute;
+        width: var(--side);
+        transform-origin: 0 0;
+        color: var(--color-ink);
+        font: 500 calc(var(--side) * 0.039) / calc(var(--side) * 0.16) var(--font-mono);
+        text-align: center;
+        white-space: pre;
+        -webkit-text-stroke: 0.38em var(--sheet);
+        paint-order: stroke fill;
+      }
+      .print__code--left {
+        left: 0;
+        top: 100%;
+        transform: rotate(-60deg);
+      }
+      .print__code--right {
+        left: 50%;
+        top: 0;
+        transform: rotate(60deg);
+      }
+      .print__code--bottom {
+        left: 0;
+        bottom: 0;
+      }
+
+      /* Upright screens: the bang in the upper panel, the words in the lower one */
+      @media (orientation: portrait), (width < 30rem) {
+        .print > .print__sky {
+          color: #ff3b2f;
+        }
+        .print__second {
+          background: var(--color-cyan);
+          clip-path: polygon(0 var(--cut-a), 100% var(--cut-b), 100% 100%, 0 100%);
+        }
+        .print__second .print__sky {
+          color: #2b59ff;
+        }
+        .print__gutter {
+          clip-path: polygon(0 calc(var(--cut-a) - var(--half)), 100% calc(var(--cut-b) - var(--half)), 100% calc(var(--cut-b) + var(--half)), 0 calc(var(--cut-a) + var(--half)));
+        }
+        .print__gutter::before {
+          clip-path: polygon(0 calc(var(--cut-a) - var(--gap)), 100% calc(var(--cut-b) - var(--gap)), 100% calc(var(--cut-b) + var(--gap)), 0 calc(var(--cut-a) + var(--gap)));
+        }
+        .print[data-off='navaneeth'] .print__second .print__sky,
+        .print[data-off='praveen'] > .print__sky {
+          opacity: 0;
+        }
+      }
+    }
+
+    @keyframes print-slam {
+      from {
+        opacity: 0;
+        transform: translateY(-38%) rotate(var(--from)) scale(1.35);
+      }
+      45% {
+        opacity: 1;
+      }
+    }
+    @keyframes print-lift {
+      70% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-55%) rotate(calc(var(--from) * -2)) scale(1.3);
+      }
+    }
+    @keyframes print-thud {
+      18% {
+        transform: translate(0.35rem, 0.6rem) rotate(0.7deg);
+      }
+      42% {
+        transform: translate(-0.3rem, -0.3rem) rotate(-0.5deg);
+      }
+      70% {
+        transform: translate(0.12rem, 0.18rem) rotate(0.2deg);
+      }
+    }
+    @keyframes print-bang {
+      from {
+        transform: scale(0.3) rotate(-25deg);
+      }
+    }
+  }
+}

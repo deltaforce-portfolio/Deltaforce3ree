@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { STYLES, visit } from './visit.js';
 
-/* The things that are easy to break without noticing: other screen sizes, accessibility, and the buttons. */
+/* The things that are easy to break without noticing: other styles, other screen sizes, accessibility, the buttons. */
 
 const SCREENS = [
   [280, 653], // folded phone
@@ -37,48 +38,87 @@ function textOffScreen() {
   return found;
 }
 
-for (const [width, height] of SCREENS) {
-  test(`fits a screen of ${width} by ${height}`, async ({ page }) => {
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+for (const style of STYLES) {
+  test.describe(`in the ${style} style`, () => {
+    for (const [width, height] of SCREENS) {
+      test(`fits a screen of ${width} by ${height}`, async ({ page }) => {
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
 
-    await page.setViewportSize({ width, height });
-    await page.goto('./');
-    await page.evaluate(() => document.fonts.ready);
+        await page.setViewportSize({ width, height });
+        await visit(page, style);
+        await page.evaluate(() => document.fonts.ready);
 
-    expect(await page.evaluate(textOffScreen)).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await expect(page.locator('.hero__actions .btn')).toBeInViewport({ ratio: 1 });
-    for (const lamp of await page.locator('.lamp').all()) await expect(lamp).toBeInViewport({ ratio: 1 });
+        expect(await page.evaluate(textOffScreen)).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        await expect(page.locator('.hero__actions .btn')).toBeInViewport({ ratio: 1 });
+        for (const lamp of await page.locator('.lamp').all()) await expect(lamp).toBeInViewport({ ratio: 1 });
 
-    // At the end of the page the last corner has folded down
-    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-    await expect(page.locator('.corner--hemanth > div')).toHaveCSS('opacity', '1');
+        // At the end of the page the last corner has folded down
+        await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+        await expect(page.locator('.corner--hemanth > div')).toHaveCSS('opacity', '1');
 
-    await page.getByRole('button', { name: 'Menu' }).click();
-    // Less than 1, because the corners of these triangles are cut off a little
-    for (const link of await page.locator('.menu__cell a').all()) await expect(link).toBeInViewport({ ratio: 0.9 });
+        await page.getByRole('button', { name: 'Menu' }).click();
+        // Less than 1, because the corners of these triangles are cut off a little
+        for (const link of await page.locator('.menu__cell a').all()) await expect(link).toBeInViewport({ ratio: 0.9 });
 
-    expect(errors).toEqual([]);
+        expect(errors).toEqual([]);
+      });
+    }
+
+    test('has no accessibility problems', async ({ page }) => {
+      const problems = async () => {
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        return violations.map(({ id, nodes }) => `${id}: ${nodes[0].html}`);
+      };
+      await visit(page, style);
+      expect(await problems()).toEqual([]);
+      await page.getByRole('button', { name: 'Menu' }).click();
+      expect(await problems()).toEqual([]);
+      await page.goto('./404.html');
+      expect(await problems()).toEqual([]);
+    });
+
+    test('the menu leads to a section', async ({ page }) => {
+      await visit(page, style);
+      await page.getByRole('button', { name: 'Menu' }).click();
+      const menu = page.getByRole('dialog', { name: 'Menu' });
+      await menu.getByRole('link', { name: 'Skills' }).click();
+      await expect(menu).toBeHidden();
+      await expect(page.locator('#skills')).toBeInViewport();
+    });
+
+    test('one of us switches off for the whole site, and on again', async ({ page }) => {
+      await visit(page, style);
+      const inHero = page.locator('.lamp--praveen');
+      await page.locator('.person--praveen .bulb').click();
+      await expect(inHero).toHaveAttribute('aria-pressed', 'false');
+      await page.locator('.lights-note button').click();
+      await expect(inHero).toHaveAttribute('aria-pressed', 'true');
+      await inHero.click();
+      await expect(inHero).toHaveAttribute('aria-pressed', 'false');
+    });
+
+    test('the form writes the message for WhatsApp', async ({ page }) => {
+      await page.addInitScript(() => {
+        window.open = (url) => (window.opened = url); // stays on the page
+      });
+      await visit(page, style);
+      await page.getByRole('textbox', { name: 'Your name' }).fill('Asha');
+      await page.getByLabel('What do you need?').selectOption({ index: 1 });
+      await page.getByRole('textbox', { name: 'Your idea' }).fill('A site for my bakery');
+      await page.getByRole('button', { name: 'Send on WhatsApp' }).click();
+      const message = decodeURIComponent(await page.evaluate(() => window.opened));
+      expect(message).toContain('https://wa.me/');
+      expect(message).toContain("I'm Asha.");
+      expect(message).toContain('A site for my bakery');
+    });
   });
 }
 
-test('has no accessibility problems', async ({ page }) => {
-  const problems = async () => {
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    return violations.map(({ id, nodes }) => `${id}: ${nodes[0].html}`);
-  };
-  await page.goto('./');
-  expect(await problems()).toEqual([]);
-  await page.getByRole('button', { name: 'Menu' }).click();
-  expect(await problems()).toEqual([]);
-  await page.goto('./404.html');
-  expect(await problems()).toEqual([]);
-});
-
 test("the team's circles also show for whoever starts further down the page", async ({ page }) => {
-  await page.goto('./');
+  await visit(page);
   const circles = page.locator('.team__circles');
   const drawn = () =>
     circles.evaluate((c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(Boolean));
@@ -91,7 +131,7 @@ test("the team's circles also show for whoever starts further down the page", as
 
 test('the Tab key finds the links in the last corner before it has folded', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('./');
+  await visit(page);
   await page.locator('.corner--praveen a').last().focus();
   await page.keyboard.press('Tab');
   const link = page.locator('.corner--hemanth a').first();
@@ -100,44 +140,12 @@ test('the Tab key finds the links in the last corner before it has folded', asyn
   await expect(link).toBeInViewport({ ratio: 1 });
 });
 
-test('the menu leads to a section', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  const menu = page.getByRole('dialog', { name: 'Menu' });
-  await menu.getByRole('link', { name: 'Skills' }).click();
-  await expect(menu).toBeHidden();
-  await expect(page.locator('#skills')).toBeInViewport();
-});
-
-test('a lamp switches off for the whole site, and on again', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('button', { name: "Praveen's lamp" }).click();
-  const light = page.getByRole('button', { name: "Praveen's light" });
-  await expect(light).toHaveAttribute('aria-pressed', 'false');
-  await page.getByRole('button', { name: 'Switch Praveen back on' }).click();
-  await expect(light).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('the form writes the message for WhatsApp', async ({ page }) => {
-  await page.addInitScript(() => {
-    window.open = (url) => (window.opened = url); // stays on the page
-  });
-  await page.goto('./');
-  await page.getByRole('textbox', { name: 'Your name' }).fill('Asha');
-  await page.getByLabel('What do you need?').selectOption({ index: 1 });
-  await page.getByRole('textbox', { name: 'Your idea' }).fill('A site for my bakery');
-  await page.getByRole('button', { name: 'Send on WhatsApp' }).click();
-  const message = decodeURIComponent(await page.evaluate(() => window.opened));
-  expect(message).toContain('https://wa.me/');
-  expect(message).toContain("I'm Asha.");
-  expect(message).toContain('A site for my bakery');
-});
-
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('everything can still be read', async ({ page }) => {
     await page.goto('./');
+    await expect(page.locator('.select')).toBeHidden(); // nothing could close it
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.faq__list p').last()).toBeVisible();
     await expect(page.locator('.projects__details article').last()).toBeVisible();

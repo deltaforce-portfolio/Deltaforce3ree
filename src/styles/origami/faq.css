@@ -1,0 +1,95 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* Washi as it comes out of the mould, with a rough edge */
+      .faq {
+        background: var(--fibres), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M30 56 0 4 30 0Z' fill='%236b5a2c' opacity='.03'/%3E%3Cpath d='M30 56 30 0 60 0Z' fill='%236b5a2c' opacity='.055'/%3E%3Cpath d='M30 56 60 0 100 30Z' fill='%236b5a2c' opacity='.012'/%3E%3Cpath d='M30 56 100 30 100 100Z' fill='%236b5a2c' opacity='.045'/%3E%3Cpath d='M30 56 100 100 34 100Z' fill='%236b5a2c' opacity='.02'/%3E%3Cpath d='M30 56 34 100 0 100Z' fill='%236b5a2c' opacity='.07'/%3E%3Cpath d='M30 56 0 100 0 4Z' fill='%236b5a2c' opacity='.05'/%3E%3C/svg%3E") var(--facets), var(--color-white);
+        @media screen {
+          padding-bottom: calc(var(--space) * 0.6 + var(--lap)); /* the answers have enough room already */
+          clip-path: polygon(0 1rem, 1.2% 1.11rem, 4.4% 0.69rem, 7.3% 0.46rem, 9.2% 0.80rem, 11.4% 1.12rem, 15.0% 1.04rem, 16.6% 0.55rem, 18.5% 1.10rem, 20.6% 0.39rem, 24.2% 0.73rem, 25.6% 0.85rem, 29.3% 1.10rem, 31.1% 1.08rem, 33.5% 0.66rem, 34.9% 0.93rem, 37.5% 1.28rem, 39.5% 0.62rem, 42.5% 1.09rem, 44.1% 1.25rem, 47.8% 1.30rem, 49.6% 1.40rem, 52.4% 1.23rem, 54.3% 0.77rem, 55.9% 0.84rem, 58.0% 0.56rem, 61.4% 0.80rem, 63.1% 0.78rem, 66.4% 1.31rem, 68.7% 0.91rem, 71.3% 0.70rem, 73.9% 0.95rem, 76.6% 1.03rem, 80.2% 0.89rem, 82.3% 0.87rem, 85.4% 0.77rem, 87.9% 1.41rem, 90.1% 1.00rem, 93.0% 0.72rem, 96.0% 0.64rem, 100% 0.8rem, 100% 100%, 0 100%);
+        }
+      }
+
+      /* Six sides, six papers */
+      .side polygon:first-child {
+        fill: var(--washi);
+        stroke: var(--color-white);
+        stroke-width: 1.4;
+      }
+      .side:nth-child(1), .paper[data-face='0'] .side { --washi: url(#washi-red); --under: var(--sheet-red); --on: var(--on-red); }
+      .side:nth-child(2), .paper[data-face='1'] .side { --washi: url(#washi-yellow); --under: var(--color-yellow); --on: var(--color-ink); }
+      .side:nth-child(3), .paper[data-face='2'] .side { --washi: url(#washi-green); --under: var(--sheet-green); --on: var(--on-green); }
+      .side:nth-child(4), .paper[data-face='3'] .side { --washi: url(#washi-cyan); --under: var(--color-cyan); --on: var(--color-ink); }
+      .side:nth-child(5), .paper[data-face='4'] .side { --washi: url(#washi-blue); --under: var(--sheet-blue); --on: var(--on-blue); }
+      .side:nth-child(6), .paper[data-face='5'] .side { --washi: url(#washi-pink); --under: var(--color-pink); --on: var(--color-ink); }
+      .paper .side:nth-child(n) text {
+        fill: var(--on);
+        stroke: var(--under);
+        stroke-width: 4;
+        stroke-linejoin: round;
+        paint-order: stroke;
+        font-weight: 750;
+      }
+      .side {
+        @variant hover {
+          polygon:first-child {
+            fill: var(--washi);
+          }
+        }
+      }
+      .paper .side[data-on] {
+        --washi: var(--color-ink);
+        --under: var(--color-ink);
+        --on: #fff;
+      }
+
+      .faq__list {
+        gap: 0;
+      }
+      .faq__list li {
+        border-bottom: 2px dashed rgb(28 35 33 / 0.3);
+      }
+      .faq__list button {
+        min-height: 3.6rem;
+      }
+      .faq__list button {
+        @variant hover {
+          text-decoration: underline dashed 2px;
+        }
+      }
+      .faq__list button span {
+        background: linear-gradient(color-mix(in oklab, var(--c) 86%, #fff) 50%, color-mix(in oklab, var(--c) 82%, #1c1410) 0);
+      }
+      /* An answer is a slip of paper folded in three */
+      .faq__list p {
+        max-width: none;
+        margin: 0 0 1.25rem 2.4rem;
+        padding: 1.1rem 1.25rem 1.2rem;
+        background: linear-gradient(#f8f2e2 33.3%, #efe5cb 0 66.6%, #f8f2e2 0);
+      }
+      .faq__list li[data-on] p {
+        transform-origin: 50% 0;
+        animation: slip 0.55s cubic-bezier(0.3, 0.1, 0.3, 1);
+      }
+    }
+
+    @keyframes slip {
+      0% {
+        clip-path: inset(0 0 100% 0);
+        transform: perspective(40rem) rotateX(-70deg);
+      }
+      40% {
+        clip-path: inset(0 0 66.6% 0);
+        transform: none;
+      }
+      70% {
+        clip-path: inset(0 0 33.3% 0);
+      }
+      100% {
+        clip-path: inset(0);
+      }
+    }
+  }
+}

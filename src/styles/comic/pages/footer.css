@@ -1,0 +1,140 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      /* The last page */
+      .footer {
+        @apply panel;
+        --fill: var(--color-yellow);
+        width: calc(100% - 2 * var(--page));
+        margin: 0 auto calc(var(--page) + var(--home-bar));
+        color: var(--color-ink);
+        overflow: clip;
+      }
+      .footer__top {
+        width: calc(100% - 2 * var(--inside));
+        padding-block: calc(var(--inside) * 0.9) calc(var(--inside) * 1.1);
+        row-gap: 3.25rem; /* room for the tail */
+        align-items: start;
+      }
+      .footer__fact {
+        @apply bubble;
+        --fill: #fff;
+        --tail: 62%;
+        max-width: 27rem;
+        padding: 1.1rem 1.6rem 1.3rem;
+        font-size: 1.25rem;
+        line-height: 1.4;
+      }
+      /* A box of their own: until the third corner has folded, its outline runs behind them */
+      .footer__links {
+        @apply caption;
+        --fill: var(--sheet);
+        max-width: 33rem;
+        gap: 0 1.6rem;
+        padding: 0.4rem 1.3rem 0.3rem;
+        font: 400 1.5rem / 1 var(--font-display);
+        letter-spacing: 0.03em;
+      }
+      .footer__links a {
+        min-height: 2.75rem;
+        font-weight: 400;
+      }
+
+      /* Three corners, three inks. Each is a black triangle with a slightly smaller coloured one on it, and dots that
+         grow towards the tip, away from the words */
+      .corners {
+        z-index: 0;
+      }
+      .corner {
+        --up: polygon(50% 4%, 97% 98%, 3% 98%);
+        --down: polygon(50% 96%, 97% 2%, 3% 2%);
+        isolation: isolate;
+        background: var(--color-ink);
+        color: var(--color-ink);
+      }
+      .corner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: var(--c);
+        clip-path: var(--up);
+      }
+      .corner::after {
+        @apply dotted;
+        --sink: max(0rem, var(--cell) * 15.43 - var(--side) * 0.3); /* small corners have dots only in the very tip */
+        inset: 0;
+        clip-path: var(--down);
+      }
+      .corner--praveen {
+        --c: var(--praveen);
+        --dots: var(--color-yellow);
+      }
+      .corner--hemanth {
+        --c: var(--hemanth);
+        --dots: var(--color-cyan);
+      }
+      .corner--navaneeth {
+        --c: var(--navaneeth);
+        --dots: var(--color-pink);
+        color: var(--on-blue);
+      }
+      .corner--hemanth::before {
+        clip-path: var(--down);
+      }
+      .corner:not(.corner--hemanth)::after {
+        scale: 1 -1;
+      }
+      .corner h2 {
+        font-size: min(max(1rem, var(--side) * 0.115), var(--side) * 0.16);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+      }
+
+      .footer__legal {
+        position: relative;
+        z-index: 1;
+        padding: 1rem var(--inside);
+        border-top: 0.35rem solid var(--color-ink);
+        background: var(--sheet);
+        font-size: 1.0625rem;
+        font-weight: 700;
+      }
+      /* On phones the WhatsApp corner reaches this far */
+      @media (width < 40rem) {
+        .footer__legal {
+          padding-right: 3.25rem;
+          text-align: left;
+          text-wrap: balance;
+        }
+      }
+
+      .whatsapp-button:focus-visible {
+        background: var(--color-yellow);
+      }
+
+      /* Who is missing, and how to get them back */
+      .lights-note {
+        left: calc(var(--page) + 0.75rem);
+      }
+      .lights-note p {
+        @apply caption;
+        --fill: var(--color-yellow);
+        padding: 0.8rem 1.1rem 0.9rem;
+        box-shadow: 0.4rem 0.4rem 0 var(--color-ink);
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.35;
+        transform-origin: 0 100%;
+        animation: note-pop 0.35s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+      }
+    }
+
+    @keyframes note-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.3) rotate(-8deg);
+      }
+    }
+  }
+}

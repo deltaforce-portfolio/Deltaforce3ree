@@ -1,0 +1,93 @@
+/* The four panels themselves are in Strip.css */
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .process,
+      .ride {
+        background: var(--sheet);
+      }
+      /* The title stands on the bare page. It announces the strip */
+      .process__head {
+        gap: 1.25rem 2.5rem;
+        padding: clamp(1.5rem, 3.5vw, 3.25rem) clamp(0.5rem, 2vw, 2rem) clamp(0.75rem, 2vw, 1.75rem);
+      }
+      .process__head .title {
+        @apply loud;
+        --loud: var(--color-red);
+      }
+      .process__head .lead {
+        @apply caption;
+        --fill: var(--color-yellow);
+        width: fit-content;
+        padding: 0.6rem 1.1rem;
+        font-weight: 700;
+        rotate: 2deg;
+      }
+      /* Its upper end is room for the menu bar. Until it sticks there, the title stands in it */
+      .process__head {
+        position: relative;
+        z-index: 6;
+      }
+      .ride {
+        margin-top: -2.75rem;
+        padding-bottom: 0.6rem;
+        box-shadow: 0 0 0 100vmax var(--sheet);
+        @variant short {
+          margin-top: 0;
+        }
+      }
+
+      /* What happens, in the narrator's words */
+      .process__steps {
+        position: relative;
+        gap: 1rem;
+        padding-top: 1rem;
+      }
+      .process__steps li {
+        @apply caption;
+        --fill: var(--sheet);
+        padding: 0.9rem 1.2rem 1.1rem;
+        transition: translate 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+      }
+      .process__steps li[data-on] {
+        --fill: var(--color-yellow);
+        box-shadow: 0.35rem 0.35rem 0 var(--color-ink);
+        translate: -0.15rem -0.15rem;
+      }
+      .process__steps h3 {
+        font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.6rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.02em;
+      }
+      .process__steps p {
+        margin-top: 0.35rem;
+        font-size: 1.1875rem;
+        line-height: 1.35;
+      }
+
+      @media (width >= 60rem) {
+        .process__head {
+          grid-template-columns: auto auto;
+          justify-content: start;
+          align-items: center;
+        }
+        .ride {
+          margin-top: 0;
+          padding-bottom: 0;
+          box-shadow: none;
+        }
+        /* Each caption sits on the lower edge of its panel */
+        .process__steps {
+          z-index: 6;
+          gap: var(--between);
+          margin-top: -2.25rem;
+          padding-top: 0;
+        }
+        .process__steps li {
+          margin-inline: 1rem 1.4rem;
+        }
+      }
+    }
+  }
+}

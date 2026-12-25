@@ -1,11 +1,13 @@
-import { lightOff, team } from '../../data/content.js';
+import { team } from '../../data/content.js';
+import { useStyle } from '../../styles/style.js';
 import './Lights.css';
 
 /**
- * What the rest of the page looks like while one person's light is switched off (see Hero.jsx):
- * their colour is taken out of everything, and a note offers to switch it back on.
+ * What the rest of the page looks like while one of us is switched off (see Hero.jsx): their colour is
+ * taken out of everything, and a note offers to switch them back on.
  */
 export default function Lights({ off, onToggle }) {
+  const { words } = useStyle();
   const person = team.find((m) => m.id === off);
   return (
     <>
@@ -13,9 +15,9 @@ export default function Lights({ off, onToggle }) {
       <div className="lights-note" role="status">
         {person && (
           <p>
-            {lightOff[off]}{' '}
+            {words.hero.off[off]}{' '}
             <button type="button" className="link" onClick={() => onToggle(off)}>
-              Switch {person.name} back on
+              {words.hero.back(person.name)}
             </button>
           </p>
         )}

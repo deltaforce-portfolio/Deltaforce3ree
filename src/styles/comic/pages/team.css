@@ -1,0 +1,273 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      /* The night scene: a dark panel, in which the three rings shine */
+      .team {
+        --color-red: #ff3b2f; /* the rings keep their colours, whichever ink is missing on the rest of the page */
+        --color-green: #22c063;
+        --color-blue: #2b59ff;
+        --circle-light: 0.2;
+        width: calc(100% - 2 * var(--page));
+        margin: 0 auto var(--between);
+        padding-block: calc(var(--inside) * 1.2) calc(var(--inside) * 1.4);
+        background: var(--color-ink);
+        color: #fff;
+        /* As crooked as the other panels. A border would do it too, but then the circles would miss the full stop */
+        clip-path: polygon(4px 5px, 30% 1px, 70% 4px, calc(100% - 4px) 0, 100% 45%, calc(100% - 3px) calc(100% - 4px), 55% 100%, 25% calc(100% - 4px), 3px calc(100% - 1px), 0 60%);
+      }
+      .team__circles {
+        outline-offset: 0.9rem;
+      }
+      .team__stage {
+        width: calc(100% - 2 * var(--inside));
+      }
+      .team__head .title {
+        @apply loud;
+        --loud: var(--color-yellow);
+      }
+      .team__stop {
+        border-radius: 50%;
+        background: #fff;
+      }
+      .team__head .lead {
+        @apply caption;
+        --fill: var(--color-yellow);
+        max-width: 34rem;
+        padding: 0.9rem 1.2rem 1rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.45;
+        -webkit-text-stroke: 0;
+      }
+      .team__distance {
+        width: 3em;
+        border: solid var(--color-ink);
+        border-width: 0.1rem 0.15rem 0.15rem 0.1rem;
+        background: var(--praveen);
+        font: 400 1.1em / 1.2 var(--font-display);
+        letter-spacing: 0.05em;
+      }
+      .team__distance--hemanth {
+        background: var(--hemanth);
+      }
+      .team__distance--navaneeth {
+        background: var(--navaneeth);
+        color: var(--on-blue);
+      }
+      .team__you {
+        border-radius: 50%;
+      }
+      .team__you b {
+        @apply caption;
+        --fill: var(--sheet);
+        padding: 0.15rem 0.6rem 0.1rem;
+        font: 400 1.25rem / 1.2 var(--font-display);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      /* Each of us in a panel of their own colour */
+      .person {
+        --c: var(--praveen);
+        --on: var(--color-ink);
+      }
+      .person--hemanth {
+        --c: var(--hemanth);
+      }
+      .person--navaneeth {
+        --c: var(--navaneeth);
+        --on: var(--on-blue);
+      }
+      /* Only the frame hangs crooked. The portrait in it stays straight */
+      .person__card {
+        isolation: isolate;
+        padding: 1.15rem 1.25rem 0.75rem 1.15rem;
+        background: var(--c) content-box;
+      }
+      .person__card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border: solid var(--color-ink);
+        border-width: 0.25rem 0.35rem 0.35rem 0.25rem;
+        background: var(--c);
+        box-shadow: 0 0 0 0.35rem var(--sheet);
+      }
+      .person--praveen .person__card::before {
+        rotate: -0.8deg;
+      }
+      .person--navaneeth .person__card::before {
+        rotate: 0.8deg;
+      }
+      .portrait {
+        border: solid var(--color-ink);
+        border-width: 0.2rem 0.3rem 0.3rem 0.2rem;
+      }
+      .portrait button {
+        @apply caption;
+        --fill: var(--color-yellow);
+        bottom: -0.2rem;
+        left: -0.1rem;
+        padding: 0.2rem 0.9rem 0.1rem;
+        font: 400 1.2rem / 1.1 var(--font-display);
+        letter-spacing: 0.03em;
+      }
+      .portrait button {
+        @variant aimed {
+          background: #fff;
+          text-decoration: none;
+        }
+      }
+      .person__name {
+        flex-wrap: nowrap;
+        margin-top: 0.35rem;
+      }
+      .person__name h3 {
+        /* The longest name is 3.8em wide */
+        font-size: min(3.5rem, (100cqi - 5rem) / 3.9);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: 0.02em;
+      }
+      /* A drop of their ink. Switched off it is empty */
+      .bulb::before {
+        width: 1.6rem;
+        height: 1.6rem;
+        border: 0.22rem solid var(--color-ink);
+        border-radius: 50% 0 50% 50%;
+        background: radial-gradient(circle at 36% 62%, #fff 0.28rem, transparent 0.32rem) var(--c);
+        box-shadow: 0 0 0 0.2rem #fff;
+        rotate: -45deg;
+      }
+      .bulb[aria-pressed='false']::before {
+        background: #fff;
+        box-shadow: none;
+      }
+      .person__picked {
+        @apply caption;
+        --fill: var(--color-yellow);
+        position: absolute;
+        left: auto;
+        right: -0.4rem;
+        bottom: calc(100% - 0.7rem); /* clear of the portrait */
+        z-index: 1;
+        padding: 0.3rem 0.8rem 0.15rem;
+        font: 400 1.4rem / 1.1 var(--font-display);
+        letter-spacing: 0.03em;
+        rotate: 5deg;
+      }
+
+      /* What they say about themselves */
+      .person__info {
+        gap: 1.25rem;
+        margin-top: 2.9rem;
+        font-size: 1.125rem;
+        line-height: 1.4;
+        -webkit-text-stroke-width: 0.3em;
+      }
+      .person__info > div:first-child {
+        @apply bubble;
+        --fill: #fff;
+        --tail: 2.25rem;
+        padding: 1.1rem 1.5rem 1.3rem;
+        -webkit-text-stroke: 0;
+      }
+      .person__info > div:first-child::before,
+      .person__info > div:first-child::after {
+        top: auto;
+        bottom: calc(100% - 0.5px);
+        scale: 1 -1;
+      }
+      .person__role {
+        margin-bottom: 0.3rem;
+        font: 400 1.6rem / 1.05 var(--font-display);
+        letter-spacing: 0.02em;
+      }
+      .person__skills {
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.03em;
+        -webkit-text-stroke-width: 0.24em;
+      }
+      .person__info dt {
+        font-size: 1rem;
+      }
+      .person__info dd {
+        font-weight: 700;
+      }
+      .person__links {
+        gap: 0.6rem;
+      }
+      .person__info .link {
+        @apply caption;
+        --fill: #fff;
+        display: inline-block;
+        padding: 0.4rem 0.9rem 0.25rem;
+        font: 400 1.2rem / 1.2 var(--font-display);
+        letter-spacing: 0.03em;
+        -webkit-text-stroke: 0;
+      }
+      .person__info .link {
+        @variant aimed {
+          background: var(--color-yellow);
+        }
+      }
+      .person__info .link:focus-visible {
+        outline-color: #fff; /* the night is as black as the ink */
+      }
+
+      /* Where the words are beside the portrait, the tail points to that side */
+      @media (width >= 35rem) and (width < 48rem) {
+        .person__info {
+          margin-top: 0;
+        }
+        .person__info > div:first-child::before,
+        .person__info > div:first-child::after {
+          top: 30%;
+          bottom: auto;
+          left: 0.5px;
+          transform-origin: 0 0;
+          rotate: 90deg;
+          scale: none;
+        }
+        .person--hemanth .person__info > div:first-child::before,
+        .person--hemanth .person__info > div:first-child::after {
+          top: 70%;
+          left: calc(100% - 0.5px);
+          rotate: -90deg;
+        }
+      }
+      @media (width >= 48rem) and (width < 80rem) {
+        .person--navaneeth .person__info > div:first-child::before,
+        .person--navaneeth .person__info > div:first-child::after {
+          top: 30%;
+          bottom: auto;
+          left: 0.5px;
+          transform-origin: 0 0;
+          rotate: 90deg;
+          scale: none;
+        }
+      }
+      @media (width >= 80rem) {
+        .team__head .title {
+          font-size: 5.7cqi;
+        }
+        /* The one in the middle has a wide bubble, and the rest of the words in two columns below it */
+        .person--hemanth .person__info > div {
+          grid-column: 1 / -1;
+        }
+        .person--hemanth .person__info > div:nth-child(2) {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+          dl {
+            margin-top: 0;
+            align-content: start;
+          }
+        }
+      }
+    }
+  }
+}

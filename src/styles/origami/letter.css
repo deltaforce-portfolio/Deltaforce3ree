@@ -1,0 +1,231 @@
+@reference "../../index.css";
+
+/*
+ * How the page opens when the visitor turns to this style (Letter.jsx). The old page stays under it. All parts share one
+ * clock: until 30% the folded letter opens to the right, until 64% its upper third comes up, and then the lower third comes
+ * down. Each fold first shows the green back of the paper, until it stands on its edge, and from there on the page itself.
+ */
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      .letter {
+        position: fixed;
+        inset: 33.33% 0;
+        z-index: 200;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      &:active-view-transition .letter {
+        visibility: visible;
+      }
+      .letter--back-half {
+        left: 50%;
+      }
+      .letter--back-top,
+      .letter--back-half {
+        background: var(--asanoha), #247a49;
+      }
+      .letter--back-bottom {
+        background: var(--asanoha), #1d6b3d;
+      }
+      .letter--shade-top {
+        inset-block: 0 66.66%;
+        background: linear-gradient(#1c1a10, #3a3522);
+      }
+      .letter--shade-bottom {
+        inset-block: 66.66% 0;
+        background: linear-gradient(#3a3522, #1c1a10);
+      }
+    }
+
+    /* Still there when the visitor changes again at once, but only this style comes as a letter */
+    :root:not([data-style='origami']) {
+      &::view-transition-group(letter-shade-top),
+      &::view-transition-group(letter-shade-bottom),
+      &::view-transition-group(letter-back-bottom),
+      &::view-transition-group(letter-back-top),
+      &::view-transition-group(letter-back-half) {
+        display: none;
+      }
+    }
+
+    [data-style='origami']::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    [data-style='origami']::view-transition-new(root) {
+      animation: letter-page 0.95s both;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-group(letter-shade-top) {
+      --folded: inset(100% 0 0);
+      --shade: 0.45;
+      animation: letter-shade 0.95s both;
+    }
+    ::view-transition-group(letter-shade-bottom) {
+      --folded: inset(0 0 100%);
+      --shade: 0.3;
+      animation: letter-shade-last 0.95s both;
+    }
+    /* What shines through the back as it turns is its light: brighter on its way up, darker on its way down */
+    ::view-transition-image-pair(letter-back-half) {
+      transform-origin: 0 50%;
+      background: #0d3a21;
+      animation: letter-half 0.95s both;
+    }
+    ::view-transition-image-pair(letter-back-top) {
+      transform-origin: 50% 0;
+      background: #8cc9a4;
+      animation: letter-top 0.95s both;
+    }
+    ::view-transition-image-pair(letter-back-bottom) {
+      transform-origin: 50% 100%;
+      background: #0d3a21;
+      animation: letter-bottom 0.95s both;
+    }
+    ::view-transition-new(letter-back-half) {
+      animation: letter-half-light 0.95s both;
+    }
+    ::view-transition-new(letter-back-top) {
+      animation: letter-top-light 0.95s both;
+    }
+    ::view-transition-new(letter-back-bottom) {
+      animation: letter-bottom-light 0.95s both;
+    }
+    ::view-transition-new(letter-shade-top),
+    ::view-transition-new(letter-shade-bottom) {
+      animation: none;
+    }
+
+    @keyframes letter-page {
+      0%,
+      45.9% {
+        clip-path: inset(50% 0);
+      }
+      46% {
+        clip-path: inset(33.33% 0);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+      }
+      64%,
+      80% {
+        clip-path: inset(0 0 33.33%);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+      }
+      100% {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes letter-shade {
+      0%,
+      46% {
+        clip-path: var(--folded);
+        opacity: var(--shade);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+      }
+      64% {
+        clip-path: inset(0);
+        opacity: 0.12;
+      }
+      74%,
+      100% {
+        clip-path: inset(0);
+        opacity: 0;
+      }
+    }
+    @keyframes letter-shade-last {
+      0%,
+      80% {
+        clip-path: var(--folded);
+        opacity: var(--shade);
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+      }
+      100% {
+        clip-path: inset(0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes letter-half {
+      0% {
+        transform: perspective(150vmax) rotateY(-180deg);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+      }
+      30% {
+        transform: perspective(150vmax) rotateY(0deg);
+        visibility: visible;
+      }
+      30.5%,
+      100% {
+        transform: perspective(150vmax) rotateY(0deg);
+        visibility: hidden;
+      }
+    }
+    @keyframes letter-half-light {
+      0%,
+      30% {
+        opacity: 1;
+      }
+      12% {
+        opacity: 0.5;
+      }
+    }
+    /* Until the half has come over, these two are only half as wide */
+    @keyframes letter-top {
+      0%,
+      29.9% {
+        clip-path: inset(0 50% 0 0);
+      }
+      30% {
+        transform: perspective(150vh) rotateX(0deg);
+        clip-path: inset(0);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.7);
+      }
+      46%,
+      100% {
+        transform: perspective(150vh) rotateX(90deg);
+        clip-path: inset(0);
+      }
+    }
+    @keyframes letter-top-light {
+      0%,
+      30% {
+        opacity: 1;
+      }
+      46%,
+      100% {
+        opacity: 0.6;
+      }
+    }
+    @keyframes letter-bottom {
+      0%,
+      29.9% {
+        clip-path: inset(0 50% 0 0);
+      }
+      30%,
+      64% {
+        transform: perspective(150vh) rotateX(0deg);
+        clip-path: inset(0);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.7);
+      }
+      80%,
+      100% {
+        transform: perspective(150vh) rotateX(-90deg);
+        clip-path: inset(0);
+      }
+    }
+    @keyframes letter-bottom-light {
+      0%,
+      30% {
+        opacity: 0.7; /* still in the shade of the third above it */
+      }
+      46%,
+      64% {
+        opacity: 1;
+      }
+      80%,
+      100% {
+        opacity: 0.5;
+      }
+    }
+  }
+}

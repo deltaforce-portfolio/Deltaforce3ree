@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { projects, team } from '../../data/content.js';
 import useSeen from '../../hooks/useSeen.js';
+import { useStyle } from '../../styles/style.js';
 import { isRealUrl, newTabProps } from '../../utils/links.js';
 import './Projects.css';
 
@@ -60,6 +61,7 @@ function Billboard({ turn, label }) {
 export default function Projects() {
   // Counts up or down without wrapping round, so the slats always take the short way
   const [turn, setTurn] = useState(0);
+  const { words } = useStyle();
   const current = ((turn % 3) + 3) % 3;
   const { color } = makersOf(projects[current]);
 
@@ -81,9 +83,7 @@ export default function Projects() {
           <h2 id="projects-title" className="title">
             Three sides, three projects.
           </h2>
-          <p className="lead">
-            This billboard turns on three-sided slats. The light around it is mixed from the people who made the project.
-          </p>
+          <p className="lead">{words.projects}</p>
         </div>
 
         <div className="projects__board">

@@ -212,10 +212,10 @@
     font-weight: 600;
     line-height: 1;
     touch-action: none;
-    cursor: grab !important;
+    cursor: grab;
   }
   .lamp:active {
-    cursor: grabbing !important;
+    cursor: grabbing;
   }
   .lamp__bulb {
     width: 1.75rem;
