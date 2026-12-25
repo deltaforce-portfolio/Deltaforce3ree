@@ -1,0 +1,31 @@
+/*
+ * The style of all three of us is the site as its components draw it. All it has here is its entrance: three lights
+ * come on, one for each of us, and where they meet is the page.
+ */
+@property --light {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media screen {
+  @layer styles {
+    [data-style='common']::view-transition-old(root) {
+      animation: none;
+    }
+    [data-style='common']::view-transition-new(root) {
+      --edge: calc(var(--light) + 1px);
+      mask:
+        radial-gradient(circle at 50% 12%, #000 var(--light), #0000 var(--edge)),
+        radial-gradient(circle at 12% 88%, #000 var(--light), #0000 var(--edge)),
+        radial-gradient(circle at 88% 88%, #000 var(--light), #0000 var(--edge));
+      animation: lights-on 0.8s cubic-bezier(0.6, 0, 0.3, 1) both;
+      mix-blend-mode: normal;
+    }
+    @keyframes lights-on {
+      to {
+        --light: 62vmax; /* then every corner of any screen is lit */
+      }
+    }
+  }
+}

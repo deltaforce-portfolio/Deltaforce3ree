@@ -1,0 +1,127 @@
+/*
+ * What every page of the comic is made of: three inks, ruled lines, dots, speech bubbles and lettering.
+ */
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      --sheet: #fffdf5; /* newsprint */
+      --color-ink: #111;
+
+      /* One ink for each of us */
+      --color-red: #ff3b2f; /* Praveen */
+      --color-green: #22c063; /* Hemanth */
+      --color-blue: #2b59ff; /* Navaneeth */
+      --on-blue: #fff; /* words on blue */
+      --praveen: var(--color-red);
+      --hemanth: var(--color-green);
+      --navaneeth: var(--color-blue);
+
+      /* Two of them mixed */
+      --color-yellow: #ffe14a; /* red + green */
+      --color-cyan: #35c8ff; /* green + blue */
+      --color-pink: #ff5fa8; /* red + blue */
+
+      --font-sans: 'Comic Neue', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+      --font-display: 'Bangers', Impact, 'Comic Neue', ui-sans-serif, sans-serif;
+
+      /* The white around the page and between the panels */
+      --page: max(clamp(0.6rem, 1.5vw, 1.4rem), var(--notch));
+      --between: clamp(0.6rem, 1.1vw, 1rem);
+      /* From a panel's edge to its words */
+      --inside: clamp(1.1rem, 3.4vw, 3.25rem);
+
+      /* From one dot to the next */
+      --cell: clamp(0.625rem, 0.4rem + 0.62vw, 1.2rem);
+
+      /* A line ruled by hand: never quite straight, and heavier on the right and below. Used as a border-image */
+      --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M4 6L62 2L128 7L196 1L236 5L239 60L234 130L239 190L236 237L180 240L110 235L50 239L3 235L0 180L5 110L1 55ZM18 20L70 15L140 21L200 15L212 19L216 70L209 140L215 200L210 210L170 215L100 208L40 214L19 209L14 170L21 100L15 60Z'/%3E%3C/svg%3E");
+      /* One column of a halftone screen that grows from nothing to its full size. Used as a mask, repeated sideways */
+      --screen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='216'%3E%3Ccircle cx='0' cy='10.5' r='0.6'/%3E%3Ccircle cx='14' cy='10.5' r='0.6'/%3E%3Ccircle cx='7' cy='17.5' r='0.8'/%3E%3Ccircle cx='0' cy='24.5' r='1'/%3E%3Ccircle cx='14' cy='24.5' r='1'/%3E%3Ccircle cx='7' cy='31.5' r='1.2'/%3E%3Ccircle cx='0' cy='38.5' r='1.4'/%3E%3Ccircle cx='14' cy='38.5' r='1.4'/%3E%3Ccircle cx='7' cy='45.5' r='1.6'/%3E%3Ccircle cx='0' cy='52.5' r='1.7'/%3E%3Ccircle cx='14' cy='52.5' r='1.7'/%3E%3Ccircle cx='7' cy='59.5' r='1.9'/%3E%3Ccircle cx='0' cy='66.5' r='2'/%3E%3Ccircle cx='14' cy='66.5' r='2'/%3E%3Ccircle cx='7' cy='73.5' r='2.2'/%3E%3Ccircle cx='0' cy='80.5' r='2.3'/%3E%3Ccircle cx='14' cy='80.5' r='2.3'/%3E%3Ccircle cx='7' cy='87.5' r='2.4'/%3E%3Ccircle cx='0' cy='94.5' r='2.6'/%3E%3Ccircle cx='14' cy='94.5' r='2.6'/%3E%3Ccircle cx='7' cy='101.5' r='2.7'/%3E%3Ccircle cx='0' cy='108.5' r='2.8'/%3E%3Ccircle cx='14' cy='108.5' r='2.8'/%3E%3Ccircle cx='7' cy='115.5' r='2.9'/%3E%3Ccircle cx='0' cy='122.5' r='3.1'/%3E%3Ccircle cx='14' cy='122.5' r='3.1'/%3E%3Ccircle cx='7' cy='129.5' r='3.2'/%3E%3Ccircle cx='0' cy='136.5' r='3.3'/%3E%3Ccircle cx='14' cy='136.5' r='3.3'/%3E%3Ccircle cx='7' cy='143.5' r='3.4'/%3E%3Ccircle cx='0' cy='150.5' r='3.5'/%3E%3Ccircle cx='14' cy='150.5' r='3.5'/%3E%3Ccircle cx='7' cy='157.5' r='3.6'/%3E%3Ccircle cx='0' cy='164.5' r='3.7'/%3E%3Ccircle cx='14' cy='164.5' r='3.7'/%3E%3Ccircle cx='7' cy='171.5' r='3.8'/%3E%3Ccircle cx='0' cy='178.5' r='3.9'/%3E%3Ccircle cx='14' cy='178.5' r='3.9'/%3E%3Ccircle cx='7' cy='185.5' r='4'/%3E%3Ccircle cx='0' cy='192.5' r='4.1'/%3E%3Ccircle cx='14' cy='192.5' r='4.1'/%3E%3Ccircle cx='7' cy='199.5' r='4.3'/%3E%3Ccircle cx='0' cy='206.5' r='4.3'/%3E%3Ccircle cx='14' cy='206.5' r='4.3'/%3E%3C/svg%3E");
+      /* The tail of a speech bubble, pointing down and to the left: its line, and the white inside it */
+      --tail-line: polygon(25% 0%, 27.3% 18.5%, 27.1% 36.1%, 24.5% 52.8%, 19.4% 68.7%, 12% 83.6%, 2.1% 97.7%, 20.3% 90.2%, 36.8% 80.5%, 51.6% 68.6%, 64.7% 54.7%, 76.1% 38.6%, 85.8% 20.4%, 93.8% 0%);
+      --tail-inside: polygon(32.5% -2.3%, 35% 15.2%, 35.6% 31.4%, 34.4% 46.3%, 31.4% 59.8%, 26.5% 72.1%, 19.8% 83%, 31.5% 75.9%, 42.2% 67.2%, 52% 56.7%, 60.8% 44.6%, 68.6% 30.7%, 75.4% 15.1%, 81.3% -2.3%);
+    }
+
+    /* With one of us switched off their ink is missing on every page. What was printed with it stays white, and a mix
+       keeps only the other colour. The common style lays a tint over everything instead (Lights.jsx). */
+    [data-style='comic']:has(.tint--praveen) {
+      --color-red: var(--sheet);
+      --color-yellow: #c4f0d3;
+      --color-pink: #cbd7ff;
+    }
+    [data-style='comic']:has(.tint--hemanth) {
+      --color-green: var(--sheet);
+      --color-yellow: #ffcfca;
+      --color-cyan: #cbd7ff;
+    }
+    [data-style='comic']:has(.tint--navaneeth) {
+      --color-blue: var(--sheet);
+      --on-blue: var(--color-ink);
+      --color-cyan: #c4f0d3;
+      --color-pink: #ffcfca;
+    }
+  }
+}
+
+/* A panel. --fill is its colour */
+@utility panel {
+  position: relative;
+  isolation: isolate;
+  border: solid transparent;
+  border-width: 0.25rem 0.4rem 0.4rem 0.25rem;
+  border-image: var(--line) 40 / 0.8rem stretch;
+  background: var(--fill) padding-box;
+}
+
+/* The shading of a panel, for a ::before. --dots is its ink, and --sink how much of its dark end is left out */
+@utility dotted {
+  content: '';
+  position: absolute;
+  inset: 0.1rem 0.2rem 0.15rem 0.15rem;
+  z-index: -1;
+  background: var(--dots);
+  mask: var(--screen) 0 calc(100% + var(--sink, 0rem) + var(--cell) * 0.43) / var(--cell) calc(var(--cell) * 15.43) repeat-x;
+  pointer-events: none;
+}
+
+/* A speech bubble. Its tail starts at --tail from the left and points at whoever is talking. --fill is its colour */
+@utility bubble {
+  position: relative;
+  border: solid var(--color-ink);
+  border-width: 0.2rem 0.35rem 0.4rem 0.2rem;
+  border-radius: 2rem 1.75rem 2.1rem 1.6rem / 1.75rem 2rem 1.6rem 1.9rem;
+  background: var(--fill);
+  color: var(--color-ink);
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: var(--tail);
+    top: calc(100% - 0.5px);
+    width: 3rem;
+    height: 2.75rem;
+    background: var(--color-ink);
+    clip-path: var(--tail-line);
+    pointer-events: none;
+  }
+  &::after {
+    background: var(--fill);
+    clip-path: var(--tail-inside);
+  }
+}
+
+/* A caption: the square box in the corner of a panel where the comic itself speaks */
+@utility caption {
+  border: solid var(--color-ink);
+  border-width: 0.15rem 0.3rem 0.3rem 0.15rem;
+  background: var(--fill);
+  color: var(--color-ink);
+}
+
+/* Loud lettering: a fat outline, and the letters stand out from the paper like blocks. --loud is their colour */
+@utility loud {
+  color: var(--loud);
+  -webkit-text-stroke: 0.13em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 0.025em 0.03em var(--color-ink), 0.05em 0.06em var(--color-ink), 0.075em 0.09em var(--color-ink);
+}

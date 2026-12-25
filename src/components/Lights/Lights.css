@@ -24,6 +24,10 @@
     z-index: 30; /* the hero covers it, and says the same in its own text */
     max-width: min(24rem, 100vw - 2 * var(--gutter) - 5rem);
   }
+  /* With the Tab key nothing ends up behind it */
+  html:has(.lights-note p) {
+    scroll-padding-bottom: 9rem;
+  }
   .lights-note p {
     padding: 1rem 1.15rem;
     background: var(--color-ink);

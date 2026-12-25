@@ -1,0 +1,1348 @@
+@reference "../../index.css";
+
+/*
+ * Praveen's style: an old newspaper, because nothing else is so strictly in order. Yellowed paper and one ink; straight
+ * rules, straight columns and square corners. Every section is a page with its own number at the top. The only other
+ * colours are ours, as faded as everything else.
+ */
+@media screen {
+  @layer styles {
+    [data-style='minimal'] {
+      --paper: #efe6d1;
+      --soft: #e3d7bb; /* the same paper, more yellowed */
+      --color-ink: #1c1814;
+      --color-red: #a02c1c;
+      --color-green: #37663f;
+      --color-blue: #34467d;
+      --color-yellow: var(--paper);
+      --color-cyan: var(--paper);
+      --color-pink: var(--paper);
+      --font-nameplate: 'Manufacturing Consent', 'Old Standard TT', serif;
+      --font-display: 'Old Standard TT', 'Times New Roman', serif;
+      --font-sans: var(--font-display); /* there is no other type in the case */
+      --grey: #584d3b;
+      --hair: #a99b7d; /* the thin rules between columns */
+      /* A dash with a diamond in the middle */
+      --dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='10'%3E%3Cpath d='M0 5h56M76 5h56' stroke='%231c1814'/%3E%3Cpath d='m66 .5 4.5 4.5-4.5 4.5L61.5 5z' fill='%231c1814'/%3E%3C/svg%3E");
+      /* Fibres and spots, all over the page */
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .13 0 0 0 .5 -.22'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+      --stains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='s' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .12 0 0 0 .36 -.15'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23s)'/%3E%3C/svg%3E");
+      --side-gap: max(var(--gutter), (100% - 92rem) / 2); /* from the edge of the screen to where .wrap starts */
+      --bar: calc(3.5rem + var(--status-bar)); /* the menu bar */
+      --folio: 2.4rem; /* the line at the top of every page */
+      --column: clamp(2rem, 4vw, 4rem); /* between two columns, with the rule in the middle */
+
+      body {
+        background: var(--grain), var(--stains), var(--paper);
+        font-size: 1.0625rem;
+      }
+      /* Darker towards the edges, where the air got to it. Behind everything, so nothing on the page changes. */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 55%, rgb(110 72 20 / 0.14));
+      }
+      .press path {
+        stroke: var(--color-ink);
+      }
+
+      main :is(h1, h2, h3),
+      .footer h2 {
+        font-stretch: 100%;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+      }
+      .title {
+        font-size: clamp(2.2rem, 1.15rem + 3.9vw, 5rem);
+        line-height: 1.04;
+        text-align: center;
+      }
+      :is(.title, .hero__title) {
+        filter: url(#press-ink);
+      }
+      .lead {
+        font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4rem);
+        line-height: 1.4;
+      }
+      /* The deck under a headline, with a dash between the two */
+      :is(.services__intro, .team__head, .projects__head, .process__head, .skills__head, .faq__head, .contact__head) .lead {
+        max-width: 38rem;
+        margin: 0 auto;
+        padding-top: 2.5rem;
+        background: var(--dash) 50% 1.1rem no-repeat;
+        font-style: italic;
+        text-align: center;
+      }
+      :is(.projects__head, .process__head, .skills__head) {
+        gap: 0;
+      }
+      /* Short lines, set to the full width of the column */
+      :is(.services__list, .person__info, .projects__details, .process__steps, .skills__groups, .faq__list, .about__answers) p {
+        hyphens: auto;
+      }
+      ::selection {
+        background: var(--color-ink);
+        color: var(--paper);
+      }
+
+      /* Every page starts with its name, the paper's and its number, spread over the width. Not read out: there is a
+         headline right below. */
+      .section {
+        padding-block: calc(var(--bar) + 1rem + var(--folio) + clamp(2.5rem, 5vw, 5rem)) clamp(3rem, 6vw, 6rem);
+        background: none;
+        color: var(--color-ink);
+      }
+      .section::before {
+        content: var(--page);
+        content: var(--page) / '';
+        position: absolute;
+        inset: calc(var(--bar) + 1rem) var(--side-gap) auto;
+        height: var(--folio);
+        border-block: 1px solid var(--color-ink);
+        border-top-width: 4px;
+        font-size: 0.9375rem;
+        letter-spacing: 0.06em;
+        line-height: calc(var(--folio) - 5px);
+        text-transform: uppercase;
+        text-align-last: justify;
+      }
+      .about {
+        --page: 'Features Deltaforce3ree 2';
+      }
+      .services {
+        --page: 'Business Deltaforce3ree 3';
+      }
+      .team {
+        --page: 'People Deltaforce3ree 4';
+      }
+      .projects {
+        --page: 'Reviews Deltaforce3ree 5';
+      }
+      .process {
+        --page: 'Workshop Deltaforce3ree 6';
+      }
+      .skills {
+        --page: 'Engineering Deltaforce3ree 7';
+      }
+      .faq {
+        --page: 'Puzzles Deltaforce3ree 8';
+      }
+      .contact {
+        --page: 'Letters Deltaforce3ree 9';
+      }
+
+      .btn {
+        min-height: 3.25rem;
+        padding: 0.75rem 1.5rem;
+        outline: 1px solid var(--color-ink);
+        outline-offset: 2px;
+        font-size: 1.0625rem;
+        letter-spacing: 0.01em;
+        transition: background-color 0.2s, color 0.2s;
+      }
+      .btn {
+        @variant aimed {
+          translate: none;
+          background: var(--paper);
+          color: var(--color-ink);
+          box-shadow: inset 0 0 0 1px var(--color-ink);
+        }
+      }
+      .btn:focus-visible {
+        outline-width: 3px;
+      }
+      .btn__tip {
+        width: 0.5rem;
+        height: 0.6rem;
+        transition: translate 0.2s;
+      }
+      .btn {
+        @variant aimed {
+          .btn__tip {
+            translate: 0.25rem;
+          }
+        }
+      }
+      .link {
+        font-weight: 500;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.35em;
+      }
+      .link {
+        @variant hover {
+          text-decoration-thickness: 3px;
+        }
+      }
+
+      /* ── Menu bar ── */
+      .nav {
+        height: var(--bar);
+        align-items: center;
+        padding: var(--status-bar) var(--side-gap) 0;
+        border-bottom: 1px solid var(--color-ink);
+        background: var(--grain), var(--paper);
+        font-weight: 400;
+        pointer-events: auto;
+      }
+      .nav__side {
+        align-items: center;
+        gap: 0;
+      }
+      .nav :is(.nav__brand, .nav__cta, .nav__player, .nav__menu) {
+        min-height: 2.75rem;
+        padding-inline: 1.1rem;
+        background: none;
+        color: var(--color-ink);
+        font-size: 1.0625rem;
+      }
+      .nav .nav__brand {
+        padding-inline: 0;
+        font-family: var(--font-nameplate);
+        font-size: 1.75rem;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .nav__side > * + * {
+        border-left: 1px solid var(--hair);
+      }
+      .nav .nav__menu {
+        gap: 0.6rem;
+        padding-right: 0;
+      }
+      .nav__side > * {
+        @variant hover {
+          text-decoration: underline;
+          text-underline-offset: 0.3em;
+        }
+      }
+      .nav__menu svg {
+        width: 1.75rem;
+      }
+      .nav__menu polygon,
+      .nav__player circle {
+        fill: #c4b591;
+        stroke: none;
+      }
+      .nav__menu polygon {
+        stroke: var(--paper);
+      }
+      .nav__menu polygon[style*='fill'] {
+        fill: var(--color-ink) !important; /* its colour is set on the element */
+      }
+      .nav__player svg {
+        width: 1.5rem;
+      }
+      .nav :focus-visible {
+        outline: 3px solid var(--color-ink);
+        outline-offset: -1px;
+        box-shadow: none;
+      }
+
+      .menu {
+        background: var(--grain), var(--stains), var(--paper);
+        color: var(--color-ink);
+      }
+      .menu__cell a {
+        background: var(--soft);
+        color: var(--color-ink);
+        font-size: calc(var(--side) / 21);
+        font-stretch: 100%;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .menu__cell a {
+        @variant aimed {
+          background: var(--color-ink);
+          color: var(--paper);
+          text-decoration: none;
+        }
+      }
+      .menu__cell a[aria-current]:not(:focus-visible) {
+        background: var(--color-red);
+        color: var(--paper);
+        text-decoration: none;
+      }
+      .menu__close {
+        padding-inline: 1.4rem;
+        background: var(--color-ink);
+        color: var(--paper);
+      }
+
+      /* ── Features: a headline over the whole page and an article in columns ── */
+      .about__head {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: clamp(1.75rem, 3.5vw, 3.5rem);
+      }
+      .about__head .title {
+        max-width: 14em;
+      }
+      .about__leans {
+        margin-left: 0.04em;
+        transform: skewX(12deg);
+      }
+      .about__head .lead {
+        max-width: 62rem;
+        text-align: justify;
+        hyphens: auto;
+      }
+      .about__head .lead p + p {
+        margin: 0;
+        text-indent: 1.25em;
+      }
+      .about__head .lead p:first-child::first-letter {
+        margin-right: 0.55rem;
+        font-family: var(--font-nameplate);
+        font-weight: 400;
+        initial-letter: 3;
+      }
+      .frames {
+        width: min(100% - 2 * var(--gutter), 92rem);
+        overflow: hidden;
+      }
+      .frames path {
+        stroke-width: 7;
+        stroke-linejoin: round;
+      }
+      .frames .frames__ground {
+        stroke-width: 2;
+      }
+      .frames__square path {
+        stroke: #9a8a6b;
+      }
+      .frames circle {
+        r: 13px;
+        stroke: var(--paper);
+        stroke-width: 6;
+      }
+      .frames__square circle {
+        fill: #9a8a6b;
+      }
+      .frames__word {
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .about__prompt {
+        font-style: italic;
+        font-weight: 400;
+      }
+      .about__pushes {
+        gap: 0;
+        border-top: 1px solid var(--color-ink);
+      }
+      .about__pushes button {
+        min-height: 3rem;
+        border: 0;
+        border-bottom: 1px solid var(--hair);
+        font-size: 1.0625rem;
+        font-weight: 400;
+      }
+      .about__pushes button {
+        @variant hover {
+          background: var(--soft);
+        }
+      }
+      .about__pushes button[aria-pressed='true'] {
+        background: var(--color-ink);
+        color: var(--paper);
+      }
+
+      /* ── Business ── */
+      .services__tray {
+        fill: none;
+        stroke: var(--grey);
+        stroke-width: 0.5;
+        stroke-dasharray: 2 1.6;
+      }
+      .piece polygon {
+        fill: var(--c);
+        stroke: var(--color-ink);
+        stroke-width: 0.6;
+        transition: opacity 0.2s;
+      }
+      .piece text {
+        fill: var(--on, var(--color-ink));
+        font-size: 7px;
+        font-stretch: 100%;
+        font-weight: 700;
+        paint-order: stroke fill;
+        stroke: var(--around, none);
+        stroke-width: 3.8;
+        stroke-linejoin: round;
+        transition: opacity 0.2s;
+      }
+      @media (width < 40rem) {
+        .piece text {
+          font-size: 8.6px; /* the drawing is small, so its words are as large as the pieces allow */
+          letter-spacing: -0.02em;
+        }
+      }
+      .piece:nth-of-type(1),
+      .services__list li:nth-child(1) {
+        --c: var(--color-ink);
+        --on: var(--paper);
+      }
+      .piece:nth-of-type(2),
+      .services__list li:nth-child(2) {
+        --c: url(#hatch-lines) var(--paper);
+        --around: var(--paper);
+      }
+      .piece:nth-of-type(3),
+      .services__list li:nth-child(3) {
+        --c: var(--paper);
+      }
+      .piece:nth-of-type(4),
+      .services__list li:nth-child(4) {
+        --c: url(#hatch-cross) var(--paper);
+        --around: var(--paper);
+      }
+      /* Pointing at a service lifts its piece out of the others */
+      .services__figure svg:has([data-on]) .piece:not([data-on]) :is(polygon, text) {
+        opacity: 0.18;
+      }
+      .services__figure circle {
+        r: 1.5px;
+        fill: var(--color-ink);
+        stroke: var(--paper);
+        stroke-width: 0.8;
+      }
+      .services__list {
+        gap: 0;
+      }
+      .services__list li {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        column-gap: 1.25rem;
+        padding-block: 1.35rem;
+        border-top: 1px solid var(--hair);
+      }
+      .services__list li:first-child {
+        border-top-color: var(--color-ink);
+      }
+      .services__list svg {
+        fill: var(--c);
+        stroke: var(--color-ink);
+        stroke-width: 1px;
+        overflow: visible;
+      }
+      .services__list polygon {
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+      }
+      .services__list li {
+        @variant hover {
+          svg {
+            fill: var(--c);
+          }
+        }
+      }
+      .services__list h3 {
+        font-size: 1.625rem;
+      }
+
+      /* ── People ── */
+      .team {
+        --circle-light: 0;
+      }
+      .team__circles {
+        outline-offset: 1.5px;
+      }
+      .team__head .lead,
+      .person__info {
+        -webkit-text-stroke-color: var(--paper);
+      }
+      .team__stop,
+      .team__you {
+        border-radius: 50%;
+        background: var(--color-ink);
+      }
+      .team__distance {
+        width: auto;
+        min-width: 2.4em;
+        background: none !important;
+        box-shadow: inset 0 -2px var(--color-red);
+        color: var(--color-ink) !important;
+        font-weight: 700;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .team__distance--hemanth {
+        box-shadow: inset 0 -2px var(--color-green);
+      }
+      .team__distance--navaneeth {
+        box-shadow: inset 0 -2px var(--color-blue);
+      }
+      .team__you b {
+        background: var(--color-ink);
+        color: var(--paper);
+        font-weight: 500;
+      }
+      .person {
+        margin-top: 0;
+      }
+      .person__card {
+        width: auto;
+        padding: 0.4rem;
+        outline: 1px solid var(--color-ink);
+        background: none;
+        color: var(--color-ink);
+      }
+      .person__name {
+        margin-top: 0.4rem;
+        padding-inline: 0.4rem;
+      }
+      .person__name h3 {
+        font-size: min(clamp(2rem, 1.4rem + 1.2vw, 2.7rem), (100cqi - 3.2rem) / 5.2);
+      }
+      .person__picked {
+        left: auto;
+        right: 0;
+        padding: 0 0 0.6rem;
+        background: none;
+        color: var(--color-ink);
+        font-size: 1.0625rem;
+        font-style: italic;
+        font-weight: 400;
+      }
+      .bulb {
+        margin-right: -0.7rem;
+      }
+      .bulb::before {
+        width: 1rem;
+        height: 1rem;
+        border: 1px solid var(--c) !important;
+        background: var(--c);
+      }
+      .bulb[aria-pressed='false']::before {
+        border-color: var(--color-ink) !important;
+        background: transparent;
+      }
+      .person__info {
+        margin-top: 1rem;
+        font-size: 1.125rem;
+      }
+      .person__role {
+        font-size: 1.25rem;
+        font-style: italic;
+        font-weight: 400;
+      }
+      .person__skills {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--hair);
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+      .person__info :is(dt, .link) {
+        font-size: 1.0625rem;
+        font-weight: 400;
+      }
+      .person__info dt {
+        font-style: italic;
+      }
+      .person__info dd {
+        font-weight: 700;
+      }
+      .person__info .link {
+        background-size: 100% 1px;
+      }
+      .person__info .link {
+        @variant hover {
+          background-size: 100% 2px;
+        }
+      }
+      .portrait button {
+        background: var(--paper);
+        color: var(--color-ink);
+        font-size: 1.0625rem;
+        font-weight: 400;
+      }
+
+      /* ── Reviews: the pictures are printed in black, and remember their colours when they are looked at ── */
+      .billboard {
+        padding: 0.4rem;
+        border: 1px solid var(--color-ink);
+        border-bottom: 0;
+        background: none;
+      }
+      .billboard__face {
+        filter: grayscale(1) sepia(0.3) contrast(1.08);
+        mix-blend-mode: multiply;
+        transition: filter 0.6s;
+      }
+      .billboard {
+        @variant hover {
+          .billboard__face {
+            filter: none;
+          }
+        }
+      }
+      .projects__switch {
+        gap: 0;
+        margin-top: 0;
+        border: 1px solid var(--color-ink);
+      }
+      .projects__switch button {
+        border: 0;
+        border-left: 1px solid var(--hair);
+        font-size: clamp(0.9375rem, 0.75rem + 0.5vw, 1.0625rem);
+        font-weight: 400;
+      }
+      .projects__switch button:first-child {
+        border-left: 0;
+      }
+      .projects__switch button {
+        @variant hover {
+          background: var(--soft);
+        }
+      }
+      .projects__switch button[aria-pressed='true'] {
+        background: var(--color-ink);
+        color: var(--paper);
+      }
+      .projects__details > article {
+        font-size: 1.1875rem;
+      }
+      .projects__details h3 {
+        font-size: clamp(2.1rem, 1.4rem + 1.8vw, 3.25rem);
+        line-height: 1.02;
+      }
+      .makers {
+        margin-bottom: 1rem;
+        font-size: 1.0625rem;
+        font-weight: 400;
+      }
+      .makers span {
+        width: 0.7rem;
+        height: 0.7rem;
+        border: 0;
+      }
+      .projects__category {
+        font-style: italic;
+        font-weight: 400;
+      }
+      .projects__tech {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--hair);
+        font-weight: 700;
+      }
+      .projects__mix {
+        display: none;
+      }
+      .projects__details .btn {
+        margin-top: 1.5rem;
+        font-size: 1rem;
+      }
+
+      /* ── Workshop (its drawing is in Type.css) ── */
+      .ride {
+        top: var(--bar);
+        padding-top: 0;
+        background: var(--grain), var(--paper);
+        box-shadow: none;
+        clip-path: none;
+      }
+      .process__steps li h3 {
+        font-size: clamp(1.9rem, 1.2rem + 1.7vw, 2.9rem);
+      }
+      .process__steps li:is([data-on], :not([data-on])) h3 {
+        font-stretch: 100%;
+      }
+      .process__steps li {
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-ink);
+        background: linear-gradient(var(--color-ink) 0 0) 0 0 / 100% 0 no-repeat;
+        transition: background-size 0.3s;
+      }
+      .process__steps li[data-on] {
+        background-size: 100% 5px;
+      }
+      .process__steps p {
+        font-size: 1.1875rem;
+        line-height: 1.42;
+      }
+
+      /* ── Engineering: the rule grows as heavy as the load it carries ── */
+      .bridge__bank {
+        fill: url(#hatch-ground);
+        stroke: var(--color-ink);
+        stroke-width: 3;
+      }
+      .bridge line {
+        stroke: var(--color-ink);
+        stroke-width: calc((2.5 + var(--load) * 20) * 1px);
+      }
+      .bridge circle {
+        r: 15px;
+        fill: var(--paper);
+        stroke: var(--color-ink);
+        stroke-width: 5;
+      }
+      .bridge text {
+        font-size: 27px;
+        font-stretch: 100%;
+        font-weight: 700;
+        paint-order: stroke fill;
+        stroke: var(--paper);
+        stroke-width: 20px;
+        stroke-linejoin: round;
+      }
+      .bridge__click path {
+        fill: var(--paper);
+        stroke: var(--color-ink);
+        stroke-width: 5;
+      }
+      .bridge__click .bridge__cursor {
+        fill: var(--color-ink);
+      }
+      .bridge:has(input:focus-visible) .bridge__click path:first-child {
+        stroke: var(--color-ink);
+        stroke-width: 12;
+      }
+      .bridge__ends {
+        font-size: 1.0625rem;
+        font-style: italic;
+        font-weight: 400;
+      }
+      .bridge__ends strong {
+        font-style: normal;
+        font-weight: 700;
+      }
+      .skills__groups {
+        gap: 0 var(--column);
+        overflow: hidden; /* cuts off the rule in front of the first column */
+        border-top: 1px solid var(--color-ink);
+      }
+      .skills__groups li {
+        position: relative;
+        padding-block: 1.25rem;
+      }
+      .skills__groups li::before {
+        content: '';
+        position: absolute;
+        inset: 1.25rem auto 1.25rem calc(var(--column) / -2);
+        width: 1px;
+        background: var(--hair);
+      }
+      .skills__groups p {
+        font-size: 1.125rem;
+        line-height: 1.42;
+      }
+      .skills__groups .skills__names {
+        color: var(--color-ink);
+        font-weight: 700;
+      }
+
+      /* ── Puzzles, with a crossword in place of the folded paper (Crossword.css) ── */
+      .paper {
+        display: none;
+      }
+      .faq__list {
+        gap: 0;
+        border-top: 1px solid var(--color-ink);
+      }
+      .faq__list li {
+        border-bottom: 1px solid var(--hair);
+      }
+      .faq__list button {
+        min-height: 3.75rem;
+        gap: 0.5rem;
+        font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+        font-weight: 700;
+      }
+      .faq__list button {
+        @variant hover {
+          text-decoration-thickness: 1px;
+        }
+      }
+      .faq__list button span {
+        display: block;
+        width: 4.75rem;
+        height: auto;
+        background: none;
+        clip-path: none;
+      }
+      .faq__list li[data-on] button span {
+        rotate: none;
+      }
+      .faq__list button span::before {
+        content: var(--word);
+        font: italic 400 1.0625rem / 1 var(--font-display);
+      }
+      .faq__list li[data-on] button span::before {
+        padding: 0.2rem 0.4rem;
+        margin-left: -0.4rem;
+        background: var(--color-ink);
+        color: var(--paper);
+      }
+      .faq__list p {
+        padding: 0 0 1.5rem 5.25rem;
+        font-size: 1.1875rem;
+        line-height: 1.45;
+      }
+      /* The one line that isn't straight: here the rule at the top of the page is a button (Crooked.jsx) */
+      .faq::before {
+        border-top-color: transparent;
+      }
+      .crooked {
+        position: absolute;
+        inset: calc(var(--bar) + 0.125rem) 0 auto;
+        height: 1.75rem;
+      }
+      .crooked::before {
+        content: '';
+        position: absolute;
+        inset: 0.875rem var(--side-gap) auto;
+        height: 4px;
+        background: var(--color-ink);
+        rotate: 0.5deg;
+        transition: rotate 0.5s cubic-bezier(0.5, 0, 0.1, 1.6);
+      }
+      .crooked:disabled::before {
+        rotate: 0deg;
+      }
+
+      /* ── Letters: a coupon to cut out, and the letter it makes ── */
+      .contact__grid {
+        column-gap: var(--column);
+      }
+      .enquiry__fields {
+        position: relative;
+        padding: clamp(1.25rem, 2.6vw, 2.25rem);
+        border: 1px dashed var(--color-ink);
+      }
+      /* Scissors on the dashed line */
+      .enquiry__fields::before {
+        content: '';
+        position: absolute;
+        left: 1.5rem;
+        top: -0.8rem;
+        width: 2.4rem;
+        height: 1.6rem;
+        background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%231c1814' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='4.5' cy='3.6' r='2.6'/%3E%3Ccircle cx='4.5' cy='12.4' r='2.6'/%3E%3Cpath d='M6.8 4.9 21 12.6M6.8 11.1 21 3.4'/%3E%3C/svg%3E") center / 1.65rem no-repeat;
+      }
+      .enquiry__field {
+        font-size: 1.0625rem;
+        font-style: italic;
+        font-weight: 400;
+      }
+      .enquiry__field :is(input, select, textarea) {
+        min-height: 2.9rem;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid var(--color-ink);
+        background-color: transparent;
+        font-size: 1.25rem;
+        font-weight: 400;
+      }
+      .enquiry__field option {
+        background: var(--paper);
+      }
+      /* Ruled, for writing by hand */
+      .enquiry__field textarea {
+        min-height: 12rem;
+        border-bottom: 0;
+        background: repeating-linear-gradient(transparent 0 calc(2.4rem - 1px), var(--color-ink) 0 2.4rem) 0 0.4rem local;
+        line-height: 2.4rem;
+      }
+      .enquiry__field select {
+        padding-right: 1.5rem;
+        background-position: right 0.15rem center;
+        background-size: 0.6rem;
+      }
+      .enquiry__field :focus-visible {
+        outline: 3px solid transparent; /* only to be seen in high contrast */
+        box-shadow: 0 0 0 0.35rem var(--paper), 0 0 0 calc(0.35rem + 2px) var(--color-ink);
+      }
+      /* Three points above the letter fill up with the answers that are needed */
+      .beams {
+        align-content: start;
+        align-self: start;
+        gap: 1rem;
+        padding: 1.1rem 0 1.5rem;
+        border-block: 1px solid var(--color-ink);
+        background: none;
+      }
+      .beams::before {
+        content: '';
+        width: 3.3rem;
+        height: 0.7rem;
+        background: linear-gradient(90deg, var(--color-ink) calc((1 - var(--apart)) * 100%), var(--hair) 0);
+        mask: radial-gradient(circle, #000 0.33rem, transparent 0.35rem) 0 0 / 1.1rem 100%;
+      }
+      .beams p {
+        grid-area: 2 / 1;
+        color: color-mix(in srgb, var(--grey) calc(var(--apart) * 100%), var(--color-ink));
+        font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+        font-stretch: 100%;
+        font-weight: 400;
+        line-height: 1.42;
+        mix-blend-mode: normal;
+        transform: none;
+        transition: color 0.4s;
+      }
+      .beams p:not(:first-child) {
+        display: none;
+      }
+      .enquiry__whatsapp {
+        background: var(--color-ink);
+        color: var(--paper);
+      }
+      .btn--light {
+        background: none;
+      }
+      .btn--light {
+        @variant aimed {
+          background: var(--color-ink);
+          color: var(--paper);
+        }
+      }
+      .enquiry__send p {
+        font-size: 1.0625rem;
+      }
+      .contact__mail {
+        font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+      }
+      .contact__buttons > * {
+        border: 1px solid var(--color-ink);
+        font-weight: 400;
+      }
+      .contact__buttons > * {
+        @variant hover {
+          background: var(--color-ink);
+          color: var(--paper);
+        }
+      }
+      .social-link {
+        border-width: 1px;
+      }
+
+      /* ── The back page: three names on one line, and every full stop is one of us ── */
+      .footer {
+        background: none;
+        color: var(--color-ink);
+      }
+      .footer::before {
+        content: '';
+        display: block;
+        height: 7px;
+        margin-inline: var(--side-gap);
+        border-block: 1px solid var(--color-ink);
+        border-top-width: 4px;
+      }
+      .footer__fact {
+        font-size: 1.3125rem;
+        font-style: italic;
+        line-height: 1.35;
+      }
+      .footer__links a {
+        font-size: 1.0625rem;
+        font-weight: 400;
+      }
+      .footer__links a {
+        @variant hover {
+          text-decoration-thickness: 1px;
+        }
+      }
+      .corners {
+        --name: min((100vw - 2 * var(--gutter) - 2 * var(--column)) / 3, 28rem);
+        display: grid;
+        width: min(100% - 2 * var(--gutter), 92rem);
+        height: auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--column);
+        padding-block: clamp(1rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem);
+        perspective: none;
+      }
+      .corner {
+        position: relative;
+        display: block;
+        width: auto;
+        height: auto;
+        padding: 0 !important;
+        background: none;
+        clip-path: none;
+        color: var(--color-ink);
+        text-align: center;
+        container-type: normal;
+      }
+      .corner + .corner::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 calc(var(--column) / -2);
+        width: 1px;
+        background: var(--hair);
+      }
+      .corner--praveen {
+        --c: var(--color-red);
+        left: 0;
+      }
+      .corner--hemanth {
+        --c: var(--color-green);
+        left: 0;
+        transform: none !important;
+        transition: none;
+      }
+      .corner--navaneeth {
+        --c: var(--color-blue);
+        right: 0;
+      }
+      .corner--hemanth > div {
+        opacity: 1 !important;
+        transition: none;
+      }
+      .corner h2 {
+        font-family: var(--font-nameplate);
+        font-size: calc(var(--name) / 4.1);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+      .corner h2::after {
+        content: '';
+        display: inline-block;
+        width: 0.16em;
+        height: 0.16em;
+        margin-left: 0.07em;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .corner ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 0.5rem;
+      }
+      .corner a {
+        width: 2.4rem;
+        height: 2.75rem;
+      }
+      .corner a {
+        @variant hover {
+          background: var(--color-ink);
+          color: var(--paper);
+        }
+      }
+      .footer__legal {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 2rem;
+        margin-inline: var(--side-gap);
+        padding-inline: 0;
+        border-top: 1px solid var(--color-ink);
+        font-size: 1.0625rem;
+        text-align: left;
+      }
+
+      .whatsapp-button {
+        --size: 3.25rem;
+        --inset: 0rem;
+        right: calc(1rem + var(--notch-right));
+        bottom: calc(1rem + var(--home-bar));
+        width: var(--size);
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: var(--color-ink);
+        box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--color-ink);
+        clip-path: none;
+        color: var(--paper);
+      }
+      .whatsapp-button {
+        @variant aimed {
+          background: var(--paper);
+          color: var(--color-ink);
+        }
+      }
+
+      /* While one of us is switched off, only their points say so. Nothing else changes colour */
+      .tint {
+        display: none;
+      }
+      /* The front page says the same in its own text, and has no wall of its own to cover the note with */
+      &:has(.menu__cell [href='#home'][aria-current]) .lights-note:not(:focus-within) {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .lights-note p {
+        border: 1px solid var(--color-ink);
+        background: var(--paper);
+        color: var(--color-ink);
+      }
+
+      @media (width < 30rem) {
+        .team__you b {
+          display: none; /* no room for it next to its point */
+        }
+      }
+      @media (width < 25rem) {
+        .nav .nav__brand {
+          font-size: 1.5rem;
+        }
+        .nav :is(.nav__player, .nav__menu) {
+          padding-inline: 0.75rem;
+        }
+        .nav .nav__menu {
+          padding-right: 0;
+        }
+      }
+      @media (width < 40rem) {
+        .faq__list button {
+          flex-direction: column;
+          align-items: start;
+          gap: 0.45rem;
+          padding-block: 0.9rem;
+        }
+        .faq__list p {
+          padding-left: 0;
+        }
+        .corners {
+          gap: 0;
+          grid-template-columns: 1fr;
+        }
+        .corner {
+          padding-block: 1rem !important;
+        }
+        .corner:not(:last-child) {
+          border-bottom: 1px solid var(--hair);
+        }
+        .corner + .corner::before {
+          content: none;
+        }
+        .corner > div {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .corner h2 {
+          font-size: 2.9rem;
+        }
+        .corner ul {
+          margin: 0 -0.6rem 0 0;
+        }
+      }
+      @media (width < 48rem) {
+        .bridge text {
+          font-size: 39px;
+        }
+        .crooked::before {
+          rotate: 1.5deg;
+        }
+      }
+      @media (width >= 48rem) {
+        .about__head .lead {
+          columns: 2;
+          column-gap: var(--column);
+          column-rule: 1px solid var(--hair);
+        }
+        .team__stage {
+          --card: 100%;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-rows: auto;
+          gap: 4.5rem var(--column);
+        }
+        .team__head {
+          grid-area: 1 / 1 / 2 / -1;
+          max-width: none;
+        }
+        .team__head .title {
+          font-size: clamp(2.2rem, 1.15rem + 3.9vw, 5rem);
+        }
+        .person {
+          position: relative;
+          display: block;
+          margin-top: 0 !important;
+          grid-area: 2 / 1 !important;
+        }
+        .person--hemanth {
+          grid-area: 2 / 2 !important;
+        }
+        .person--navaneeth {
+          grid-area: 2 / 3 !important;
+        }
+        .person:not(.person--praveen)::before {
+          content: '';
+          position: absolute;
+          inset: 0 auto 0 calc(var(--column) / -2);
+          width: 1px;
+          background: var(--hair);
+        }
+        .person .person__info {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          margin: 0.5rem 0 0;
+        }
+      }
+      @media (width >= 60rem) {
+        /* A rule between two columns */
+        .about__pressures,
+        .services__grid,
+        .projects__grid,
+        .faq__grid,
+        .contact__grid {
+          column-gap: var(--column);
+        }
+        .about__answers,
+        .projects__details,
+        .services__intro,
+        .services__list,
+        .faq__head,
+        .faq__list,
+        .contact__head,
+        .beams,
+        .contact__direct {
+          position: relative;
+        }
+        .about__answers::before,
+        .projects__details::before {
+          content: '';
+          position: absolute;
+          inset: 0 auto 0 calc(var(--column) / -2);
+          width: 1px;
+          background: var(--hair);
+        }
+        .process__head,
+        .skills__head,
+        .projects__head {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .services__figure {
+          align-content: start;
+        }
+        .services__figure svg {
+          width: 100%;
+          margin-left: 0;
+        }
+        .services__figure .btn {
+          margin-right: 0;
+        }
+        :is(.services__intro, .faq__head, .contact__head) .title {
+          font-size: clamp(2.2rem, 1rem + 2.9vw, 4rem);
+        }
+        .process__steps li {
+          padding-top: 1.25rem;
+        }
+      }
+      @media (width >= 60rem) or ((orientation: landscape) and (height < 32rem)) {
+        .ride {
+          top: 0;
+          background: none;
+        }
+      }
+
+      /* The rules draw themselves, and pictures arrive as they were pasted on the page, a little crooked. Somebody can't
+         leave them like that. The portraits stay as they are. */
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .section::before {
+            animation: draw both linear;
+            animation-timeline: view();
+            animation-range: entry 0% entry 300%;
+          }
+          .frames,
+          .services__figure > svg,
+          .billboard,
+          .crossword,
+          .enquiry__fields {
+            --askew: 1.6deg;
+            animation: straighten both linear;
+            animation-timeline: view();
+            animation-range: entry 0% entry 75%;
+          }
+          .services__figure > svg,
+          .crossword {
+            --askew: -2deg;
+          }
+        }
+      }
+      /* The bar has no need to say what the nameplate says, while that is on the screen */
+      @supports (animation-timeline: scroll()) {
+        @media (height >= 42rem) and (width >= 30rem), (height >= 44rem) {
+          .nav__brand:not(:focus-visible) {
+            animation: appear both linear;
+            animation-timeline: scroll();
+            animation-range: 3rem 9rem;
+          }
+        }
+      }
+
+      /* High contrast (see index.css): black drawings on what may be a black page */
+      @media (forced-colors: active) {
+        body {
+          background-image: none;
+        }
+        body::before {
+          content: none;
+        }
+        .whatsapp-button {
+          border: 2px solid;
+        }
+        .type__stick::before,
+        .type__stick::after,
+        .crooked::before {
+          forced-color-adjust: none;
+          background: CanvasText;
+        }
+        .bridge line,
+        .bridge circle {
+          stroke: CanvasText;
+        }
+        .bridge circle {
+          fill: Canvas;
+        }
+        .crossword svg {
+          forced-color-adjust: none;
+        }
+        :is(.beams, .services__figure svg, .services__list svg) {
+          background: var(--paper);
+        }
+        .type {
+          color: CanvasText;
+        }
+        .hero .cloud {
+          --praveen-points: CanvasText;
+          --hemanth-points: #857558; /* halfway, so it shows on black as well as on white */
+        }
+      }
+    }
+
+    @keyframes straighten {
+      from {
+        rotate: var(--askew);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+      }
+      to {
+        rotate: 0deg;
+      }
+    }
+    @keyframes draw {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+      }
+    }
+
+    /* The front page spins towards you, as in every old film with news in it */
+    [data-style='minimal']::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    [data-style='minimal']::view-transition-new(root) {
+      animation: headline 1s both;
+      mix-blend-mode: normal;
+    }
+    @keyframes headline {
+      from {
+        transform: scale(0.02) rotate(-720deg);
+        animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1);
+      }
+    }
+  }
+}

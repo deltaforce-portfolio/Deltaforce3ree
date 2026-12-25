@@ -1,0 +1,159 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      /* One panel, and at the bottom of it the deep dark that the bridge leads across */
+      .skills {
+        @apply panel;
+        --fill: var(--color-blue);
+        --dots: var(--color-ink);
+        --sink: 0.5rem;
+        --cell: clamp(0.75rem, 0.5rem + 0.9vw, 1.4rem); /* a large picture, so large dots */
+        width: calc(100% - 2 * var(--page));
+        margin: 0 auto var(--between);
+        padding-block: calc(var(--inside) * 0.9) var(--inside);
+        color: var(--color-ink);
+        overflow: clip;
+      }
+      .skills::before,
+      .skills::after {
+        @apply dotted;
+      }
+      /* Daylight, from above */
+      .skills::after {
+        --dots: var(--color-cyan);
+        --sink: 2rem;
+        scale: 1 -1;
+      }
+      .skills > .wrap {
+        width: calc(100% - 2 * var(--inside));
+      }
+      .skills__head {
+        align-items: center;
+      }
+      .skills__head .title {
+        @apply loud;
+        --loud: var(--color-yellow);
+      }
+      .skills__head .lead {
+        @apply caption;
+        --fill: var(--sheet);
+        padding: 0.9rem 1.2rem 1rem;
+      }
+
+      .bridge {
+        width: 100%;
+        margin-top: clamp(1.5rem, 3vw, 2.5rem);
+      }
+      .bridge__bank {
+        stroke: #fff;
+        stroke-width: 5;
+      }
+      /* Every beam has ink along both sides, heavier on the lower one: its own shape, moved across its direction */
+      .bridge line {
+        --across: 0px 6px;
+        --back: 0px -5px;
+        stroke-width: calc((46 + var(--load) * 26) * 1px);
+        filter: drop-shadow(var(--across) 0 var(--color-ink)) drop-shadow(var(--back) 0 var(--color-ink));
+      }
+      .bridge line:nth-of-type(4n + 1) {
+        --across: 5.2px 3px;
+        --back: -4.3px -2.5px;
+      }
+      .bridge line:nth-of-type(4n + 3) {
+        --across: -5.2px 3px;
+        --back: 4.3px -2.5px;
+      }
+      .bridge circle {
+        r: 37px; /* covers the ends of the widest beam */
+        fill: #fff;
+        stroke: var(--color-ink);
+        stroke-width: 11;
+      }
+      .bridge text {
+        font-size: 34px;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+      }
+      .bridge__click path {
+        stroke-width: 9;
+        stroke-linejoin: round;
+      }
+      .bridge:has(input:focus-visible) .bridge__click path:first-child {
+        stroke: #fff;
+      }
+      .bridge__ends {
+        align-items: start;
+        margin-top: clamp(1rem, 3vw, 2.5rem);
+      }
+      .bridge__ends span {
+        @apply caption;
+        --fill: var(--sheet);
+        padding: 0.4rem 0.9rem;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .bridge__ends span:nth-child(2) {
+        --fill: var(--color-yellow);
+        justify-self: center;
+      }
+      .bridge__ends strong {
+        font-weight: 700;
+      }
+
+      .skills__groups {
+        gap: var(--between);
+        margin-top: clamp(1.75rem, 3.5vw, 3rem);
+      }
+      .skills__groups li {
+        @apply caption;
+        --fill: var(--sheet);
+        display: grid;
+        align-content: start;
+        padding: 1rem 1.25rem 1.2rem;
+      }
+      .skills__groups h3 {
+        font-size: clamp(1.8rem, 1.4rem + 1vw, 2.4rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.02em;
+      }
+      .skills__groups p {
+        font-size: 1.125rem;
+        line-height: 1.35;
+      }
+      .skills__groups .skills__names {
+        color: var(--color-ink);
+        font-weight: 700;
+      }
+
+      @media (width < 48rem) {
+        .bridge {
+          margin-top: 2rem;
+        }
+        .bridge text {
+          font-size: 44px;
+        }
+        .bridge line {
+          stroke-width: calc((54 + var(--load) * 24) * 1px);
+        }
+        .bridge__ends span:nth-child(2) {
+          justify-self: stretch;
+          min-height: 4em;
+        }
+        .bridge__ends span:nth-child(3) {
+          justify-self: end;
+        }
+        .bridge__ends span:nth-child(1) {
+          justify-self: start;
+        }
+      }
+      @media (width < 24rem) {
+        .bridge text {
+          font-size: 52px;
+          letter-spacing: 0;
+        }
+      }
+    }
+  }
+}

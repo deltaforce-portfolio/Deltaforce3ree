@@ -15,6 +15,7 @@
   }
   .nav__brand,
   .nav__cta,
+  .nav__player,
   .nav__menu {
     pointer-events: auto;
     display: inline-flex;
@@ -44,6 +45,27 @@
       color: var(--color-ink);
     }
   }
+  .nav__player {
+    gap: 0.55rem;
+    padding: 0.25rem 1rem 0.25rem 0.8rem;
+    font-size: 0.9375rem;
+  }
+  .nav__player svg {
+    width: 1.75rem;
+  }
+  .nav__player circle {
+    fill: #3a3a4a;
+    transition: fill 0.2s, scale 0.2s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .nav__player {
+    @variant hover {
+      circle {
+        scale: 1.25;
+      }
+    }
+  }
   .nav__menu {
     gap: 0.7rem;
     padding: 0.25rem 0.75rem 0.25rem 1.1rem;
@@ -71,6 +93,12 @@
   @media (width < 40rem) {
     .nav__cta {
       display: none;
+    }
+    .nav__player {
+      padding-inline: 0.6rem;
+    }
+    .nav__player-name {
+      @apply sr-only;
     }
   }
   @media (width < 25rem) {

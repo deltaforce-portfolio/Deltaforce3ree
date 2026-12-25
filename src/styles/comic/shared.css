@@ -1,0 +1,86 @@
+/*
+ * The classes that all sections share (src/index.css), as this comic draws them.
+ */
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .tint {
+        display: none;
+      }
+      body {
+        background: var(--sheet);
+      }
+      ::selection {
+        background: var(--color-yellow);
+      }
+
+      /* Every section is a page. The page itself is only paper, what is on it are the panels */
+      .wrap {
+        width: calc(100% - 2 * var(--page));
+      }
+      .section {
+        padding-block: 0 var(--between);
+        background: none;
+        color: var(--color-ink);
+        scroll-margin-top: calc(var(--page) + 4.1rem); /* the panel starts below the menu bar */
+      }
+
+      /* The lettering font has one weight and only capitals */
+      .title {
+        font-size: clamp(2.6rem, 1.3rem + 5.2vw, 6.25rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: 0.02em;
+      }
+      .lead {
+        max-width: 36rem;
+        font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.45rem);
+        font-weight: 400;
+        line-height: 1.4;
+      }
+      .link {
+        font-weight: 700;
+      }
+
+      /* Aimed at, a button jumps up and leaves its shadow behind. Pressed, it goes all the way down into it */
+      .btn {
+        --deep: 0.35rem;
+        min-height: 3.4rem;
+        padding: 0.6rem 1.3rem 0.5rem;
+        border: solid var(--color-ink);
+        border-width: 0.2rem 0.3rem 0.3rem 0.2rem;
+        background: var(--color-red);
+        box-shadow: var(--deep) var(--deep) 0 var(--color-ink);
+        color: var(--color-ink);
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: 0.03em;
+        transition: translate 0.16s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.16s cubic-bezier(0.3, 1.8, 0.5, 1);
+      }
+      .btn--light {
+        background: #fff;
+      }
+      .btn {
+        @variant aimed {
+          --deep: 0.65rem;
+          translate: -0.3rem -0.3rem;
+          box-shadow: var(--deep) var(--deep) 0 var(--color-ink);
+        }
+      }
+      .btn:active {
+        --deep: 0rem;
+        translate: 0.35rem 0.35rem;
+        transition-duration: 0.05s;
+      }
+      .btn:focus-visible {
+        outline: 0.2rem solid var(--color-ink);
+        outline-offset: 0.3rem;
+      }
+      .skip-link {
+        z-index: 100;
+        font-size: 1.125rem;
+      }
+    }
+  }
+}

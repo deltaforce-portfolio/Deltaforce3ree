@@ -1,0 +1,146 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      .nav {
+        font-weight: 700;
+      }
+      :is(.nav__brand, .nav__cta, .nav__player, .nav__menu) {
+        position: relative;
+        background: linear-gradient(#2e3936 50%, var(--color-ink) 0); /* a strip, creased along its middle */
+      }
+      @media (width >= 25rem) {
+        :is(.nav__brand, .nav__cta, .nav__player, .nav__menu) {
+          padding-right: 1.15rem;
+        }
+      }
+      .nav :focus-visible {
+        outline-color: var(--color-yellow);
+      }
+      .nav__brand {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .nav__cta {
+        background: linear-gradient(#26804d 50%, #1d6b3d 0);
+      }
+      .nav__cta {
+        @variant hover {
+          color: #fff;
+        }
+      }
+      .nav__player circle {
+        fill: #5b6864;
+      }
+      .nav__menu polygon {
+        fill: #46524e;
+        stroke: #222b28;
+      }
+      .nav__menu {
+        @variant hover {
+          polygon {
+            fill: var(--color-white);
+          }
+        }
+      }
+
+      /* The nine cells are one strip of paper. It unfolds out of the first cell, every triangle turning over on an edge it
+         shares with the one before. */
+      .menu {
+        background:
+          conic-gradient(from 30deg at 50% 42%, #1d2849 0 60deg, #222e54 60.2deg 120deg, #1a2443 120.2deg 180deg, #1f2b4f 180.2deg 240deg, #243159 240.2deg 300deg, #1b2646 300.2deg);
+      }
+      .menu__close {
+        --other-side: #1d6b3d;
+        padding-right: 1.4rem;
+        background: linear-gradient(var(--color-white) 50%, #e9dfc6 0);
+      }
+      .menu__triangle {
+        perspective: 90rem;
+      }
+      .menu__cell {
+        --axis: 1, 0;
+        transform-style: preserve-3d;
+        transform-origin: 50% 0;
+        animation: cell-unfold 0.3s calc(var(--unfolds) * 0.11s) cubic-bezier(0.45, 0.05, 0.4, 1) backwards;
+      }
+      /* When each cell unfolds. The ones that point down hang from their upper edge. */
+      .menu__cell:nth-child(1) { --unfolds: 0; animation-name: cell-land; }
+      .menu__cell:nth-child(3) { --unfolds: 1; }
+      .menu__cell:is(:nth-child(2), :nth-child(4)) { --unfolds: 2; }
+      .menu__cell:is(:nth-child(6), :nth-child(8)) { --unfolds: 3; }
+      .menu__cell:is(:nth-child(5), :nth-child(7), :nth-child(9)) { --unfolds: 4; }
+      /* These turn on their right edge, and these on their left one */
+      .menu__cell:is(:nth-child(2), :nth-child(5)) {
+        --axis: 0.5, 0.866;
+        transform-origin: 75% 50%;
+      }
+      .menu__cell:is(:nth-child(4), :nth-child(7), :nth-child(9)) {
+        --axis: 0.5, -0.866;
+        transform-origin: 25% 50%;
+      }
+      /* The white back */
+      .menu__cell::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: #f1e9d6;
+        transform: rotateY(180deg);
+        backface-visibility: hidden;
+      }
+      .menu__cell--up::before {
+        clip-path: polygon(50% 2.6%, 97.6% 98.6%, 2.4% 98.6%);
+      }
+      .menu__cell--down::before {
+        clip-path: polygon(2.4% 1.4%, 97.6% 1.4%, 50% 97.4%);
+      }
+      .menu__cell a {
+        font-weight: 750;
+        letter-spacing: -0.01em;
+        backface-visibility: hidden;
+      }
+      .menu__cell:nth-child(4) a {
+        background: var(--uroko), var(--c);
+        color: var(--on-red);
+      }
+      .menu__cell:nth-child(5) a {
+        background: var(--asanoha), var(--c);
+        color: var(--on-green);
+      }
+      .menu__cell:nth-child(7) a {
+        background: var(--seigaiha), var(--c);
+        color: var(--on-blue);
+      }
+      .menu__cell--down a {
+        background: linear-gradient(rgb(28 35 33 / 0.07) 0 0), var(--c); /* these lean away from the light */
+      }
+      .menu__cell:nth-child(n) a {
+        @variant aimed {
+          background: var(--color-white);
+          color: var(--color-ink);
+          text-decoration: underline dashed 2px;
+        }
+      }
+      .menu__cell a[aria-current] {
+        text-decoration: underline dashed 2px;
+      }
+    }
+
+    @keyframes cell-unfold {
+      0% {
+        visibility: hidden; /* not opacity, which would press the two sides of the paper into one */
+        transform: rotate3d(var(--axis), 0, 180deg);
+      }
+      1% {
+        visibility: visible;
+      }
+    }
+    @keyframes cell-land {
+      from {
+        opacity: 0;
+        transform: translateY(-2rem);
+      }
+    }
+  }
+}

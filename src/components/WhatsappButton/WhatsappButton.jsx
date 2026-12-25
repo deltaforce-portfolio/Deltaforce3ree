@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { WhatsappIcon } from '../BrandIcons/BrandIcons.jsx';
 import useCovering from '../../hooks/useCovering.js';
+import { useStyle } from '../../styles/style.js';
 import { GREETING, whatsappUrl } from '../../utils/enquiry.js';
 import { newTabProps } from '../../utils/links.js';
 import './WhatsappButton.css';
@@ -11,7 +12,8 @@ import './WhatsappButton.css';
  */
 export default function WhatsappButton() {
   const ref = useRef(null);
-  const hidden = useCovering(ref, '#contact, .hero__actions > a, .corner a, .bulb');
+  const { style } = useStyle();
+  const hidden = useCovering(ref, '#contact, .hero__actions > a, .corner a, .bulb, .cloud .lamp', style);
 
   return (
     <a

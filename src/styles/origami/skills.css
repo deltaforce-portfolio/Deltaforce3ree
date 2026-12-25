@@ -1,0 +1,78 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* Both upper corners are folded in, like the first fold of the plane above */
+      .skills {
+        --folded: --folded-white;
+        --plain: #fff;
+        --focus: #fff;
+        --in: calc(var(--lap) * 0.8);
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 33 0 0 50Z' fill='%23fff' opacity='.05'/%3E%3Cpath d='M33 0 0 50 66 50Z' fill='%23060d2a' opacity='.07'/%3E%3Cpath d='M33 0 100 0 66 50Z' fill='%23fff' opacity='.025'/%3E%3Cpath d='M100 0 66 50 100 50Z' fill='%23060d2a' opacity='.12'/%3E%3Cpath d='M0 50 66 50 33 100Z' fill='%23fff' opacity='.03'/%3E%3Cpath d='M0 50 33 100 0 100Z' fill='%23060d2a' opacity='.1'/%3E%3Cpath d='M66 50 33 100 100 100Z' fill='%23060d2a' opacity='.05'/%3E%3Cpath d='M66 50 100 50 100 100Z' fill='%23060d2a' opacity='.02'/%3E%3C/svg%3E") var(--facets), #2b488f;
+        @media screen {
+          clip-path: polygon(var(--in) 0, calc(100% - var(--in)) 0, 100% var(--in), 100% 100%, 0 100%, 0 var(--in));
+        }
+      }
+      .skills::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--in);
+        background:
+          linear-gradient(to bottom right, transparent calc(50% - 2px), var(--color-white) 0) 0 0 / var(--in) 100% no-repeat,
+          linear-gradient(to bottom left, transparent calc(50% - 2px), #e6dfcf 0) 100% 0 / var(--in) 100% no-repeat;
+      }
+
+      /* A flat strip of paper carries nothing, a folded one does. The upper half of every strip lies in the light (its
+         marker, from Patterns.jsx); the lower half takes on more colour the harder the strip works. */
+      .bridge line {
+        --color-yellow: #efb93c;
+        --color-pink: #f08f9d;
+        stroke: color-mix(in srgb, var(--work) calc(var(--load) * 100%), #e9e2cf);
+        stroke-width: 58;
+        marker-start: url(#strip-lit);
+      }
+      /* Where pleats meet, paper is twisted into a hexagon */
+      .bridge circle {
+        r: 58px;
+        fill: url(#twist);
+        stroke: none;
+        clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+      }
+      .bridge__bank {
+        fill: #18224a;
+      }
+      .bridge text {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .bridge__click path:first-child {
+        fill: url(#click-fold);
+        stroke: none;
+      }
+      .bridge__click .bridge__cursor {
+        fill: var(--on-red);
+      }
+      .bridge:has(input:focus-visible) .bridge__click path:first-child {
+        stroke: #fff;
+        stroke-width: 7;
+      }
+      .skills__names {
+        color: #ffdb87;
+      }
+      @media (width < 48rem) {
+        .bridge text {
+          font-size: 36px;
+          letter-spacing: -0.03em;
+        }
+      }
+      @media (width < 24rem) {
+        .bridge text {
+          font-size: 39px;
+          letter-spacing: -0.05em;
+        }
+      }
+    }
+  }
+}

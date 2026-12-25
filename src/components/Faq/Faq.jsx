@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { faqs } from '../../data/content.js';
+import { scenes } from '../../styles/scenes.js';
+import { useStyle } from '../../styles/style.js';
 import { animate } from '../../utils/motion.js';
 import { pinch } from './flexagon.js';
 import './Faq.css';
@@ -20,6 +22,8 @@ export default function Faq() {
   const paper = useRef(null);
   const face = useRef(null); // the side that is up now; becomes `open` halfway through the turn
   const viaPaper = useRef(false);
+  const { style, words } = useStyle();
+  const { Questions } = scenes[style];
 
   useEffect(() => {
     if (open === face.current) return undefined;
@@ -69,9 +73,9 @@ export default function Faq() {
       <div className="wrap faq__grid">
         <div className="faq__head">
           <h2 id="faq-title" className="title">
-            Six questions, folded into one.
+            {words.faq.title}
           </h2>
-          <p className="lead">Pick a side and the paper turns inside out with the answer.</p>
+          <p className="lead">{words.faq.lead}</p>
         </div>
 
         <svg ref={paper} viewBox="-102 -89 204 178" className="paper" data-face="" aria-hidden="true">
@@ -87,6 +91,8 @@ export default function Faq() {
             ))}
           </g>
         </svg>
+
+        {Questions && <Questions open={open} onAsk={(i) => ask(i, true)} />}
 
         <ul className="faq__list">
           {faqs.map(({ question, answer: text }, i) => (

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import BinaryPortrait from '../BinaryPortrait/BinaryPortrait.jsx';
 import memberArt from '../../data/memberArt.json';
-import { team } from '../../data/content.js';
+import { players, team } from '../../data/content.js';
 import useSeen from '../../hooks/useSeen.js';
+import { useStyle } from '../../styles/style.js';
 import { isRealUrl, newTabProps } from '../../utils/links.js';
 import { prefersReducedMotion } from '../../utils/motion.js';
 import { otherCrossing } from './circles.js';
@@ -56,7 +57,8 @@ function Portrait({ person: { name, image, imageAlt, photo, photoAlt } }) {
   );
 }
 
-function Person({ person, on, onToggle }) {
+function Person({ person, picked, on, onToggle }) {
+  const { words } = useStyle();
   const { id, name, role, intro, skills, facts = [], socials } = person;
   const links = [
     ['portfolio', 'Portfolio'],
@@ -67,6 +69,7 @@ function Person({ person, on, onToggle }) {
   return (
     <article className={`person person--${id}`} aria-labelledby={`${id}-name`}>
       <div className="person__card">
+        {picked && <p className="person__picked">Your player</p>}
         {/* The middle of this person's circle */}
         <i className="person__centre" aria-hidden="true" />
         <Portrait person={person} />
@@ -76,10 +79,12 @@ function Person({ person, on, onToggle }) {
             type="button"
             className="bulb"
             aria-pressed={on}
-            title={on ? 'Switch off' : 'Switch back on'}
+            title={on ? words.hero.away : words.hero.back(name)}
             onClick={() => onToggle(id)}
           >
-            <span className="sr-only">{name}&apos;s lamp</span>
+            <span className="sr-only">
+              {name}&apos;s {words.hero.part}
+            </span>
           </button>
         </div>
       </div>
@@ -123,6 +128,7 @@ function Person({ person, on, onToggle }) {
 }
 
 export default function Team({ off, onToggle }) {
+  const { style, words } = useStyle();
   const section = useRef(null);
   const stage = useRef(null);
   const head = useRef(null);
@@ -146,6 +152,7 @@ export default function Team({ off, onToggle }) {
     const texts = [...el.querySelectorAll('.team__head, .person__info > *')];
     const css = getComputedStyle(el);
     const colors = COLORS.map((name) => css.getPropertyValue(`--color-${name}`));
+    const light = Number(css.getPropertyValue('--circle-light'));
     const still = prefersReducedMotion();
     const touch = window.matchMedia('(hover: none)').matches;
 
@@ -180,7 +187,7 @@ export default function Team({ off, onToggle }) {
         if (!reach[i]) return;
         ctx.beginPath();
         ctx.arc(centre.x, centre.y, distance * (1 - (1 - reach[i]) ** 3), 0, 2 * Math.PI);
-        ctx.globalAlpha = 0.14; // dim light inside the circle, so white text stays easy to read
+        ctx.globalAlpha = light;
         ctx.fillStyle = colors[i];
         ctx.fill();
         ctx.globalAlpha = 1;
@@ -302,7 +309,7 @@ export default function Team({ off, onToggle }) {
       el.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [style]); // every style has its own colours
 
   const missing = team.find((m) => m.id === off);
   const [red, green, blue] = team.map(({ id }) => (
@@ -334,14 +341,20 @@ export default function Team({ off, onToggle }) {
             </p>
             {/* Both messages share one spot, so switching a lamp never moves the page */}
             <p className="team__lamps" data-off={off}>
-              <span>Switch off one of our lamps and two spots fit. It takes three to be sure.</span>
+              <span>{words.team}</span>
               <span>Without {missing?.name ?? team[0].name}, two spots fit. It takes three to be sure.</span>
             </p>
           </div>
         </div>
 
         {team.map((person) => (
-          <Person key={person.id} person={person} on={off !== person.id} onToggle={onToggle} />
+          <Person
+            key={person.id}
+            person={person}
+            picked={players.some(({ id, style: own }) => id === person.id && own === style)}
+            on={off !== person.id}
+            onToggle={onToggle}
+          />
         ))}
       </div>
     </section>

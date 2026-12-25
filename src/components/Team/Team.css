@@ -2,6 +2,7 @@
 
 @layer components {
   .team {
+    --circle-light: 0.14; /* dim light inside the circles, so white text stays easy to read. Used by Team.jsx */
     overflow: clip;
     background: var(--color-ink);
     color: #fff;
@@ -134,6 +135,16 @@
     padding: 1rem;
     background: var(--c);
     color: var(--on);
+  }
+  /* A tab on top of the card of whoever the visitor plays as */
+  .person__picked {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    padding: 0.4rem 1rem 0.1rem;
+    background: var(--c);
+    font-size: 0.9375rem;
+    font-weight: 700;
   }
   .person__centre {
     position: absolute;

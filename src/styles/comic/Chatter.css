@@ -1,0 +1,99 @@
+@reference "./comic.css";
+
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      /* Only a reserved place. It holds the next comment, invisible, and so it is as tall as the bubble will be */
+      .chatter {
+        position: fixed;
+        left: calc(var(--page) + 0.75rem);
+        bottom: calc(var(--page) + 0.5rem + var(--home-bar));
+        z-index: 45;
+        width: min(22rem, 100vw - 5.75rem);
+        padding: 1.35rem 0 1.9rem; /* for "Shh!" and the tail */
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.3;
+        pointer-events: none;
+      }
+      .chatter::before {
+        content: attr(data-next);
+        display: block;
+        border: solid transparent;
+        border-width: 0.2rem 0.35rem 0.4rem 0.2rem;
+        visibility: hidden;
+      }
+      .chatter::before,
+      .chatter__bubble {
+        padding: 1rem 1.4rem 1.1rem;
+      }
+      .chatter__bubble {
+        @apply bubble;
+        --fill: #fff;
+        --tail: 1.4rem;
+        position: absolute;
+        bottom: 1.9rem;
+        width: 100%;
+        pointer-events: auto;
+        transform-origin: 1.5rem calc(100% + 2rem);
+        animation: chatter-pop 0.36s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+      }
+      .chatter__bubble::before,
+      .chatter__bubble::after {
+        width: 2.3rem;
+        height: 2rem;
+      }
+      .chatter__bubble[data-leaving] {
+        animation: chatter-leave 0.18s ease-in forwards;
+      }
+      .chatter button {
+        @apply caption;
+        --fill: var(--color-ink);
+        position: absolute;
+        top: -1.35rem;
+        right: -0.6rem;
+        min-height: 2.25rem;
+        padding: 0.2rem 0.8rem 0;
+        color: #fff;
+        font: 400 1.25rem / 1 var(--font-display);
+        letter-spacing: 0.04em;
+        rotate: 4deg;
+        transition: scale 0.16s cubic-bezier(0.3, 1.9, 0.5, 1);
+      }
+      .chatter button::after {
+        content: '';
+        position: absolute;
+        inset: -0.6rem; /* easier to hit with a finger */
+      }
+      .chatter button {
+        @variant aimed {
+          background: var(--color-red);
+          color: var(--color-ink);
+          scale: 1.12;
+        }
+      }
+      .chatter button:focus-visible {
+        outline-color: var(--color-ink);
+        box-shadow: 0 0 0 3px #fff;
+      }
+    }
+
+    @keyframes chatter-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.1) rotate(-12deg);
+      }
+    }
+    @keyframes chatter-leave {
+      to {
+        opacity: 0;
+        transform: scale(0.4) rotate(-6deg);
+      }
+    }
+    @media print {
+      .chatter {
+        display: none;
+      }
+    }
+  }
+}

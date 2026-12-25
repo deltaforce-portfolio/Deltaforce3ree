@@ -8,6 +8,9 @@
  */
 @import 'tailwindcss';
 
+/* What a style changes (src/styles/) wins from everything else, however specific */
+@layer styles;
+
 /* Phones held sideways: wide but very short */
 @custom-variant short (@media (orientation: landscape) and (height < 32rem));
 
@@ -187,6 +190,12 @@
     }
   }
 
+  /* The pre-rendered page is in the common style. Whoever has picked another one doesn't get to see the parts of it
+     that React is about to replace. */
+  [data-style]:not([data-style='common']) .common-only {
+    visibility: hidden;
+  }
+
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-3 font-semibold text-white transition focus:translate-y-0;
   }
@@ -200,12 +209,15 @@
   }
   .btn,
   .nav__menu,
+  .nav__player,
+  .player__pick,
   input,
   select,
   textarea {
     border: 2px solid;
   }
   select {
+    background-image: none; /* it gets the browser's own arrow back */
     appearance: auto;
   }
   [aria-pressed='true'],
@@ -213,6 +225,18 @@
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+  [aria-pressed='true']:focus-visible {
+    outline-color: CanvasText;
+  }
+  .menu__cell a:focus-visible {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .player__number {
+    position: relative;
+    z-index: 1; /* not behind the box that this mode puts behind the name */
   }
   .frames,
   .ride,
@@ -232,7 +256,7 @@
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important; /* not 0.01ms: then sizes measured right after a change are still the old ones */
     transition-delay: 0s !important;
   }
 }

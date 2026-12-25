@@ -1,0 +1,86 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      .ride svg {
+        width: max(100%, 48rem);
+      }
+      .plane {
+        pointer-events: none;
+      }
+      .plane__shadow {
+        fill: #0f3a38;
+        opacity: 0.14;
+      }
+      .plane__trail {
+        fill: none;
+        stroke: var(--color-ink);
+        stroke-width: 2.2;
+        stroke-dasharray: 9 8;
+      }
+      /* Blank on the side that lies up at first, vermilion on the other */
+      .facet--plane {
+        --paper-dim: #a8966b;
+        --paper-lit: #fffef9;
+      }
+      .facet--plane[data-back] {
+        --paper-dim: #7d2314;
+        --paper-lit: #e65a40;
+      }
+      .facet--plane > polygon {
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+      }
+      /* Dashed until it is folded (see show() in Plane.jsx), and then a thin line where the paper's colour has broken */
+      .crease {
+        --done: 0;
+        fill: none;
+        stroke: color-mix(in srgb, #fff calc(var(--done) * 100%), #3f6663);
+        stroke-width: 1.25;
+        stroke-dasharray: 5px calc(4px * (1 - var(--done)));
+        opacity: 0.6;
+        vector-effect: non-scaling-stroke;
+      }
+      .crease--1 { --done: var(--crease-1, 0); }
+      .crease--2 { --done: var(--crease-2, 0); }
+      .crease--3 { --done: var(--crease-3, 0); }
+      .crease--4 { --done: var(--crease-4, 0); }
+      .facet[data-back] > .crease {
+        opacity: calc(var(--done) * 0.6);
+      }
+
+      .printed__edge {
+        fill: none;
+        stroke: #6fa39d;
+        stroke-width: 2.4;
+        stroke-linejoin: round;
+      }
+      .printed__front,
+      .printed__back {
+        --tone: #cbe6e1;
+        fill: var(--tone);
+        stroke: var(--tone);
+        stroke-width: 0.6;
+      }
+      .printed__back {
+        --tone: #a2cdc6;
+      }
+      .printed .crease {
+        stroke: #6fa39d;
+        opacity: 1;
+      }
+      .printed__flight {
+        fill: none;
+        stroke: #6fa39d;
+        stroke-width: 2.2;
+        stroke-dasharray: 9 8;
+      }
+      @media (width < 60rem) {
+        .printed {
+          display: none; /* one after the other, in one place */
+        }
+      }
+    }
+  }
+}

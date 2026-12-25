@@ -1,0 +1,668 @@
+@reference "../../index.css";
+
+/* How far the corner of Hemanth's sheet is folded over. Registered, so that it can move smoothly */
+@property --fold {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@layer components {
+  .select {
+    /* The same screen in every style, so it sets back what the styles change */
+    --color-ink: #0c0c16;
+    --color-red: #f04024;
+    --color-green: #32ac60;
+    --color-blue: #3a3cbe;
+    --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Anybody', 'Onest', ui-sans-serif, sans-serif;
+    --edge: clamp(0.9rem, 2.6svh, 2.25rem);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: calc(var(--edge) + var(--status-bar)) 0 calc(var(--edge) + var(--home-bar));
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-sans);
+    overflow: hidden auto;
+  }
+  .select:focus-visible {
+    outline: none; /* it is the whole screen */
+  }
+  .select[open] {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--edge);
+  }
+  /* Pre-rendered and still open, but this visitor has picked before; or nothing would ever close it */
+  [data-style] .select:not(:modal) {
+    display: none;
+  }
+  @media (scripting: none) {
+    .select[open] {
+      display: none;
+    }
+  }
+  @media (scripting: enabled) {
+    html:is(:has(.select:modal), :not([data-style]):has(.select[open])) {
+      overflow: hidden;
+    }
+  }
+
+  .select__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding-inline: var(--gutter);
+  }
+  .select__head h2 {
+    flex: none;
+    font-size: clamp(1.75rem, min(0.6rem + 3vw, 8svh), 4rem);
+    line-height: 1;
+  }
+  .select__head p {
+    max-width: 30rem;
+    line-height: 1.45;
+  }
+
+  /* Three slanted panels, as in the games this screen comes from. The one you point at gets more room */
+  .select__players {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* written out: browsers only animate between plain values */
+    transition: grid-template-columns 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  @media (hover: hover) and (orientation: landscape) and (width >= 70rem) {
+    .select__players:has(.player:nth-child(1):is(:hover, :focus-within)) {
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+    .select__players:has(.player:nth-child(2):is(:hover, :focus-within)) {
+      grid-template-columns: 1fr 1.2fr 1fr;
+    }
+    .select__players:has(.player:nth-child(3):is(:hover, :focus-within)) {
+      grid-template-columns: 1fr 1fr 1.2fr;
+    }
+  }
+  .player {
+    --slant: clamp(1.5rem, 3.4vw, 4rem);
+    /* How far its two slanted sides lean. The outer ones, at the edges of the screen, are straight */
+    --start: var(--slant);
+    --end: var(--slant);
+    position: relative;
+    display: grid;
+    min-width: 0;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(0.75rem, 2.2svh, 1.5rem);
+    margin-left: calc(0.5rem - var(--slant));
+    padding: clamp(0.75rem, 2.4svh, 2rem) calc(var(--slant) + 0.75rem);
+    clip-path: polygon(var(--start) 0, 100% 0, calc(100% - var(--end)) 100%, 0 100%);
+    cursor: pointer;
+    animation: player-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  }
+  @keyframes player-in {
+    from {
+      transform: var(--from);
+    }
+  }
+  .player:nth-child(odd) {
+    --from: translateY(-100vh);
+  }
+  .player:nth-child(even) {
+    --from: translateY(100vh);
+  }
+  .player:first-child {
+    --start: 0rem;
+    margin-left: 0;
+  }
+  .player:last-child {
+    --end: 0rem;
+  }
+  .player__portrait {
+    height: clamp(7rem, min(36svh, 100svh - 30.5rem), 26rem); /* what the words leave free */
+    aspect-ratio: 4 / 5;
+  }
+  .player__sheet {
+    display: grid;
+    width: 100%;
+    max-width: 21rem;
+    gap: clamp(0.4rem, 1.2svh, 0.8rem);
+  }
+  .player__number {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .player__name {
+    margin-top: -0.35rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .player__sheet dl {
+    display: grid;
+    gap: 0.15rem 1rem;
+    line-height: 1.35;
+  }
+  .player__sheet dl > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .player__sheet dd {
+    font-weight: 700;
+  }
+  .player__pick {
+    min-height: 2.75rem;
+    justify-self: start;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Player 1 stands on a sheet of paper that has been folded before. White side up, a green corner turned over */
+  .player--origami {
+    --fold: clamp(4rem, 8vw, 8rem);
+    --fold-open: clamp(5.5rem, 11vw, 11rem);
+    clip-path: polygon(var(--fold) 0, 100% 0, calc(100% - var(--end)) 100%, 0 100%, 0 var(--fold));
+    background: #f6f1e3
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60' preserveAspectRatio='none'%3E%3Cg fill='%23a8925a'%3E%3Cpath d='M0 0 20 20 0 40Z' opacity='.1'/%3E%3Cpath d='M0 0H40L20 20Z' opacity='.03'/%3E%3Cpath d='M40 0V40L20 20Z' opacity='.16'/%3E%3Cpath d='M0 40 20 20 40 40Z' opacity='.06'/%3E%3Cpath d='M0 40H20L0 60Z' opacity='.17'/%3E%3Cpath d='M20 40V60H0Z' opacity='.05'/%3E%3Cpath d='M20 40 40 60H20Z' opacity='.12'/%3E%3Cpath d='M20 40H40V60Z' opacity='.02'/%3E%3C/g%3E%3C/svg%3E")
+      center / 100% 100%;
+    color: #1c2321;
+    transition: --fold 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .player--origami::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--fold);
+    height: var(--fold);
+    background: linear-gradient(135deg, #1d6b3d 50%, #3fae6c 50.5%, #2f9457 72%, #237747);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  .player--origami::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    width: var(--fold);
+    height: var(--fold);
+    box-shadow: 0.1rem 0.2rem 1.2rem rgb(60 40 0 / 0.5);
+  }
+  .player--origami:has(:focus-visible) {
+    --fold: var(--fold-open);
+  }
+  .player--origami {
+    @variant hover {
+      --fold: var(--fold-open);
+    }
+  }
+  .player--origami .player__name {
+    font: 800 clamp(2.4rem, 1.2rem + 2.6vw, 4rem) / 1 'Foldit', var(--font-display);
+    font-palette: --folded-green;
+    color: #1d6b3d;
+    letter-spacing: 0;
+  }
+  .player--origami .player__pick {
+    padding: 0.6rem 2.6rem 0.6rem 1.1rem;
+    background: linear-gradient(135deg, #1d6b3d calc(100% - 1.95rem), transparent 0);
+    color: #fff;
+  }
+
+  /* Player 2 is in the paper. The rule under his name was set a little crooked, until somebody looks. */
+  .player--minimal {
+    background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 40%, rgb(110 72 20 / 0.17)), #efe6d1;
+    color: #1c1814;
+    font-family: 'Old Standard TT', 'Times New Roman', serif;
+  }
+  .player--minimal .player__name {
+    position: relative;
+    padding-bottom: 0.16em;
+    font: 400 clamp(2.9rem, 1.4rem + 3.3vw, 5rem) / 1 'Manufacturing Consent', 'Old Standard TT', serif;
+  }
+  .player--minimal .player__name::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: currentColor;
+    rotate: -1.2deg;
+    transition: rotate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .player--minimal:has(:focus-visible) .player__name::after {
+    rotate: 0deg;
+  }
+  .player--minimal {
+    @variant hover {
+      .player__name::after {
+        rotate: 0deg;
+      }
+    }
+  }
+  .player--minimal .player__number {
+    font-size: 1.0625rem;
+    font-weight: 400;
+  }
+  .player--minimal dl {
+    font-size: 1.0625rem;
+  }
+  .player--minimal dt {
+    font-style: italic;
+  }
+  .player--minimal .player__pick {
+    margin: 3px;
+    padding: 0.5rem 1.25rem;
+    outline: 1px solid #1c1814;
+    outline-offset: 2px;
+    background: #1c1814;
+    color: #efe6d1;
+  }
+  .player--minimal .player__pick:focus-visible {
+    outline-width: 3px;
+  }
+
+  /* Player 3 is already talking */
+  .player--comic {
+    background:
+      radial-gradient(circle, #2b59ff 34%, transparent 36%) 0 0 / 14px 14px,
+      radial-gradient(circle, #2b59ff 34%, transparent 36%) 7px 7px / 14px 14px,
+      #35c8ff;
+    color: #111;
+    font-family: 'Comic Neue', var(--font-sans);
+    font-size: 1.0625rem;
+  }
+  .player--comic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(200deg, #35c8ff 35%, transparent);
+  }
+  .player--comic .player__portrait {
+    position: relative;
+    border: 5px solid #111;
+    box-shadow: 8px 8px 0 #111;
+  }
+  .player--comic .player__portrait::before {
+    content: 'Pick me!';
+    position: absolute;
+    left: calc(100% - 1.4rem);
+    top: -0.8rem;
+    z-index: 1;
+    padding: 0.5rem 0.9rem;
+    border: 4px solid #111;
+    border-radius: 1.4rem 1.4rem 1.4rem 0;
+    background: #fff;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    transform-origin: 0 100%;
+    transition: scale 0.25s cubic-bezier(0.3, 2.4, 0.5, 1), rotate 0.25s cubic-bezier(0.3, 2.4, 0.5, 1);
+  }
+  .player--comic:has(:focus-visible) .player__portrait::before {
+    rotate: -6deg;
+    scale: 1.2;
+  }
+  .player--comic {
+    @variant hover {
+      .player__portrait::before {
+        rotate: -6deg;
+        scale: 1.2;
+      }
+    }
+  }
+  .player--comic .player__number {
+    justify-self: start;
+    padding: 0.2rem 0.6rem;
+    border: 3px solid #111;
+    background: #ffe14a;
+    font-weight: 700;
+  }
+  .player--comic .player__name {
+    font: 400 clamp(2.9rem, 1.4rem + 3.1vw, 4.9rem) / 0.95 'Bangers', var(--font-display);
+    color: #ffe14a;
+    letter-spacing: 0.03em;
+    -webkit-text-stroke: 0.14em #111;
+    paint-order: stroke fill;
+    rotate: -2deg;
+  }
+  .player--comic dl {
+    padding: 0.7rem 0.9rem;
+    border: 4px solid #111;
+    border-radius: 1.1rem;
+    background: #fff;
+  }
+  .player--comic .player__pick {
+    padding: 0.5rem 1.2rem;
+    border: 4px solid #111;
+    background: #ff3b2f;
+    box-shadow: 5px 5px 0 #111;
+    font: 400 1.35rem / 1.1 'Bangers', var(--font-display);
+    letter-spacing: 0.04em;
+  }
+
+  .player__pick:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 3px;
+  }
+
+  /* Red, green and blue lamps: pushed together they make white */
+  .select__all {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-inline: var(--gutter);
+    line-height: 1.3;
+    text-align: left;
+  }
+  .select__all b {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  .select__lights {
+    position: relative;
+    flex: none;
+    width: 3.4rem;
+    height: 2.6rem;
+    isolation: isolate;
+  }
+  .select__lights i {
+    --turn: 0deg;
+    --apart: 0.62rem;
+    position: absolute;
+    left: calc(50% - 0.85rem);
+    top: calc(50% - 0.75rem);
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--color-red);
+    mix-blend-mode: screen;
+    mix-blend-mode: plus-lighter;
+    transform: rotate(var(--turn)) translateY(calc(var(--apart) * -1));
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .select__lights i:nth-child(2) {
+    --turn: 240deg;
+    background: var(--color-green);
+  }
+  .select__lights i:nth-child(3) {
+    --turn: 120deg;
+    background: var(--color-blue);
+  }
+  .select__all {
+    @variant aimed {
+      .select__lights i {
+        --apart: 0rem;
+      }
+    }
+  }
+
+  @media (width < 70rem) {
+    .player__portrait {
+      height: clamp(7rem, min(31.5svh, 100svh - 31.5rem), 26rem); /* here some facts take two lines */
+    }
+  }
+
+  /* ── Upright and small screens: three rows, portrait on the left, slanted the other way ── */
+  @media (orientation: portrait), (width < 34rem) {
+    .select {
+      --edge: clamp(0.7rem, 1.7svh, 2rem);
+    }
+    .select__head {
+      display: grid;
+      gap: 0.6rem;
+    }
+    .select__head h2 {
+      font-size: clamp(1.25rem, 7.2vw, 4rem);
+    }
+    .select__head p {
+      max-width: 38rem;
+      font-size: clamp(0.875rem, 3.6vw, 1.125rem);
+      line-height: 1.35;
+    }
+    .select__players {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .player,
+    .player:first-child {
+      --slant: clamp(0.9rem, 4.5vw, 2.75rem);
+      grid-template: 'portrait number pick' auto 'portrait name pick' auto 'portrait facts facts' auto / auto minmax(0, 1fr) auto;
+      justify-items: start;
+      gap: 0.3rem clamp(0.75rem, 3.6vw, 2.25rem);
+      margin: calc(0.5rem - var(--start)) 0 0;
+      padding: calc(var(--start) * 0.55 + 0.6rem) var(--gutter) calc(var(--end) * 0.55 + 0.6rem);
+      clip-path: polygon(0 var(--start), 100% 0, 100% calc(100% - var(--end)), 0 100%);
+    }
+    .player:first-child {
+      margin-top: 0;
+    }
+    .player--origami:first-child {
+      --fold: clamp(2.1rem, 8.5vw, 5rem);
+      --fold-open: clamp(2.75rem, 11vw, 6.5rem);
+      clip-path: polygon(var(--fold) 0, 100% 0, 100% calc(100% - var(--end)), 0 100%, 0 var(--fold));
+    }
+    .player:nth-child(odd) {
+      --from: translateX(-100vw);
+    }
+    .player:nth-child(even) {
+      --from: translateX(100vw);
+    }
+    .player__sheet {
+      display: contents;
+    }
+    .player__portrait {
+      width: min(26vw, 15svh);
+      height: auto;
+      grid-area: portrait;
+      align-self: center;
+    }
+    .player__number {
+      grid-area: number;
+      align-self: end;
+      font-size: clamp(0.8125rem, 3.4vw, 1.0625rem);
+    }
+    .player .player__name {
+      grid-area: name;
+      margin: 0;
+      font-size: clamp(1.7rem, 8.4vw, 4.25rem);
+    }
+    .player__sheet dl {
+      grid-area: facts;
+      gap: 0.1rem;
+      font-size: clamp(0.8125rem, 3.5vw, 1.125rem);
+      line-height: 1.3;
+    }
+    .player__sheet dl > div {
+      grid-template-columns: 6.7em minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .player__pick {
+      grid-area: pick;
+      align-self: center;
+    }
+    .player--origami .player__name {
+      font-size: clamp(1.2rem, 8.6vw - 0.45rem, 3.6rem);
+    }
+    .player--minimal .player__name {
+      font-size: clamp(2rem, 9.6vw, 4.75rem);
+    }
+    .player--comic .player__number {
+      padding-block: 0.05rem;
+    }
+    .player--comic .player__sheet dl {
+      padding: 0.4rem 0.7rem;
+      border-width: 3px;
+    }
+    .player--comic .player__portrait::before {
+      left: -0.8rem;
+      top: -0.9rem;
+      padding: 0.3rem 0.6rem;
+      border-width: 3px;
+      border-radius: 1rem 1rem 0 1rem;
+      font-size: clamp(0.8125rem, 3.2vw, 1rem);
+    }
+  }
+  /* Only "Play" next to the name; the rest is still there for screen readers */
+  @media (width < 34rem), (orientation: portrait) and (width < 48rem) {
+    .player__as {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .player--origami .player__pick {
+      padding: 0.6rem 1rem 0.6rem 0.8rem;
+      background: linear-gradient(135deg, #1d6b3d calc(100% - 0.8rem), transparent 0);
+    }
+    .player--minimal .player__pick {
+      padding-inline: 0.9rem;
+    }
+    .player--comic .player__pick {
+      padding-inline: 0.9rem;
+      border-width: 3px;
+      box-shadow: 3px 3px 0 #111;
+      font-size: 1.2rem;
+    }
+  }
+  /* The narrowest phones: each fact is one running line, and the name gets a row of its own */
+  @media (width < 22rem) {
+    .player__sheet dl > div {
+      display: block;
+    }
+    .player__sheet :is(dt, dd) {
+      display: inline;
+    }
+    .player__sheet dt::after {
+      content: ': ';
+    }
+  }
+  @media (width < 19rem) {
+    .player,
+    .player:first-child {
+      grid-template-areas: 'portrait number pick' 'portrait name name' 'portrait facts facts';
+    }
+    .player__number {
+      align-self: center;
+    }
+  }
+  /* Very large letters, set in the browser */
+  @media (width < 15rem) {
+    .player,
+    .player:first-child {
+      grid-template-areas: 'portrait number number' 'portrait name name' 'facts facts facts' 'pick pick pick';
+    }
+  }
+
+  /* ── Phones held sideways: three low columns ── */
+  @media (orientation: landscape) and (height < 35rem) and (width >= 34rem) {
+    .select {
+      --edge: clamp(0.6rem, 2.4svh, 1.25rem);
+    }
+    .select__head {
+      gap: 1.5rem;
+    }
+    .select__head h2 {
+      font-size: clamp(1.2rem, 3vw, 2.25rem);
+    }
+    .select__head p {
+      font-size: clamp(0.8125rem, 1.7vw, 1rem);
+      line-height: 1.3;
+    }
+    .player {
+      --slant: clamp(1rem, 3vw, 2.25rem);
+      grid-template: 'portrait number' auto 'portrait name' auto 'facts facts' auto 'pick pick' auto / auto minmax(0, 1fr);
+      justify-items: start;
+      gap: 0.35rem 0.75rem;
+      padding: 0.6rem calc(var(--end) + 0.75rem) 0.6rem calc(var(--start) + 0.75rem);
+    }
+    .player:first-child {
+      padding-left: var(--gutter);
+    }
+    .player:last-child {
+      padding-right: var(--gutter);
+    }
+    .player--origami {
+      --fold: clamp(1.75rem, 4.5vw, 3rem);
+      --fold-open: clamp(2.25rem, 6vw, 4rem);
+    }
+    .player__sheet {
+      display: contents;
+    }
+    .player__portrait {
+      width: clamp(3rem, min(17svh, 8.6vw), 6rem);
+      height: auto;
+      grid-area: portrait;
+    }
+    .player__number {
+      grid-area: number;
+      align-self: end;
+      font-size: 0.8125rem;
+    }
+    .player .player__name {
+      grid-area: name;
+      margin: 0;
+      font-size: clamp(1.2rem, 3.4vw, 2.5rem);
+    }
+    .player--origami .player__name {
+      font-size: clamp(0.9rem, 3.1vw - 0.15rem, 2.1rem);
+    }
+    .player--minimal .player__name {
+      font-size: clamp(1.4rem, 4vw, 2.9rem);
+    }
+    .player__sheet dl {
+      grid-area: facts;
+      gap: 0.05rem;
+      font-size: clamp(0.8125rem, 1.75vw, 1rem);
+      line-height: 1.3;
+    }
+    .player__sheet dl > div {
+      display: block;
+    }
+    .player__sheet :is(dt, dd) {
+      display: inline;
+    }
+    .player__sheet dt::after {
+      content: ': ';
+    }
+    .player__pick {
+      grid-area: pick;
+      min-height: 2.5rem;
+    }
+    .player--origami .player__pick {
+      padding: 0.5rem 1.9rem 0.5rem 0.9rem;
+      background: linear-gradient(135deg, #1d6b3d calc(100% - 1.35rem), transparent 0);
+    }
+    .player--comic .player__number {
+      padding-block: 0;
+      border-width: 2px;
+    }
+    .player--comic .player__sheet dl {
+      padding: 0.25rem 0.6rem;
+      border-width: 3px;
+      border-radius: 0.8rem;
+    }
+    .player--comic .player__portrait {
+      border-width: 3px;
+      box-shadow: 4px 4px 0 #111;
+    }
+    .player--comic .player__portrait::before {
+      display: none;
+    }
+    .player--comic .player__pick {
+      padding: 0.2rem 0.9rem;
+      border-width: 3px;
+      box-shadow: 3px 3px 0 #111;
+      font-size: 1.15rem;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { pressures } from '../../data/content.js';
 import useSeen from '../../hooks/useSeen.js';
+import { useStyle } from '../../styles/style.js';
 import { animate, spring } from '../../utils/motion.js';
 import './About.css';
 
@@ -25,6 +26,7 @@ const joints = (points) => points.map(([x, y]) => <circle key={`${x} ${y}`} cx={
 function Frames({ word }) {
   const svg = useRef(null);
   const seen = useSeen(svg);
+  const { style } = useStyle();
 
   useEffect(() => {
     const find = (name) => svg.current.querySelector(`.frames__${name}`);
@@ -85,7 +87,14 @@ function Frames({ word }) {
         <path d={`M${TIP} ${TOP} ${TIP + HALF} ${GROUND}H${TIP - HALF}Z`} />
         {joints([[TIP, TOP], [TIP - HALF, GROUND], [TIP + HALF, GROUND]])}
       </g>
-      <text className="frames__word" x={TIP - GAP} y={TOP + 14} textAnchor="end" lengthAdjust="spacingAndGlyphs">
+      <text
+        className="frames__word"
+        x={TIP - GAP}
+        y={TOP + 14}
+        textAnchor="end"
+        // The minimal style never bends a letter: there they only move apart
+        lengthAdjust={style === 'minimal' ? 'spacing' : 'spacingAndGlyphs'}
+      >
         {word}
       </text>
     </svg>

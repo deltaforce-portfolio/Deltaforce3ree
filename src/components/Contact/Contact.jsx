@@ -3,11 +3,13 @@ import { Check, Copy } from 'lucide-react';
 import EnquiryForm from '../EnquiryForm/EnquiryForm.jsx';
 import { SocialLinks, WhatsappIcon } from '../BrandIcons/BrandIcons.jsx';
 import { site, teamSocials } from '../../data/content.js';
+import { useStyle } from '../../styles/style.js';
 import { GREETING, whatsappUrl } from '../../utils/enquiry.js';
 import { newTabProps } from '../../utils/links.js';
 import './Contact.css';
 
 export default function Contact() {
+  const { words } = useStyle();
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState(''); // announced to screen readers
   const address = useRef(null);
@@ -39,9 +41,9 @@ export default function Contact() {
       <div className="wrap contact__grid">
         <div className="contact__head">
           <h2 id="contact-title" className="title">
-            Point all three lights at your idea.
+            {words.contact.title}
           </h2>
-          <p className="lead">Tell us what you have in mind. The more you fill in, the sharper your message gets.</p>
+          <p className="lead">{words.contact.lead}</p>
         </div>
 
         <EnquiryForm />

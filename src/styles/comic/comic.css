@@ -1,0 +1,19 @@
+/*
+ * Navaneeth's style: a comic book, printed in three inks, that can't stop talking. The pictures the style draws
+ * itself have their stylesheet next to them (Print.css, Strip.css …).
+ */
+@import './ink.css';
+@import './shared.css';
+@import './arrive.css';
+@import './pages/nav.css';
+@import './pages/hero.css';
+@import './pages/about.css';
+@import './pages/services.css';
+@import './pages/team.css';
+@import './pages/projects.css';
+@import './pages/process.css';
+@import './pages/skills.css';
+@import './pages/faq.css';
+@import './pages/contact.css';
+@import './pages/footer.css';
+@reference "../../index.css";

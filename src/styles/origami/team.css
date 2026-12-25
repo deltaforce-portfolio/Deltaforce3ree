@@ -1,0 +1,172 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* Dark indigo paper, laid down at a slight angle, its upper edge folded over */
+      .team {
+        --folded: --folded-white;
+        --plain: #fff;
+        --focus: #fff;
+        --night: #1b2547;
+        --circle-light: 0;
+        /* The lines of the three circles. Lighter than our sheets, or they would sink into the dark paper */
+        --color-red: #f0806b;
+        --color-green: #5fc18a;
+        --color-blue: #86a4ee;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 34 0 16 38Z' fill='%23fff' opacity='.045'/%3E%3Cpath d='M34 0 70 0 52 30 16 38Z' fill='%23000' opacity='.09'/%3E%3Cpath d='M70 0 100 0 100 34 52 30Z' fill='%23fff' opacity='.02'/%3E%3Cpath d='M0 0 16 38 0 100Z' fill='%23000' opacity='.12'/%3E%3Cpath d='M16 38 52 30 40 100 0 100Z' fill='%23fff' opacity='.03'/%3E%3Cpath d='M52 30 100 34 72 100 40 100Z' fill='%23000' opacity='.07'/%3E%3Cpath d='M100 34 72 100 100 100Z' fill='%23000' opacity='.14'/%3E%3C/svg%3E") var(--facets), var(--night);
+        @media screen {
+          clip-path: polygon(0 calc(var(--lap) * 0.6), 100% 0, 100% 100%, 0 100%);
+        }
+      }
+      .team::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: calc(var(--lap) * 0.9);
+        background: var(--color-white);
+        clip-path: polygon(0 66.6%, 100% 0, 100% 9%, 0 100%);
+      }
+      /* Thin as a line drawn with compasses */
+      .team__circles {
+        outline-offset: 0.12rem;
+      }
+      .team__head .lead,
+      .person__info {
+        -webkit-text-stroke-color: var(--night);
+      }
+      .team__distance {
+        background: var(--sheet-red);
+        color: var(--on-red);
+        font-weight: 700;
+      }
+      .team__distance--hemanth {
+        background: var(--sheet-green);
+        color: var(--on-green);
+      }
+      .team__distance--navaneeth {
+        background: var(--sheet-blue);
+        color: var(--on-blue);
+      }
+      /* A small square, folded along both diagonals */
+      .team__you {
+        background: conic-gradient(from 45deg, #b3bdd6 90deg, #8a97ba 0 180deg, #d9dff0 0 270deg, #fff 0);
+        visibility: hidden; /* and not only see-through, or it would still be text beside the screen on narrow windows */
+        transition: opacity 0.2s, visibility 0.2s;
+      }
+      .team[data-moved] .team__you:not(.team__you--other, [data-hidden]),
+      .team[data-off] .team__you:not([data-hidden]) {
+        visibility: visible;
+      }
+
+      /* Each of us is a sheet of our own paper. The corner that is turned over is the way to turn the whole sheet. */
+      .person {
+        --c: var(--sheet-red);
+        --on: var(--on-red);
+        --washi: var(--uroko);
+      }
+      .person--hemanth {
+        --c: var(--sheet-green);
+        --on: var(--on-green);
+        --washi: var(--asanoha);
+      }
+      .person--navaneeth {
+        --c: var(--sheet-blue);
+        --on: var(--on-blue);
+        --washi: var(--seigaiha);
+      }
+      .person__card {
+        --peel: 3.4rem;
+        z-index: 0;
+        padding-bottom: 1.15rem;
+        background: none;
+      }
+      /* The paper is a layer of its own, so only the paper is cut away behind the corner and the portrait never is */
+      .person__card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--washi), var(--c);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel) + 1px), calc(100% - var(--peel) + 1px) 100%, 0 100%);
+        transition: clip-path 0.25s;
+      }
+      .person__card:has(.bulb:focus-visible) {
+        --peel: 4.25rem;
+      }
+      @media (hover: hover) {
+        .person__card:has(.bulb:hover) {
+          --peel: 4.25rem;
+        }
+      }
+      .portrait {
+        box-shadow: 0 0 0 0.3rem var(--color-white);
+      }
+      .portrait button {
+        background: linear-gradient(#2e3936 50%, var(--color-ink) 0);
+      }
+      .person__name {
+        min-height: 2.75rem;
+        margin-top: 1rem;
+        padding-right: 2.75rem;
+      }
+      .bulb {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 3.4rem;
+        height: 3.4rem;
+        margin: 0;
+        transform-origin: 100% 100%;
+        transition: scale 0.25s;
+      }
+      .bulb::before,
+      .person--navaneeth .bulb::before {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+        background: var(--color-white);
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+        transition: none;
+      }
+      .bulb {
+        @variant aimed {
+          scale: 1.25;
+          &::before {
+            scale: none;
+          }
+        }
+      }
+      .bulb:focus-visible {
+        outline-color: var(--on);
+        outline-offset: -4px;
+      }
+      /* The sheet lies on its face: white all over, and its colour shows at the corner */
+      .person--praveen .bulb[aria-pressed='false']::before { background: #c2361f; }
+      .person--hemanth .bulb[aria-pressed='false']::before { background: #247a49; }
+      .person--navaneeth .bulb[aria-pressed='false']::before { background: #2f50a3; }
+
+      .person__picked {
+        padding: 0.45rem 1.5rem 0.35rem 1rem;
+        background: linear-gradient(90deg, var(--c) 0 0);
+        color: var(--on);
+        clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 100%, 0 100%);
+      }
+      .person__info .link {
+        padding-bottom: 0.25em;
+        background: repeating-linear-gradient(90deg, currentColor 0 0.35rem, transparent 0 0.6rem) 0 100% / 100% 2px no-repeat;
+        text-decoration: none;
+      }
+      .person__info .link {
+        @variant hover {
+          background: linear-gradient(currentColor 0 0) 0 100% / 100% 2px no-repeat;
+        }
+      }
+      .person__skills {
+        font-weight: 700;
+        line-height: 1.4;
+      }
+    }
+  }
+}

@@ -1,0 +1,261 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      /* Boxes like the ones on a cover, for the title, the number and the price */
+      .nav {
+        padding-top: calc(var(--page) + 0.55rem + var(--status-bar));
+        padding-inline: calc(var(--page) + clamp(0.5rem, 1.4vw, 1.25rem));
+        font-weight: 400;
+      }
+      .nav__brand,
+      .nav__cta,
+      .nav__player,
+      .nav__menu {
+        min-height: 3rem;
+        border: solid var(--color-ink);
+        border-width: 0.2rem 0.3rem 0.3rem 0.2rem;
+        background: var(--sheet);
+        color: var(--color-ink);
+        font-size: 1.25rem;
+        line-height: 1;
+        letter-spacing: 0.03em;
+        transition: translate 0.16s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.16s;
+      }
+      .nav__brand {
+        padding: 0.1rem 0.85rem 0;
+        background: var(--color-yellow);
+        font-size: 1.6rem;
+        font-weight: 400;
+        rotate: -1.5deg;
+      }
+      .nav__cta {
+        padding: 0.1rem 1rem 0;
+        background: var(--color-red);
+      }
+      .nav__player {
+        gap: 0.5rem;
+        padding: 0.1rem 0.85rem 0 0.6rem;
+      }
+      .nav__player circle {
+        fill: #fff;
+        stroke: var(--color-ink);
+        stroke-width: 1.8;
+      }
+      .nav__menu {
+        gap: 0.6rem;
+        padding: 0.1rem 0.6rem 0 0.9rem;
+      }
+      .nav__menu svg {
+        overflow: visible;
+      }
+      .nav__menu polygon {
+        fill: #fff;
+        stroke-width: 0.26;
+        stroke-linejoin: round;
+      }
+      .nav__brand,
+      .nav__cta,
+      .nav__player,
+      .nav__menu {
+        @variant aimed {
+          box-shadow: 0.3rem 0.35rem 0 var(--color-ink);
+          translate: -0.15rem -0.2rem;
+        }
+      }
+      .nav__cta {
+        @variant hover {
+          background: var(--color-red);
+        }
+      }
+      .nav__menu {
+        @variant hover {
+          polygon {
+            fill: var(--color-yellow);
+          }
+        }
+      }
+      .nav :focus-visible {
+        outline-color: var(--color-ink);
+        box-shadow: 0 0 0 3px var(--sheet);
+      }
+      /* All four of them in one row, with little room */
+      @media (width >= 40rem) and (width < 47rem) {
+        .nav__brand {
+          padding-inline: 0.7rem;
+          font-size: 1.35rem;
+        }
+        .nav__cta,
+        .nav__player,
+        .nav__menu {
+          padding-inline: 0.6rem;
+          font-size: 1.1rem;
+        }
+      }
+      @media (width < 25rem) {
+        .nav__brand {
+          padding-inline: 0.55rem;
+          font-size: 1.2rem;
+        }
+        .nav__side {
+          gap: 0.4rem;
+        }
+      }
+      @media (width < 21.5rem) {
+        .nav__brand {
+          padding-inline: 0.45rem;
+          font-size: 1.05rem;
+        }
+        .nav__player,
+        .nav__menu {
+          padding-inline: 0.4rem;
+        }
+      }
+
+      /* The menu is a page cut into nine panels. Each has its own line around it, and the white of the page in between */
+      .menu {
+        --side: min(100vw - 3rem, max(18rem, (100svh - 13.5rem) / 0.866), 56rem);
+        background: var(--color-cyan);
+        color: var(--color-ink);
+      }
+      .menu::before {
+        @apply dotted;
+        --dots: var(--color-blue);
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+      }
+      .menu nav {
+        position: relative;
+      }
+      /* The page. Its edge is 0.7rem away from the panels, and its line another 0.3rem */
+      .menu__triangle {
+        isolation: isolate;
+      }
+      .menu__triangle::before,
+      .menu__triangle::after {
+        content: '';
+        position: absolute;
+        left: calc(var(--away) * -1.732);
+        right: calc(var(--away) * -1.732);
+        top: calc(var(--away) * -2);
+        bottom: calc(var(--away) * -1);
+        z-index: -1;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      .menu__triangle::before {
+        --away: 0.9rem;
+        background: var(--color-ink);
+      }
+      .menu__triangle::after {
+        --away: 0.55rem;
+        background: var(--sheet);
+      }
+      .menu__cell:has(a:hover, a:focus-visible) {
+        z-index: 1;
+      }
+      .menu__cell a {
+        position: relative;
+        isolation: isolate;
+        background: var(--color-ink);
+        font-size: calc(var(--side) / 18.5);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        transition: scale 0.2s cubic-bezier(0.3, 1.9, 0.5, 1);
+      }
+      .menu__cell a::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--c);
+        transform-origin: 50% 66.67%;
+        scale: 0.93;
+      }
+      .menu__cell--up a::before {
+        clip-path: polygon(50% 2.6%, 97.6% 98.6%, 2.4% 98.6%);
+      }
+      .menu__cell--down a::before {
+        transform-origin: 50% 33.33%;
+        clip-path: polygon(2.4% 1.4%, 97.6% 1.4%, 50% 97.4%);
+      }
+      .menu__cell--up a {
+        padding-bottom: 14%;
+      }
+      .menu__cell--down a {
+        padding-top: 14%;
+      }
+      .menu__cell a[href='#skills'] {
+        color: var(--on-blue);
+      }
+      /* The panel turns black, so it shows on every colour */
+      .menu__cell a,
+      .menu__cell a[href='#skills'] {
+        @variant aimed {
+          background: var(--color-ink);
+          color: var(--color-yellow);
+          scale: 1.07;
+          text-decoration: none;
+        }
+      }
+      .menu__cell a {
+        @variant aimed {
+          &::before {
+            background: var(--color-ink);
+          }
+        }
+      }
+      .menu__close {
+        right: calc(var(--page) + clamp(0.5rem, 1.4vw, 1.25rem));
+        top: calc(var(--page) + 0.55rem + var(--status-bar));
+        padding: 0.1rem 1.1rem 0;
+        border: solid var(--color-ink);
+        border-width: 0.2rem 0.3rem 0.3rem 0.2rem;
+        background: var(--color-yellow);
+        font-size: 1.35rem;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        transition: translate 0.16s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.16s;
+      }
+      .menu__close {
+        @variant aimed {
+          box-shadow: 0.3rem 0.35rem 0 var(--color-ink);
+          translate: -0.15rem -0.2rem;
+        }
+      }
+      .menu__contact {
+        position: relative;
+        gap: 0.75rem 1rem;
+      }
+      .menu__contact .link {
+        @apply caption;
+        --fill: var(--sheet);
+        padding: 0.45rem 0.9rem;
+        font-size: 1.125rem;
+      }
+      @media (width < 30rem) {
+        .menu {
+          --side: min(100vw - 2.4rem, max(18rem, (100svh - 13.5rem) / 0.866));
+        }
+        .menu__triangle::before {
+          --away: 0.6rem;
+        }
+        .menu__triangle::after {
+          --away: 0.35rem;
+        }
+        .menu__cell a {
+          font-size: calc(var(--side) / 17);
+        }
+      }
+      @media (orientation: landscape) and (height < 32rem) and (width >= 34rem) {
+        .menu {
+          --side: max(18rem, (100svh - 4rem) / 0.866);
+        }
+        .menu__contact {
+          position: absolute;
+          padding-inline: calc(var(--page) + 0.5rem);
+          align-items: flex-start;
+        }
+      }
+    }
+  }
+}

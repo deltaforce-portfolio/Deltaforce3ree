@@ -1,6 +1,6 @@
 /*
- * On paper: the words, all of them, in black on white. Drawings, buttons and whatever floats over the page
- * stay on the screen. Not in a layer, so it wins from every component's own styles.
+ * On paper: the words, all of them, in black on white, whichever style is on. Drawings, buttons and whatever floats
+ * over the page stay on the screen. Not in a layer, so it wins from every component's own styles.
  */
 @media print {
   @page {
@@ -19,11 +19,14 @@
   svg,
   canvas,
   form,
+  .select,
   .skip-link,
   .nav,
   .whatsapp-button,
   .lights-note,
   .tint,
+  .chatter,
+  .burst,
   .hero > :not(.hero__text),
   .hero__actions,
   .section:not(.about) .lead, /* these explain the drawings */
@@ -31,6 +34,7 @@
   .about__pushes,
   .services__figure,
   .team__you,
+  .person__picked,
   .portrait,
   .bulb,
   .projects__board,
@@ -40,10 +44,12 @@
   .ride,
   .bridge,
   .bridge__ends,
+  .crossword,
   .faq__list button span,
   .contact__buttons,
   .contact__socials,
   .footer__top,
+  .footer__legal > :not(:last-child),
   .corners {
     display: none;
   }

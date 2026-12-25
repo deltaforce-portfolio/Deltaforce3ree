@@ -1,0 +1,87 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='origami'] {
+      /* A sheet with its upper left corner turned over */
+      .services {
+        --folded: --folded-red;
+        --plain: #a32a1c;
+        background: var(--fibres), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 50 0 25 50Z' fill='%23fff' opacity='.26'/%3E%3Cpath d='M50 0 25 50 75 50Z' fill='%237a1f33' opacity='.035'/%3E%3Cpath d='M50 0 100 0 75 50Z' fill='%23fff' opacity='.1'/%3E%3Cpath d='M100 0 75 50 100 100Z' fill='%237a1f33' opacity='.085'/%3E%3Cpath d='M0 0 25 50 0 100Z' fill='%237a1f33' opacity='.05'/%3E%3Cpath d='M25 50 75 50 50 100Z' fill='%23fff' opacity='.16'/%3E%3Cpath d='M25 50 0 100 50 100Z' fill='%237a1f33' opacity='.07'/%3E%3Cpath d='M75 50 50 100 100 100Z' fill='%237a1f33' opacity='.05'/%3E%3C/svg%3E") var(--facets), var(--color-pink);
+        @media screen {
+          clip-path: polygon(var(--lap) 0, 100% 0, 100% 100%, 0 100%, 0 var(--lap));
+        }
+      }
+      .services::before,
+      .services::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: var(--lap);
+        height: var(--lap);
+        background: var(--color-white);
+        clip-path: polygon(100% -4px, 100% 100%, -4px 100%); /* a little past the crease, or the pink shows through it */
+      }
+      .services::before {
+        translate: 0.5rem 0.6rem;
+        background: rgb(90 20 40 / 0.16);
+      }
+
+      /* Four pieces cut from patterned paper, white along the cuts. The one that is meant turns over. */
+      .services__tray {
+        fill: var(--color-white);
+      }
+      .piece polygon {
+        stroke: var(--color-white);
+        stroke-width: 1.8;
+      }
+      .piece text {
+        paint-order: stroke;
+        stroke: var(--under);
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+        font-size: 7px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        fill: var(--on);
+      }
+      /* That would be too small to read here, so the letters are taller and narrower */
+      @media (width < 60rem) {
+        .piece text {
+          font-family: 'Anybody', var(--font-sans);
+          font-size: 8.6px;
+          font-weight: 700;
+          letter-spacing: 0;
+        }
+      }
+      @media (width < 24rem) {
+        .piece text {
+          font-size: 9.6px;
+          font-stretch: 58%;
+        }
+      }
+      .piece:nth-of-type(1), .services__list li:nth-child(1) { --washi: url(#washi-green); --under: var(--sheet-green); --on: var(--on-green); }
+      .piece:nth-of-type(2), .services__list li:nth-child(2) { --washi: url(#washi-red); --under: var(--sheet-red); --on: var(--on-red); }
+      .piece:nth-of-type(3), .services__list li:nth-child(3) { --washi: url(#washi-blue); --under: var(--sheet-blue); --on: var(--on-blue); }
+      .piece:nth-of-type(4), .services__list li:nth-child(4) { --washi: url(#washi-yellow); --under: var(--color-yellow); --on: var(--color-ink); }
+      .piece polygon,
+      .services__list polygon {
+        fill: var(--washi);
+      }
+      .piece[data-on] {
+        polygon {
+          fill: #f3ead3;
+        }
+        text {
+          fill: var(--color-ink);
+          stroke: none;
+        }
+      }
+      .services__figure circle {
+        r: 1.9px;
+        fill: var(--color-ink);
+      }
+    }
+  }
+}

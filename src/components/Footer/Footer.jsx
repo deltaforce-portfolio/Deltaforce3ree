@@ -3,6 +3,8 @@ import { Globe } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../BrandIcons/BrandIcons.jsx';
 import WhatsappButton from '../WhatsappButton/WhatsappButton.jsx';
 import useSeen from '../../hooks/useSeen.js';
+import { scenes } from '../../styles/scenes.js';
+import { useStyle } from '../../styles/style.js';
 import { navLinks, site, team } from '../../data/content.js';
 import { isRealUrl, newTabProps } from '../../utils/links.js';
 import './Footer.css';
@@ -20,6 +22,7 @@ const PROFILES = [
 export default function Footer() {
   const corners = useRef(null);
   const seen = useSeen(corners, 0.5);
+  const { Footnote } = scenes[useStyle().style];
 
   return (
     <footer className="footer">
@@ -61,9 +64,12 @@ export default function Footer() {
           </div>
         ))}
       </div>
-      <p className="footer__legal">
-        © {site.year} {site.shortName}. All rights reserved.
-      </p>
+      <div className="footer__legal">
+        {Footnote && <Footnote />}
+        <p>
+          © {site.year} {site.shortName}. All rights reserved.
+        </p>
+      </div>
       <WhatsappButton />
     </footer>
   );

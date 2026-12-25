@@ -1,0 +1,153 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .services {
+        overflow: visible; /* the pieces may swing out of their panel */
+      }
+      .services__grid {
+        gap: var(--between);
+      }
+      .services__intro {
+        @apply panel;
+        --fill: #fff;
+        --dots: var(--color-pink);
+        --sink: 4.5rem;
+        display: grid;
+        align-content: center;
+        padding: calc(var(--inside) * 0.9) var(--inside) calc(var(--inside) * 0.7 + var(--cell) * 7);
+      }
+      .services__intro::before {
+        @apply dotted;
+      }
+
+      .services__figure {
+        @apply panel;
+        --fill: var(--color-pink);
+        --dots: var(--color-red);
+        gap: 0.5rem;
+        padding: var(--inside) var(--inside) calc(var(--inside) * 0.9);
+      }
+      .services__figure::before {
+        @apply dotted;
+      }
+      /* Cut out along the dotted line */
+      .services__tray {
+        fill: #fff;
+        stroke: var(--color-ink);
+        stroke-width: 1.4;
+        stroke-dasharray: 5 3.5;
+      }
+      .piece,
+      .services__list li {
+        --c: var(--color-yellow);
+      }
+      .piece:nth-of-type(2),
+      .services__list li:nth-child(2) {
+        --c: var(--color-cyan);
+      }
+      .piece:nth-of-type(3),
+      .services__list li:nth-child(3) {
+        --c: #fff;
+      }
+      .piece:nth-of-type(4),
+      .services__list li:nth-child(4) {
+        --c: var(--color-green);
+      }
+      .piece polygon {
+        fill: var(--c);
+        stroke: var(--color-ink);
+        stroke-width: 2.6;
+      }
+      .piece text {
+        fill: var(--color-ink);
+        font-size: 9.8px;
+        font-weight: 400;
+      }
+      .piece[data-on] polygon {
+        fill: var(--color-ink);
+      }
+      .piece[data-on] text {
+        fill: #fff;
+      }
+      .services__figure circle {
+        fill: var(--color-ink);
+        stroke: #fff;
+        stroke-width: 1;
+      }
+
+      /* One small panel for each, in the colour of its piece */
+      .services__list {
+        gap: var(--between);
+      }
+      .services__list li {
+        @apply panel;
+        --fill: var(--c);
+        align-content: start;
+        padding: 1.2rem 1.3rem 1.4rem;
+      }
+      .services__list svg {
+        fill: #fff;
+        overflow: visible;
+      }
+      .services__list polygon {
+        stroke: var(--color-ink);
+        stroke-width: 3;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+      }
+      .services__list li {
+        @variant hover {
+          svg {
+            fill: var(--color-ink);
+          }
+        }
+      }
+      .services__list h3 {
+        font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.2rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.02em;
+      }
+      .services__list p {
+        font-size: 1.1875rem;
+        line-height: 1.35;
+      }
+
+      @media (width < 24rem) {
+        .piece text {
+          font-size: 10.5px;
+        }
+      }
+      /* Never so narrow that "Development" has to break */
+      @media (width >= 34rem) {
+        .services__list {
+          grid-template-columns: 1fr 1fr;
+          align-items: stretch;
+        }
+      }
+      @media (width >= 60rem) {
+        .services__grid {
+          grid-template-rows: auto;
+        }
+        .services__figure {
+          grid-row: 1;
+        }
+        .services__list {
+          grid-column: 1 / -1;
+        }
+        .services__figure svg {
+          width: 100%;
+          margin-left: 0;
+        }
+        .services__figure .btn {
+          margin-right: 0;
+        }
+      }
+      @media (width >= 74rem) {
+        .services__list {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+@reference "./comic.css";
+
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .burst {
+        --size: 9rem;
+        position: fixed;
+        /* Around the click, but never partly outside the window */
+        left: clamp(0px, var(--x) - var(--size) / 2, 100vw - var(--size));
+        top: clamp(0px, var(--y) - var(--size) / 2, 100dvh - var(--size));
+        z-index: 90;
+        display: grid;
+        width: var(--size);
+        height: var(--size);
+        place-items: center;
+        pointer-events: none;
+        animation: burst-pop 0.62s linear both;
+      }
+      .burst > * {
+        grid-area: 1 / 1;
+      }
+      .burst svg {
+        width: 100%;
+        overflow: visible;
+        fill: var(--c);
+        stroke: var(--color-ink);
+        stroke-width: 3.2;
+        stroke-linejoin: round;
+      }
+      .burst span {
+        color: var(--color-ink);
+        font: 400 1.75rem / 1 var(--font-display);
+        letter-spacing: 0.03em;
+        rotate: -8deg;
+      }
+    }
+
+    @keyframes burst-pop {
+      from {
+        transform: scale(0.2) rotate(-25deg);
+      }
+      18% {
+        transform: scale(1.15) rotate(6deg);
+      }
+      30% {
+        transform: none;
+      }
+      82% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      to {
+        opacity: 0;
+        transform: scale(0.7) rotate(8deg);
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ let page = swap(template, marker, `<div id="root">${render()}</div>`);
 page = swap(page, '</head>', `  <script type="application/ld+json">${jsonLd}</script>\n  </head>`);
 await writeFile(htmlPath, page);
 
-// The 404 page is plain HTML: same styles, no JavaScript, no link-preview tags
+// The 404 page is plain HTML: same styles, no JavaScript apart from public/style.js, no link-preview tags
 let notFound = swap(template, marker, renderNotFound());
 notFound = swap(notFound, /<!-- page-meta:start[\s\S]*page-meta:end -->/, '<meta name="robots" content="noindex" />');
 notFound = swap(notFound, /<title>.*?<\/title>/, '<title>Page not found — Deltaforce3ree</title>');

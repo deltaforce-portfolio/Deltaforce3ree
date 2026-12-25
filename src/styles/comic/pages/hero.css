@@ -1,0 +1,305 @@
+/* The cover: where everything stands, its lettering and the three ink pots. The picture itself is in Print.css */
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .hero {
+        --edge: calc(var(--page) + var(--inside)); /* from the edge of the screen to the words */
+        --side: min(38vw, 70svh, 44rem);
+        --object-x: 69.5%;
+        --object-y: 49%;
+        /* Where the white between both panels starts at the top and ends at the bottom */
+        --cut-a: 52%;
+        --cut-b: 38%;
+        --wall: var(--sheet);
+        background: var(--color-cyan);
+      }
+
+      .hero__text {
+        width: calc(100% - 2 * var(--edge));
+        padding-bottom: clamp(2rem, 6svh, 4rem);
+      }
+      /* The title is a block: its lines are 4.72, 4.07 and 7.79em long, and set to the same width */
+      .hero__title {
+        font-size: min(5.35vw, 9svh, 6rem);
+        line-height: 0.88;
+        rotate: -3deg;
+        transform-origin: 0 100%;
+      }
+      .hero__title span {
+        @apply loud;
+        --loud: var(--color-blue);
+        max-width: none;
+        white-space: nowrap;
+      }
+      .hero__title span:nth-child(1) {
+        --loud: var(--color-red);
+        font-size: 1.652em;
+      }
+      .hero__title span:nth-child(2) {
+        --loud: var(--color-green);
+        font-size: 1.917em;
+      }
+      .hero__title span:nth-child(3) {
+        margin-top: 0.12em;
+      }
+      .hero__lead {
+        @apply caption;
+        --fill: var(--color-yellow);
+        width: fit-content;
+        max-width: 29rem;
+        margin-top: 1.4rem;
+        padding: 0.7rem 1rem;
+        font-size: 1.1875rem;
+        font-weight: 700;
+        line-height: 1.35;
+        -webkit-text-stroke: 0;
+      }
+      .hero__actions {
+        gap: 1.25rem;
+        margin-top: 1.4rem;
+      }
+      .hero__actions .link {
+        @apply caption;
+        --fill: var(--sheet);
+        padding: 0.55rem 0.9rem;
+        font-size: 1.125rem;
+        line-height: 1.2;
+      }
+      /* In the lower corner of its panel, where a comic keeps its captions */
+      .hero__hint {
+        @apply caption;
+        --fill: var(--sheet);
+        right: calc(var(--page) + 7rem); /* clear of the WhatsApp corner */
+        bottom: calc(var(--between) + 0.1rem);
+        max-width: 24rem;
+        padding: 0.6rem 0.9rem;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      /* Each pot stands at its owner's corner of the triangle */
+      .lamp {
+        --pot: 3.25rem;
+        gap: 0;
+        touch-action: manipulation;
+        cursor: pointer;
+      }
+      .lamp--praveen {
+        left: calc(var(--object-x) + var(--side) * 0.13);
+        top: calc(var(--object-y) - var(--side) * 0.54);
+        translate: 0 -50%;
+      }
+      .lamp--hemanth {
+        left: calc(var(--object-x) - var(--side) * 0.6);
+        top: calc(var(--object-y) + var(--side) * 0.37);
+        flex-direction: row;
+        translate: 0 -50%;
+      }
+      .lamp--navaneeth {
+        left: calc(var(--object-x) + var(--side) * 0.34);
+        top: calc(var(--object-y) + var(--side) * 0.5);
+        translate: 0 -50%;
+      }
+      .pot {
+        width: var(--pot);
+        flex: none;
+        overflow: visible;
+        transform-origin: 30% 92%;
+        transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1);
+      }
+      .pot path {
+        stroke: var(--color-ink);
+        stroke-linejoin: round;
+      }
+      .pot__glass {
+        fill: #fff;
+      }
+      .pot__ink {
+        fill: var(--c);
+        stroke-width: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        transition: transform 0.35s;
+      }
+      .pot__line {
+        fill: none;
+        stroke-width: 4;
+      }
+      .pot__lid {
+        fill: var(--color-ink);
+        stroke-width: 3;
+        transform-box: fill-box;
+        transform-origin: 0 100%;
+        transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1);
+      }
+      .lamp__name {
+        @apply caption;
+        --fill: var(--sheet);
+        margin-left: -0.25rem;
+        padding: 0.3rem 0.6rem 0.15rem;
+        font: 400 1.25rem / 1.1 var(--font-display);
+        letter-spacing: 0.03em;
+      }
+      .lamp {
+        @variant aimed {
+          .pot {
+            transform: translateY(-0.4rem) rotate(-7deg);
+          }
+          .pot__lid {
+            transform: translateY(-4px) rotate(-14deg);
+          }
+          .lamp__name {
+            background: var(--color-yellow);
+          }
+        }
+      }
+      /* Emptied: tipped over, the lid off */
+      .lamp[aria-pressed='false'] {
+        .pot {
+          transform: rotate(-24deg);
+        }
+        .pot__ink {
+          transform: scaleY(0);
+        }
+        .pot__lid {
+          transform: translate(-7px, -9px) rotate(-38deg);
+        }
+        .lamp__name {
+          text-decoration: line-through 0.18em;
+        }
+      }
+
+      /* Upright screens: the triangle is as large as the room between the menu bar and the title allows. Turned by 8°
+         it reaches from 0.572 of its side above its middle to 0.356 below it. */
+      @media (orientation: portrait), (width < 30rem) {
+        .hero {
+          --bar: calc(var(--page) + 3.8rem + var(--status-bar));
+          --pot: clamp(2.4rem, 1.2rem + 8vw, 3.25rem);
+          --row: calc(var(--pot) * 1.125 + 0.3rem); /* two of the pots stand below it */
+          --side: min(74vw, (var(--stage) - var(--bar) - var(--row)) / 0.93);
+          --object-x: 50%;
+          --object-y: calc((var(--bar) + var(--stage) - var(--row)) / 2 + var(--side) * 0.108);
+          --cut-a: calc(var(--stage) + 1.2rem);
+          --cut-b: calc(var(--stage) - 1.4rem);
+          background: var(--color-pink);
+        }
+        .hero__text {
+          margin-top: clamp(13rem, 100svh - 22rem, 18rem);
+          padding-bottom: clamp(1.75rem, 5svh, 4rem);
+        }
+        .hero__title {
+          font-size: min((100vw - 2 * var(--edge)) / 7.95, 6.2svh);
+          rotate: -2deg;
+        }
+        .hero__lead {
+          margin-top: clamp(0.7rem, 2.2svh, 1.4rem);
+          font-size: clamp(0.96875rem, 4.4vw, 1.1875rem);
+        }
+        .hero__actions {
+          gap: 0.8rem;
+          margin-top: clamp(0.9rem, 2.6svh, 1.4rem);
+        }
+        .hero__hint {
+          display: none;
+        }
+        .lamp {
+          --pot: inherit;
+        }
+        .lamp__name {
+          font-size: clamp(1.05rem, 0.75rem + 2vw, 1.25rem);
+        }
+        .lamp--praveen {
+          left: min(50% + var(--side) * 0.08 + 1.9rem, 100% - var(--page) - var(--pot) - 5.6rem);
+          top: calc(var(--bar) + var(--pot) * 0.6);
+        }
+        .lamp--hemanth {
+          left: max(var(--page) + 0.4rem, 50% - var(--side) * 0.535 - 2rem);
+          top: calc(var(--object-y) + var(--side) * 0.216 + var(--pot) * 0.8);
+        }
+        .lamp--navaneeth {
+          left: auto;
+          right: max(var(--page) + 0.4rem, 50% - var(--side) * 0.455 - 4.5rem);
+          top: calc(var(--object-y) + var(--side) * 0.356 + var(--row) / 2);
+        }
+      }
+      /* Both buttons side by side, so they are on the first screen of small phones too */
+      @media (width < 30rem) {
+        .hero__actions .btn {
+          padding-inline: 0.9rem;
+          font-size: min(1.5rem, 5.5vw);
+        }
+        .hero__actions .link {
+          padding-inline: 0.6rem;
+          font-size: min(1.125rem, 4.3vw);
+        }
+      }
+      /* Short ones: the last pot stands beside the triangle with its label below, and leaves it the row they had */
+      @media (width < 30rem) and (height < 43rem) {
+        .hero {
+          --row: 0.9rem;
+        }
+        .lamp--navaneeth {
+          top: calc(var(--stage) - 2.3rem);
+          flex-direction: column;
+        }
+        .lamp--hemanth {
+          top: calc(var(--stage) - 1.7rem);
+        }
+      }
+
+      /* Low screens: everything between the menu bar and the lower edge */
+      @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
+        .hero {
+          --bar: calc(var(--page) + 3.8rem + var(--status-bar));
+          --side: min(36vw, (max(100svh, 20rem) - var(--bar) - 1.8rem) / 0.93);
+          --object-x: 70%;
+          --object-y: calc(var(--bar) + var(--side) * 0.572);
+          --cut-a: 53%;
+          --cut-b: 43%;
+        }
+        .hero__text {
+          padding-block: var(--bar) calc(var(--between) + 0.7rem);
+        }
+        .hero__title {
+          font-size: min(5.2vw, 7.9svh);
+          rotate: -2deg;
+        }
+        .hero__lead {
+          max-width: 45vw;
+          margin-top: 0.6rem;
+          padding: 0.35rem 0.75rem;
+          font-size: clamp(0.875rem, 4.1svh, 1.1875rem);
+        }
+        .hero__actions {
+          gap: 0.9rem;
+          margin-top: 0.75rem;
+        }
+        .hero__actions .btn {
+          min-height: clamp(2.75rem, 12.5svh, 3.4rem);
+          font-size: clamp(1.25rem, 5.6svh, 1.5rem);
+        }
+        .hero__hint {
+          display: none;
+        }
+        .lamp {
+          --pot: 2.75rem;
+        }
+        .lamp--praveen {
+          left: min(var(--object-x) + var(--side) * 0.08 + 1.6rem, 100% - var(--page) - 8.6rem);
+          top: calc(var(--bar) + 1.7rem);
+        }
+        .lamp--hemanth {
+          left: calc(var(--object-x) - var(--side) * 0.62);
+          top: calc(var(--object-y) + var(--side) * 0.29);
+        }
+        /* Its label goes below it: the WhatsApp corner is just underneath */
+        .lamp--navaneeth {
+          left: min(var(--object-x) + var(--side) * 0.4, 100% - var(--page) - 6.6rem);
+          top: calc(var(--object-y) + var(--side) * 0.02);
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}

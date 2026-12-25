@@ -106,11 +106,162 @@ export const team = [
   },
 ];
 
-/** Shown while a visitor has one of our lights switched off. The colours are what red, green and blue light leave behind. */
-export const lightOff = {
-  praveen: 'Without Praveen, white turns blue-green. It takes all three of us.',
-  hemanth: 'Without Hemanth, white turns pink. It takes all three of us.',
-  navaneeth: 'Without Navaneeth, white turns yellow. It takes all three of us.',
+/**
+ * The opening screen lets every visitor pick one of us, and the whole site turns into that person's `style`.
+ * In the order of the screen: the first one is player 1.
+ */
+export const players = [
+  { id: 'hemanth', style: 'origami', power: 'Advanced coding', weakness: 'Codes fast', likes: 'Origami' },
+  {
+    id: 'praveen',
+    style: 'minimal',
+    power: 'Cloud and machine learning',
+    weakness: 'OCD',
+    likes: 'Clean and minimal',
+  },
+  { id: 'navaneeth', style: 'comic', power: 'Speaks a lot', weakness: 'Never cares', likes: 'Funky and comic' },
+];
+
+/**
+ * The words that change with the style, because the drawing beside them does. All other text on the site is the
+ * same in every style. `common` is what visitors get who take all three of us.
+ * `part` is what each of us stands for in the triangle of the opening section. `off` is shown while one of us is
+ * switched off (in `common`, the colours are what red, green and blue light leave), `away` and `back` are the buttons.
+ * `footnote` is the last line of the page, about the player whose style it is.
+ */
+export const styles = {
+  common: {
+    hero: {
+      hint: 'Three lights, one for each of us. Together they make white. Drag one, or switch it off.',
+      off: {
+        praveen: 'Without Praveen, white turns blue-green. It takes all three of us.',
+        hemanth: 'Without Hemanth, white turns pink. It takes all three of us.',
+        navaneeth: 'Without Navaneeth, white turns yellow. It takes all three of us.',
+      },
+      away: 'Switch off',
+      back: (name) => `Switch ${name} back on`,
+      part: 'lamp',
+    },
+    team: 'Switch off one of our lamps and two spots fit. It takes three to be sure.',
+    projects:
+      'This billboard turns on three-sided slats. The light around it is mixed from the people who made the project.',
+    process: {
+      title: 'These triangles roll, and nothing on top gets bumped.',
+      lead: 'The shape is as wide as a circle whichever way it turns, so whatever rides on it stays level. We like our projects to run the same way, in four steps.',
+    },
+    faq: {
+      title: 'Six questions, folded into one.',
+      lead: 'Pick a side and the paper turns inside out with the answer.',
+    },
+    contact: {
+      title: 'Point all three lights at your idea.',
+      lead: 'Tell us what you have in mind. The more you fill in, the sharper your message gets.',
+    },
+  },
+  origami: {
+    hero: {
+      hint: 'Three sheets of paper, one for each of us. There is no glue: every sheet holds the other two. Turn it round, or pull one out.',
+      off: {
+        praveen: 'Without Praveen’s sheet, nothing holds the other two. It takes all three of us.',
+        hemanth: 'Without Hemanth’s sheet, nothing holds the other two. It takes all three of us.',
+        navaneeth: 'Without Navaneeth’s sheet, nothing holds the other two. It takes all three of us.',
+      },
+      away: 'Pull it out',
+      back: (name) => `Put ${name}’s sheet back`,
+      part: 'sheet',
+    },
+    team: 'Take one of us away and two spots fit. It takes three to be sure.',
+    projects: 'Fold a picture into pleats and it can show something else from every side. This one shows three.',
+    process: {
+      title: 'One sheet, four folds, and it flies.',
+      lead: 'Nothing is cut off and nothing is glued on. We like our projects to run the same way, in four steps.',
+    },
+    faq: {
+      title: 'Six questions, folded into one.',
+      lead: 'Pick a side and the paper turns inside out with the answer.',
+    },
+    contact: {
+      title: 'Write us a letter.',
+      lead: 'Tell us what you have in mind. The letter unfolds as you fill it in.',
+    },
+    footnote: (seconds) => `This page was ready in ${seconds} seconds. Hemanth codes fast.`, // measured, not made up
+  },
+  minimal: {
+    hero: {
+      nameplate: {
+        motto: '“All the code that’s fit to ship.”',
+        weather: 'The weather: clear skies, no bugs expected.',
+        volume: 'Vol. III, No. 3',
+        edition: 'Praveen’s edition',
+      },
+      hint: 'Every point joins the nearest of us, and together they make a triangle. Go on, stir them up.',
+      off: {
+        praveen: 'Without Praveen a third of the points has nowhere to go. It takes all three of us.',
+        hemanth: 'Without Hemanth a third of the points has nowhere to go. It takes all three of us.',
+        navaneeth: 'Without Navaneeth a third of the points has nowhere to go. It takes all three of us.',
+      },
+      away: 'Let them go',
+      back: (name) => `Bring ${name}’s points back`,
+      part: 'points',
+    },
+    team: 'Take one of us away and two spots fit. It takes three to be sure.',
+    projects: 'One at a time.',
+    process: {
+      title: 'Four steps, one straight line.',
+      lead: 'We take whatever you have and set it in order, like type on a page. You always know where your project is.',
+    },
+    faq: {
+      title: 'Six questions, one crossword.',
+      lead: 'Open a question and its answer goes into the grid.',
+      progress: (count) => `${count} of 6 solved`,
+      solved: 'Solved. Now you know how we work.',
+    },
+    contact: { title: 'Write to the editors.', lead: 'Fill in the coupon, and your letter writes itself.' },
+    footnote: {
+      crooked: 'One line on this page is not straight. It bothers Praveen.',
+      straight: 'All lines are straight again. Thank you, says Praveen.',
+    },
+  },
+  comic: {
+    hero: {
+      hint: 'Three inks, one for each of us. Together they print this whole page. Go on, take one out!',
+      off: {
+        praveen: 'No Praveen, no red ink! It takes all three of us.',
+        hemanth: 'No Hemanth, no green ink! It takes all three of us.',
+        navaneeth: 'No Navaneeth, no blue ink! It takes all three of us.',
+      },
+      away: 'Take it out',
+      back: (name) => `Fill up ${name}’s ink`,
+      part: 'ink',
+    },
+    team: 'Take one of us away and two spots fit. It takes three to be sure!',
+    projects: 'Three stories, and all of them are true. Turn the board to meet the next one!',
+    process: { title: 'Your project, in four panels.', lead: 'Spoiler: it ends well.' },
+    faq: {
+      title: 'Ask away. We love to talk!',
+      lead: 'Six questions, and we have something to say about every one of them.',
+    },
+    contact: {
+      title: 'Enough about us. Your turn to talk!',
+      lead: 'Tell us what you have in mind. The speech bubble writes itself.',
+    },
+    // The page can't keep quiet: one comment for every section, by its id
+    chatter: {
+      home: 'Psst! I am the talkative version of this site. There are quieter ones.',
+      about: 'Go on, push the square. I will wait. I am not good at waiting.',
+      services: 'Four services! One triangle! Zero leftovers!',
+      team: 'One of these three picked this style. You will never guess who.',
+      projects: 'Turn it! Turn it! This is my favourite part.',
+      process: 'No villains. No plot holes. Just four steps.',
+      skills: 'Drag the click across. Slowly! The database is asleep.',
+      faq: 'Question six is my favourite. I also like the other five.',
+      contact: 'I can stop talking whenever I want. Look: I am all ears.',
+      footer: 'To be continued... by you!',
+    },
+    // What a click sounds like
+    sounds: ['Click!', 'Tap!', 'Commit!', 'Push!', 'Merge!', 'Ship it!', 'Deploy!', 'Compile!', 'Bam!'],
+    footnote: (words) => `This page has said ${words} words to you so far. Navaneeth speaks a lot.`,
+  },
 };
 
 // `link` = live site or store page, `code` = repository. Leave either as '' to hide its button.

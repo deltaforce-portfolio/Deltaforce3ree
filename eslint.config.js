@@ -19,6 +19,10 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
+    files: ['public/**/*.js'],
+    languageOptions: { sourceType: 'script', globals: globals.browser },
+  },
+  {
     files: ['tests/**/*.js'],
     languageOptions: { globals: globals.browser }, // for the parts that run in the page
   },

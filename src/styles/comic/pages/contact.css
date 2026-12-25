@@ -1,0 +1,178 @@
+@media screen {
+  @layer styles {
+    [data-style='comic'] {
+      .contact {
+        background: none;
+        color: var(--color-ink);
+      }
+      .contact__grid {
+        @apply panel;
+        --fill: var(--color-cyan);
+        gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+        padding: calc(var(--inside) * 0.9) var(--inside) var(--inside);
+      }
+      /* Dots from above, behind the title */
+      .contact__grid::before {
+        @apply dotted;
+        --dots: var(--color-blue);
+        scale: 1 -1;
+      }
+      /* The back of every old comic has a coupon to fill in, cut out and send */
+      .contact__grid::after {
+        content: '';
+        grid-area: 2 / 1 / 5 / 2;
+        z-index: -1;
+        margin: -1.1rem -0.75rem;
+        border: 0.25rem dashed var(--color-ink);
+        background: var(--sheet);
+      }
+      .contact__head .title {
+        @apply loud;
+        --loud: var(--color-yellow);
+      }
+      .contact__head .lead {
+        @apply caption;
+        --fill: var(--color-yellow);
+        width: fit-content;
+        padding: 0.6rem 1rem 0.7rem;
+        font-weight: 700;
+      }
+
+      .enquiry__field {
+        gap: 0.3rem;
+        font-size: 1.1875rem;
+        font-weight: 700;
+      }
+      .enquiry__field :is(input, select, textarea) {
+        min-height: 3.4rem;
+        border: solid var(--color-ink);
+        border-width: 0.2rem 0.3rem 0.3rem 0.2rem;
+        border-radius: 0;
+        background-color: #fff;
+        font-size: 1.1875rem;
+        font-weight: 700;
+        transition: translate 0.16s cubic-bezier(0.3, 1.8, 0.5, 1);
+      }
+      .enquiry__field :is(input, select, textarea):focus-visible {
+        outline: none;
+        background-color: var(--color-yellow);
+        box-shadow: 0.4rem 0.4rem 0 var(--color-ink);
+        translate: -0.15rem -0.15rem;
+      }
+
+      /* What you will say. Until something is missing it is printed in dots only, and with every answer they grow until
+         they touch. The message is there three times, for the three lights of the common style: one of them is enough. */
+      .beams {
+        @apply bubble;
+        --fill: #fff;
+        --clear: calc(1 - var(--apart));
+        min-height: 15rem;
+        margin-top: 1.9rem;
+        padding: 1.75rem clamp(1.25rem, 2.6vw, 2.5rem) 2rem;
+        border-width: 0.3rem 0.5rem 0.6rem 0.3rem;
+        border-radius: 3rem 2.6rem 3.2rem 2.5rem / 2.7rem 3.1rem 2.5rem 2.9rem;
+        transform-origin: 50% 0;
+        scale: calc(0.95 + 0.05 * var(--clear));
+        transition: scale 0.4s cubic-bezier(0.3, 2.4, 0.5, 1);
+      }
+      /* Its tail points at whoever is talking: the visitor, up in the form */
+      .beams::before,
+      .beams::after {
+        --tail: 62%;
+        top: auto;
+        bottom: calc(100% - 0.5px);
+        width: 3.6rem;
+        height: 3rem;
+        scale: 1 -1;
+      }
+      .beams p {
+        --dot: 4px;
+        --r: calc(var(--dot) * (0.44 + 0.28 * var(--clear)));
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: clamp(1.25rem, 0.95rem + 1vw, 1.75rem);
+        font-weight: 700;
+        line-height: 1.35;
+        mix-blend-mode: normal;
+        transform: none;
+        mask: radial-gradient(circle, #000 calc(var(--r) - 0.4px), transparent calc(var(--r) + 0.4px)) 0 0 / var(--dot) var(--dot);
+      }
+      .beams p:nth-child(n + 2) {
+        display: none;
+      }
+
+      .enquiry__send {
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+      .enquiry__whatsapp {
+        background: var(--color-green);
+      }
+      .enquiry__send p {
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .contact__direct {
+        gap: 0.9rem;
+        margin-top: 1.75rem;
+        font-size: 1.1875rem;
+        font-weight: 700;
+      }
+      .contact__buttons,
+      .contact__socials {
+        gap: 0.75rem;
+      }
+      .contact__buttons > *,
+      .contact__socials a {
+        min-height: 3rem;
+        border: solid var(--color-ink);
+        border-width: 0.2rem 0.3rem 0.3rem 0.2rem;
+        background: #fff;
+        color: var(--color-ink);
+        font: 400 1.3rem / 1 var(--font-display);
+        letter-spacing: 0.03em;
+        transition: translate 0.16s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.16s;
+      }
+      .contact__buttons > *,
+      .contact__socials a {
+        @variant aimed {
+          background: var(--color-yellow);
+          box-shadow: 0.3rem 0.35rem 0 var(--color-ink);
+          translate: -0.15rem -0.2rem;
+        }
+      }
+
+      @media (width >= 60rem) {
+        .contact__grid {
+          row-gap: 1.75rem;
+          padding-block: calc(var(--inside) * 0.9 + 0.5rem) calc(var(--inside) + 0.5rem);
+        }
+        .contact__head .title {
+          font-size: clamp(2.6rem, 5.3vw, 6.25rem);
+        }
+        .contact__grid::after {
+          grid-area: 1 / 2 / 4 / 3;
+          margin: -1rem -1.4rem -1.3rem;
+        }
+        .beams {
+          margin: 0 1rem 0 0;
+          transform-origin: 100% 50%;
+        }
+        .beams::before,
+        .beams::after {
+          top: 42%;
+          bottom: auto;
+          left: calc(100% - 0.5px);
+          transform-origin: 0 0;
+          rotate: -90deg;
+          scale: none;
+        }
+        .contact__direct {
+          margin-top: 0;
+        }
+      }
+    }
+  }
+}
