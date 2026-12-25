@@ -13,7 +13,7 @@ import './WhatsappButton.css';
 export default function WhatsappButton() {
   const ref = useRef(null);
   const { style } = useStyle();
-  const hidden = useCovering(ref, '#contact, .hero__actions > a, .corner a, .bulb, .dots .lamp', style);
+  const hidden = useCovering(ref, '#contact, .hero__actions > a, .corner a, .bulb, .cloud .lamp', style);
 
   return (
     <a

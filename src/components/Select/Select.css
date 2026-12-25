@@ -214,10 +214,32 @@
     color: #fff;
   }
 
-  /* Player 2 needs nothing but a white wall */
+  /* Player 2 stands in front of a wall of points. It hangs a little crooked, until somebody looks. */
   .player--minimal {
+    position: relative;
     background: #fff;
     color: #111;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .player--minimal::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background: radial-gradient(circle, #bcbcb7 1.5px, transparent 2.1px) 50% 50% / 1.5rem 1.5rem;
+    rotate: 4deg;
+    transition: rotate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .player--minimal:has(:focus-visible)::before {
+    rotate: 0deg;
+  }
+  .player--minimal {
+    @variant hover {
+      &::before {
+        rotate: 0deg;
+      }
+    }
   }
   .player--minimal .player__name {
     font: 500 clamp(2.4rem, 1.2rem + 2.6vw, 4rem) / 1 var(--font-sans);
@@ -245,17 +267,27 @@
     }
   }
   .player--minimal :is(dt, .player__number) {
-    color: #6b6b6b;
+    color: #636363;
     font-weight: 400;
   }
   .player--minimal dd {
     font-weight: 500;
   }
   .player--minimal .player__pick {
+    padding: 0.6rem 1.25rem;
+    border-radius: 9rem;
+    background: #111;
+    color: #fff;
     font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.35em;
+  }
+  /* No points between the words, nor on the portrait */
+  .player--minimal .player__sheet {
+    background: #fff;
+    box-shadow: 0 0 0.6rem 0.75rem #fff;
+  }
+  .player--minimal .player__portrait {
+    position: relative;
+    z-index: 1;
   }
 
   /* Player 3 is already talking */
@@ -512,6 +544,9 @@
     .player--origami .player__pick {
       padding: 0.6rem 1rem 0.6rem 0.8rem;
       background: linear-gradient(135deg, #1d6b3d calc(100% - 0.8rem), transparent 0);
+    }
+    .player--minimal .player__pick {
+      padding-inline: 1rem;
     }
     .player--comic .player__pick {
       padding-inline: 0.9rem;

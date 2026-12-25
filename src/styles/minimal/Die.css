@@ -1,0 +1,55 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='minimal'] {
+      .die {
+        display: grid;
+        padding: clamp(2.5rem, 6vw, 5rem) 0;
+        border-radius: var(--round);
+        background: var(--grid), var(--soft);
+        place-items: center;
+      }
+      .die button {
+        --rolls: 0;
+        position: relative;
+        width: min(60%, 15rem);
+        aspect-ratio: 1;
+        border-radius: 22%;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1.5rem 3.5rem rgb(0 0 0 / 0.13);
+        /* Half turns: every side looks the same upside down */
+        rotate: calc(var(--rolls) * 180deg);
+        transition: rotate 0.8s cubic-bezier(0.3, 1.35, 0.5, 1), scale 0.3s;
+      }
+      .die button {
+        @variant hover {
+          scale: 1.05;
+        }
+      }
+      .die button:focus-visible {
+        outline: 3px solid var(--color-red);
+        outline-offset: 5px;
+      }
+      .die i {
+        position: absolute;
+        left: calc(16% + var(--x) * 25%);
+        top: calc(16% + var(--y) * 25%);
+        width: 18%;
+        height: 18%;
+        border-radius: 50%;
+        background: var(--color-ink);
+        transition: left 0.5s cubic-bezier(0.5, 0, 0.1, 1), top 0.5s cubic-bezier(0.5, 0, 0.1, 1), background-color 0.3s;
+      }
+      .faq__grid:has(li[data-on]) .die i {
+        background: var(--color-red);
+      }
+      @media (width >= 60rem) {
+        .die {
+          grid-area: 1 / 1 / 3 / 2;
+          align-self: stretch;
+        }
+      }
+    }
+  }
+}

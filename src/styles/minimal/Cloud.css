@@ -1,0 +1,185 @@
+@reference "../../index.css";
+
+@media screen {
+  @layer styles {
+    [data-style='minimal'] {
+      .hero {
+        --wall: #fff !important;
+        /* The triangle ends where the page ends, with a name above it and two names and the hint below */
+        --side: min(38vw, (100svh - 20.5rem) / 0.866, 41rem);
+        --object-x: calc(100% - var(--side-gap) - var(--side) / 2);
+        --object-y: calc(50svh - 0.9rem + var(--side) * 0.144);
+        background: #fff;
+      }
+      .cloud__points {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .cloud {
+        --praveen-points: var(--color-red);
+        --hemanth-points: var(--color-green);
+        --navaneeth-points: var(--color-blue);
+        --loose-points: #cfcfcb;
+        position: absolute;
+        left: calc(var(--object-x) - var(--side) / 2);
+        top: calc(var(--object-y) - var(--side) * 0.577);
+        top: round(calc(var(--object-y) - var(--side) * 0.577), 1px);
+        width: var(--side);
+        height: calc(var(--side) * 0.866);
+        height: round(calc(var(--side) * 0.866), 1px);
+        pointer-events: none;
+      }
+      .cloud .lamp {
+        --drop: 1.125rem; /* from its corner of the triangle */
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding-inline: 0.9rem 1.1rem;
+        border-radius: 9rem;
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--hair);
+        font-weight: 500;
+        translate: -50% var(--drop);
+        touch-action: manipulation;
+        pointer-events: auto;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+      .cloud .lamp i {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 0 1px var(--c);
+      }
+      .cloud .lamp {
+        @variant aimed {
+          background: var(--color-ink);
+          box-shadow: 0 0 0 1px var(--color-ink);
+          color: #fff;
+        }
+      }
+      .cloud .lamp[aria-pressed='false'] i {
+        background: none;
+        box-shadow: 0 0 0 1px currentColor;
+      }
+      .cloud .lamp--praveen {
+        left: 50%;
+        top: 0;
+        translate: -50% calc(-100% - var(--drop));
+      }
+      .cloud .lamp--hemanth {
+        left: 0;
+        top: 100%;
+        flex-direction: row;
+        translate: -12% var(--drop);
+      }
+      .cloud .lamp--navaneeth {
+        left: 100%;
+        top: 100%;
+        translate: -88% var(--drop);
+      }
+      .cloud .lamp__name {
+        padding: 0;
+        background: none;
+        font-size: 0.9375rem;
+      }
+
+      .hero__title {
+        font-size: min(6vw, 14svh, 6rem);
+        letter-spacing: -0.05em;
+        line-height: 0.98;
+      }
+      .hero[data-off] :is(.hero__title, .hero__lead) {
+        -webkit-text-stroke: 0;
+      }
+      .hero__lead {
+        max-width: 29rem;
+        color: var(--grey);
+      }
+      .hero__hint {
+        right: auto;
+        left: calc(var(--object-x) - var(--side) / 2);
+        bottom: clamp(1.75rem, 5svh, 3.5rem);
+        max-width: min(var(--side), 25rem);
+        padding: 0;
+        background: none;
+        color: var(--grey);
+      }
+      .cloud__count {
+        display: block;
+        margin-top: 0.4rem;
+        color: var(--color-ink);
+        font: 500 0.875rem / 1.4 var(--font-mono);
+        white-space: nowrap;
+      }
+      .cloud__count b {
+        font-weight: 500;
+      }
+
+      @media (height < 42rem) {
+        .hero__hint p {
+          display: none; /* the count says enough */
+        }
+      }
+      /* Upright and low screens (the same ones as in Hero.css): the triangle fills the free space under the menu bar.
+         The names are plain words here, close to their corners; a thumb still has all of the room around them. */
+      @media (orientation: portrait), (width < 30rem) {
+        .hero {
+          --free: calc(var(--stage) - 4.5rem - var(--status-bar)); /* the menu bar */
+          --side: min(100vw - 2 * var(--gutter), (var(--free) - 6.25rem) / 0.866);
+          --object-x: 50%;
+          --object-y: calc(4.5rem + var(--status-bar) + var(--free) / 2 - 0.4rem + var(--side) * 0.144);
+        }
+        .hero__title {
+          font-size: clamp(min(2.35rem, 10.2vw), 9.6vw, 6.75rem);
+        }
+      }
+      @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
+        .hero {
+          --side: min(36vw, (100svh - 10.5rem) / 0.866);
+          --object-x: calc(100% - var(--side-gap) - max(var(--side) / 2, 17vw));
+          --object-y: calc(50svh + 2.1rem + var(--side) * 0.144);
+        }
+        .hero__title {
+          font-size: clamp(1.6rem, min(10svh, 5.2vw), 3.25rem);
+        }
+        .hero__lead {
+          max-width: min(29rem, 100vw - 2 * var(--gutter) - var(--side) - 1.5rem);
+        }
+      }
+      @media (orientation: portrait), (width < 30rem), (height < 35rem), ((width < 64rem) and (height < 38rem)) {
+        .cloud .lamp {
+          --drop: 0rem;
+          padding-inline: 0.75rem;
+          background: none;
+          box-shadow: none;
+        }
+      }
+      /* Small phones: one name next to the top corner, the other two as far apart as the page is wide */
+      @media (width < 30rem) and (height < 44rem) {
+        .hero {
+          --side: min(100vw - 2 * var(--gutter), (var(--free) - 3.75rem) / 0.866);
+          --object-y: calc(4.5rem + var(--status-bar) + (var(--free) - 3.25rem) / 2 + var(--side) * 0.144);
+        }
+        .hero__text {
+          padding-bottom: 1.5rem;
+        }
+        .cloud {
+          left: var(--gutter);
+          width: calc(100% - 2 * var(--gutter));
+        }
+        .cloud .lamp--praveen {
+          translate: 0.25rem -18%;
+        }
+        .cloud .lamp--hemanth {
+          translate: -0.75rem 0;
+        }
+        .cloud .lamp--navaneeth {
+          translate: calc(-100% + 0.75rem) 0;
+        }
+      }
+    }
+  }
+}

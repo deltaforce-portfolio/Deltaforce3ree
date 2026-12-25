@@ -5,8 +5,9 @@ import Chatter from './comic/Chatter.jsx';
 import Print from './comic/Print.jsx';
 import Strip from './comic/Strip.jsx';
 import WordCount from './comic/WordCount.jsx';
+import Cloud from './minimal/Cloud.jsx';
 import Crooked from './minimal/Crooked.jsx';
-import Dots from './minimal/Dots.jsx';
+import Die from './minimal/Die.jsx';
 import Line from './minimal/Line.jsx';
 import Jewel from './origami/Jewel.jsx';
 import Patterns from './origami/Patterns.jsx';
@@ -22,12 +23,13 @@ import './origami/origami.css';
  *
  * Hero:     the triangle that takes three. Gets { hero, off, onToggle, children }; children are the words.
  * Process:  the drawing above the four steps. Gets { step, ref } and offers show(progress) on the ref.
+ * Questions: something beside the six questions. Gets { open, onAsk(i) }, with `open` null while all are closed.
  * Extras:   anything that belongs to the whole page.
  * Footnote: one line at the very end, about the player whose style it is.
  */
 export const scenes = {
   common: { Hero: Lamps, Process: Rollers, Extras: [] },
   origami: { Hero: Jewel, Process: Plane, Extras: [Patterns], Footnote: Stopwatch },
-  minimal: { Hero: Dots, Process: Line, Extras: [], Footnote: Crooked },
+  minimal: { Hero: Cloud, Process: Line, Questions: Die, Extras: [], Footnote: Crooked },
   comic: { Hero: Print, Process: Strip, Extras: [Chatter, Bursts], Footnote: WordCount },
 };

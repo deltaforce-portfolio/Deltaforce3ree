@@ -140,6 +140,35 @@ test('the Tab key finds the links in the last corner before it has folded', asyn
   await expect(link).toBeInViewport({ ratio: 1 });
 });
 
+test("Praveen's cloud puts itself in order, and does so again after a click", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, 'minimal');
+  const lost = async () => Number((await page.locator('.cloud__count b').textContent()).replace(',', ''));
+  await expect.poll(lost).toBeGreaterThan(1000);
+  await expect.poll(lost).toBe(0);
+  await page.locator('.hero').dispatchEvent('click', { clientX: 1000, clientY: 400 });
+  await expect.poll(lost).toBeGreaterThan(1000);
+  await page.waitForTimeout(1500);
+  expect(await lost()).toBe(0);
+});
+
+test("Praveen's die opens another question with every throw, and shows its number", async ({ page }) => {
+  await visit(page, 'minimal');
+  const die = page.getByRole('button', { name: /^Roll the die/ });
+  const open = page.locator('.faq__list li[data-on]');
+  let before = -1;
+  for (let i = 0; i < 6; i++) {
+    await die.click();
+    await expect(open).toHaveCount(1);
+    const now = await open.evaluate((li) => [...li.parentElement.children].indexOf(li));
+    expect(now).not.toBe(before);
+    await expect(open.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
+    const spots = await die.locator('i').evaluateAll((all) => new Set(all.map((el) => [el.offsetLeft, el.offsetTop].join())).size);
+    expect(spots).toBe(now + 1);
+    before = now;
+  }
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

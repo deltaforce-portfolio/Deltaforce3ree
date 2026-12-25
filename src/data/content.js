@@ -188,23 +188,23 @@ export const styles = {
   },
   minimal: {
     hero: {
-      hint: 'Three dots, one for each of us. Nobody drew the triangle between them. Turn a dot away and it is gone.',
+      hint: 'Every point joins the nearest of us, and together they make a triangle. Go on, stir them up.',
       off: {
-        praveen: 'Without Praveen there is no triangle. It takes all three of us.',
-        hemanth: 'Without Hemanth there is no triangle. It takes all three of us.',
-        navaneeth: 'Without Navaneeth there is no triangle. It takes all three of us.',
+        praveen: 'Without Praveen a third of the points has nowhere to go. It takes all three of us.',
+        hemanth: 'Without Hemanth a third of the points has nowhere to go. It takes all three of us.',
+        navaneeth: 'Without Navaneeth a third of the points has nowhere to go. It takes all three of us.',
       },
-      away: 'Turn it away',
-      back: (name) => `Turn ${name}’s dot back`,
-      part: 'dot',
+      away: 'Let them go',
+      back: (name) => `Bring ${name}’s points back`,
+      part: 'points',
     },
     team: 'Take one of us away and two spots fit. It takes three to be sure.',
     projects: 'One at a time.',
     process: {
       title: 'Four steps, one straight line.',
-      lead: 'No detours. You always know where your project is.',
+      lead: 'We take whatever you have and put it in order. You always know where your project is.',
     },
-    faq: { title: 'Six questions.', lead: 'Six answers.' },
+    faq: { title: 'Six questions.', lead: 'Six answers. Can’t decide where to start? Roll the die.' },
     contact: { title: 'Tell us what you need.', lead: 'Five fields, and your message writes itself.' },
     footnote: {
       crooked: 'One line on this page is not straight. It bothers Praveen.',

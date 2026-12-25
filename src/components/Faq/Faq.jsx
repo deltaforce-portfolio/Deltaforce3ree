@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { faqs } from '../../data/content.js';
+import { scenes } from '../../styles/scenes.js';
 import { useStyle } from '../../styles/style.js';
 import { animate } from '../../utils/motion.js';
 import { pinch } from './flexagon.js';
@@ -21,7 +22,8 @@ export default function Faq() {
   const paper = useRef(null);
   const face = useRef(null); // the side that is up now; becomes `open` halfway through the turn
   const viaPaper = useRef(false);
-  const { words } = useStyle();
+  const { style, words } = useStyle();
+  const { Questions } = scenes[style];
 
   useEffect(() => {
     if (open === face.current) return undefined;
@@ -89,6 +91,8 @@ export default function Faq() {
             ))}
           </g>
         </svg>
+
+        {Questions && <Questions open={open} onAsk={(i) => ask(i, true)} />}
 
         <ul className="faq__list">
           {faqs.map(({ question, answer: text }, i) => (

@@ -1,20 +1,25 @@
 @reference "../../index.css";
 
 /*
- * Praveen's style. Everything that can go is gone; what is left lines up. White, one ink, one grey, one red dot,
- * one typeface, one width for every line. Colour only where it means one of us.
+ * Praveen's style: everything is in its place. White, one ink, one red, one soft grey, one typeface and one shape, the
+ * point. Points are what his work is made of (cloud, machine learning), so they make the drawings: a cloud that sorts
+ * itself (Cloud.jsx), a mess that falls into line (Line.jsx), a die (Die.jsx) and a bridge of dotted beams.
+ * Other colours only where they mean one of us. Big round panels in ink, red and grey give the page its rhythm.
  */
 @media screen {
   @layer styles {
     [data-style='minimal'] {
       --color-ink: #111;
-      --color-yellow: #ededed;
-      --color-cyan: #f5f5f5;
-      --color-pink: #d9d9d9;
+      --color-yellow: #fff;
+      --color-cyan: #fff;
+      --color-pink: #fff;
       --font-display: var(--font-sans);
-      --grey: #6b6b6b; /* the lightest that is still easy to read on white */
-      --hair: #d4d4d4;
+      --soft: #f3f3f0;
+      --grey: #636363; /* the lightest that is still easy to read on --soft */
+      --hair: #dcdcd8;
+      --round: clamp(1.25rem, 2.6vw, 2.25rem);
       --side-gap: max(var(--gutter), (100% - 92rem) / 2); /* from the edge of the screen to where .wrap starts */
+      --grid: radial-gradient(circle, #cfcfca 1px, transparent 1.6px) 50% 50% / 1.5rem 1.5rem;
 
       main :is(h1, h2, h3),
       .footer h2 {
@@ -23,19 +28,24 @@
         letter-spacing: -0.035em;
       }
       .title {
-        font-size: clamp(2rem, 1.2rem + 2.9vw, 3.75rem);
-        line-height: 1.06;
+        font-size: clamp(2.25rem, 1.1rem + 4.4vw, 5.5rem);
+        letter-spacing: -0.05em;
+        line-height: 1;
       }
       .lead {
         color: var(--grey);
       }
+      ::selection {
+        background: var(--color-red);
+      }
+
       .section {
-        padding-block: clamp(6.5rem, 13vw, 12rem);
+        padding-block: clamp(5.5rem, 11vw, 10.5rem);
         background: #fff;
         color: var(--color-ink);
       }
-      /* The line every section starts with */
-      .section::before,
+      /* The line a white section starts with */
+      :is(.about, .projects, .skills)::before,
       .crooked::before {
         content: '';
         position: absolute;
@@ -43,12 +53,20 @@
         height: 1px;
         background: var(--color-ink);
       }
+      /* The others are panels */
+      .team,
+      .process,
+      .contact {
+        margin-inline: clamp(0.5rem, 1vw, 1rem);
+        border-radius: var(--round);
+      }
 
       .btn {
-        min-height: 3rem;
-        padding: 0.7rem 1.4rem;
+        min-height: 3.25rem;
+        padding: 0.75rem 1.6rem;
+        border-radius: 9rem;
         font-weight: 500;
-        transition: background-color 0.2s, color 0.2s;
+        transition: background-color 0.25s, color 0.25s;
       }
       .btn {
         @variant aimed {
@@ -58,9 +76,18 @@
           box-shadow: none;
         }
       }
+      /* The little triangle rolls on to the next of its corners */
       .btn__tip {
-        width: 0.45rem;
-        height: 0.55rem;
+        width: 0.5rem;
+        height: 0.6rem;
+        transition: translate 0.25s;
+      }
+      .btn {
+        @variant aimed {
+          .btn__tip {
+            translate: 0.25rem;
+          }
+        }
       }
       .link {
         font-weight: 500;
@@ -69,40 +96,68 @@
       }
       .link {
         @variant hover {
+          text-decoration-color: var(--color-red);
           text-decoration-thickness: 2px;
         }
       }
 
-      /* ── Menu bar ── */
+      /* ── Menu bar: one floating strip. The words in it line up with the page below ── */
       .nav {
-        padding-top: var(--status-bar);
-        background: #fff;
+        --inside: min(1.35rem, var(--gutter) - 0.5rem);
+        inset: calc(0.75rem + var(--status-bar)) calc(var(--side-gap) - var(--inside)) auto;
+        align-items: center;
+        padding: 0.35rem 0.35rem 0.35rem var(--inside);
+        border-radius: 9rem;
+        background: rgb(255 255 255 / 0.92);
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 0.75rem 2.5rem rgb(0 0 0 / 0.09);
         font-weight: 500;
         pointer-events: auto;
+        backdrop-filter: blur(18px) saturate(1.6);
       }
       .nav__side {
-        gap: clamp(0rem, 1.5vw, 1.5rem);
+        gap: 0.35rem;
       }
       .nav :is(.nav__brand, .nav__cta, .nav__player, .nav__menu) {
-        min-height: 4rem;
-        padding-inline: 0.5rem;
+        min-height: 2.75rem;
+        padding-inline: 1.1rem;
+        border-radius: 9rem;
         background: none;
         color: var(--color-ink);
         font-size: 0.9375rem;
+        transition: background-color 0.2s, color 0.2s;
       }
-      .nav__brand {
-        margin-left: -0.5rem;
+      .nav .nav__brand {
+        padding-inline: 0;
         font-stretch: 100%;
         font-weight: 600;
       }
+      .nav .nav__cta {
+        background: var(--color-ink);
+        color: #fff;
+      }
+      .nav__cta {
+        @variant hover {
+          background: var(--color-red);
+          color: var(--color-ink);
+        }
+      }
+      .nav :is(.nav__player, .nav__menu) {
+        @variant hover {
+          background: rgb(0 0 0 / 0.07);
+        }
+      }
       .nav__menu {
-        margin-right: -0.5rem;
+        gap: 0.6rem;
       }
       .nav__menu svg {
-        width: 1.9rem;
+        width: 1.75rem;
+      }
+      .nav__menu polygon,
+      .nav__player circle {
+        fill: #bdbdb8;
+        stroke: none;
       }
       .nav__menu polygon {
-        fill: var(--hair);
         stroke: #fff;
       }
       .nav__menu polygon[style*='fill'] {
@@ -111,35 +166,22 @@
       .nav__player svg {
         width: 1.5rem;
       }
-      .nav__player circle {
-        fill: var(--hair);
-      }
-      .nav {
-        @variant hover {
-          :is(.nav__cta, .nav__player, .nav__menu, .nav__brand):hover {
-            text-decoration: underline;
-            text-underline-offset: 0.35em;
-          }
-        }
-      }
       .nav :focus-visible {
-        outline-offset: -4px;
+        outline: 3px solid var(--color-ink);
+        outline-offset: 1px;
         box-shadow: none;
       }
 
       .menu {
-        background: #fff;
+        background: var(--grid), var(--soft);
         color: var(--color-ink);
       }
-      .menu__cell {
-        animation: none;
-      }
       .menu__cell a {
-        background: #f1f1f1;
+        background: #fff;
         color: var(--color-ink);
         font-stretch: 100%;
         font-weight: 500;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
       }
       .menu__cell a {
         @variant aimed {
@@ -154,125 +196,43 @@
         text-decoration: none;
       }
       .menu__close {
-        padding-inline: 0;
+        padding-inline: 1.4rem;
+        border-radius: 9rem;
+        background: var(--color-ink);
+        color: #fff;
         font-weight: 500;
-      }
-
-      /* ── Three dots ── */
-      .dots {
-        --dot: calc(var(--side) * 0.5); /* width of a dot; the triangle's side is --side */
-        position: absolute;
-        left: calc(var(--object-x) - var(--side) / 2);
-        top: calc(var(--object-y) - var(--side) * 0.577);
-        width: var(--side);
-        height: calc(var(--side) * 0.866);
-      }
-      .dots .lamp {
-        display: block;
-        width: var(--dot);
-        height: var(--dot);
-        border-radius: 50%;
-        translate: -50% -50%;
-        touch-action: manipulation;
-        cursor: pointer;
-      }
-      .dots .lamp--praveen {
-        left: 50%;
-        top: 0;
-      }
-      .dots .lamp--hemanth {
-        left: 0;
-        top: 100%;
-      }
-      .dots .lamp--navaneeth {
-        left: 100%;
-        top: 100%;
-      }
-      .dots svg {
-        display: block;
-        width: 100%;
-        overflow: visible;
-      }
-      .dots path {
-        fill: var(--color-ink);
-        rotate: var(--turn);
-        transition: rotate 0.7s cubic-bezier(0.5, 0, 0.1, 1), fill 0.2s;
-        animation: dot-turn 1.5s cubic-bezier(0.6, 0, 0.1, 1) backwards;
-      }
-      .dots .lamp--praveen path {
-        fill: var(--color-red);
-      }
-      .dots .lamp--hemanth path {
-        animation-delay: 0.12s;
-      }
-      .dots .lamp--navaneeth path {
-        animation-delay: 0.24s;
-      }
-      .dots .lamp__name {
-        position: absolute;
-        left: 50%;
-        top: calc(100% + 0.5rem);
-        padding: 0;
-        background: none;
-        font-size: 0.9375rem;
-        font-weight: 500;
-        translate: -50%;
-      }
-      .dots .lamp--praveen .lamp__name {
-        top: auto;
-        bottom: calc(100% + 0.5rem);
-      }
-      .dots__value {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 66.67%;
-        color: var(--grey);
-        font: 500 clamp(0.6rem, var(--side) * 0.028, 1rem) / 1 var(--font-mono);
-        text-align: center;
-        translate: 0 -50%;
-      }
-      .hero {
-        --wall: #fff !important;
-        --side: min(29.5vw, 49svh, 32rem);
-        --object-x: calc(100% - var(--side-gap) - var(--side) * 0.75); /* the right dot ends where the page ends */
-        --object-y: 54.5%;
-        background: #fff;
-      }
-      .hero__title {
-        letter-spacing: -0.042em;
-        line-height: 1.02;
-      }
-      .hero[data-off] :is(.hero__title, .hero__lead) {
-        -webkit-text-stroke: 0;
-      }
-      .hero__lead {
-        color: var(--grey);
-      }
-      /* From the left edge of the left dot to the right edge of the right one */
-      .hero__hint {
-        right: auto;
-        left: calc(var(--object-x) - var(--side) * 0.75);
-        max-width: calc(var(--side) * 1.5);
-        padding: 0;
-        color: var(--grey);
       }
 
       /* ── About ── */
       .about__leans {
-        margin-left: 0.05em;
+        margin-left: 0.06em;
+        color: var(--color-red);
         transform: skewX(12deg);
       }
+      .frames {
+        width: min(100% - 2 * var(--gutter), 92rem);
+        border-radius: var(--round);
+        background: var(--grid), var(--soft);
+        overflow: hidden;
+      }
       .frames path {
-        stroke-width: 3;
+        stroke-width: 9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .frames .frames__ground {
-        stroke-width: 1;
+        stroke-width: 2;
+      }
+      .frames__square path {
+        stroke: #a9a9a4;
       }
       .frames circle {
-        r: 9px;
-        fill: var(--color-ink) !important;
-        stroke: none;
+        r: 14px;
+        stroke: var(--soft);
+        stroke-width: 6;
+      }
+      .frames__square circle {
+        fill: #a9a9a4;
       }
       .frames__word {
         font-weight: 500;
@@ -282,147 +242,204 @@
         color: var(--grey);
         font-weight: 400;
       }
-      .about__pushes {
-        gap: 0 2rem;
-      }
       .about__pushes button {
-        padding-inline: 0;
-        border-width: 1px 0 0;
-        border-color: var(--hair);
-        color: var(--grey);
+        min-height: 3rem;
+        border: 0;
+        border-radius: 9rem;
+        background: var(--soft);
         font-size: 1rem;
         font-weight: 500;
-        text-align: left;
       }
       .about__pushes button {
         @variant hover {
-          color: var(--color-ink);
+          background: var(--hair);
         }
       }
       .about__pushes button[aria-pressed='true'] {
-        border-color: var(--color-ink);
-        background: none;
-        color: var(--color-ink);
+        background: var(--color-ink);
+        color: #fff;
       }
-      :is(.about__answers, .person__info, .services__list, .process__steps, .projects__details, .skills__groups) p {
+      :is(.about__answers, .services__list, .projects__details, .skills__groups) p {
         color: var(--grey);
       }
 
       /* ── Services ── */
+      .services__figure {
+        padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem) clamp(1.75rem, 3vw, 3rem);
+        border-radius: var(--round);
+        background: var(--grid), var(--soft);
+      }
       .services__tray {
         fill: none;
+        stroke: #a9a9a4;
+        stroke-width: 0.6;
+        stroke-dasharray: 0 2.4;
+        stroke-linecap: round;
       }
       .piece polygon {
-        fill: #efefef;
+        fill: var(--c);
+        stroke: var(--soft);
+        stroke-width: 2;
+        transition: opacity 0.25s;
       }
       .piece text {
-        fill: var(--color-ink);
-        font-size: 6.6px;
+        fill: var(--on, var(--color-ink));
+        font-size: 6.8px;
         font-stretch: 100%;
         font-weight: 500;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
+        transition: opacity 0.25s;
       }
-      .piece[data-on] polygon {
-        fill: var(--color-ink);
+      .piece:nth-of-type(1),
+      .services__list li:nth-child(1) {
+        --c: var(--color-ink);
+        --on: #fff;
       }
-      .piece[data-on] text {
-        fill: #fff;
+      .piece:nth-of-type(2),
+      .services__list li:nth-child(2) {
+        --c: var(--color-red);
+      }
+      .piece:nth-of-type(3),
+      .services__list li:nth-child(3) {
+        --c: #fff;
+      }
+      .piece:nth-of-type(4),
+      .services__list li:nth-child(4) {
+        --c: #bdbdb8;
+      }
+      /* Pointing at a service lifts its piece out of the others */
+      .services__figure svg:has([data-on]) .piece:not([data-on]) :is(polygon, text) {
+        opacity: 0.18;
       }
       .services__figure circle {
-        r: 1.4px;
+        r: 1.7px;
         fill: var(--color-ink);
+        stroke: var(--soft);
+        stroke-width: 1;
       }
       .services__list {
         gap: 0;
       }
       .services__list li {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        column-gap: 1.25rem;
         padding-block: 1.6rem;
         border-top: 1px solid var(--hair);
       }
       .services__list svg {
-        width: 1.5rem;
-        fill: var(--hair);
+        fill: var(--c);
+        stroke: var(--color-ink);
+        stroke-width: 1px;
+        vector-effect: non-scaling-stroke;
+        overflow: visible;
+        transition: rotate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+      }
+      .services__list polygon {
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
       }
       .services__list li {
         @variant hover {
           svg {
-            fill: var(--color-ink);
+            fill: var(--c);
+            rotate: -12deg;
           }
         }
       }
 
-      /* ── Team: three portraits on one line ── */
+      /* ── Team: the night panel ── */
       .team {
-        --circle-light: 0;
+        --color-red: #ff5a3c; /* a little lighter, for the dark */
+        --color-green: #3cc274;
+        --color-blue: #8290ff;
+        --circle-light: 0.07;
+        background: var(--color-ink);
+        color: #fff;
       }
       .team__circles {
-        outline-offset: 1.5px;
+        outline-offset: 2.5px;
       }
-      .team__head .lead,
-      .person__info {
-        -webkit-text-stroke-color: #fff;
+      .team__stop,
+      .team__you {
+        border-radius: 50%;
+      }
+      .team__stop {
+        background: var(--color-red);
+      }
+      .team .lead,
+      .person__info :is(p, dt) {
+        color: #b9b9b5;
+      }
+      .person__info :is(.person__role, .person__skills),
+      .person__info dd {
+        color: #fff;
       }
       .team__distance {
         width: auto;
-        min-width: 2.1em;
-        background: none !important;
-        box-shadow: inset 0 -2px var(--color-red);
+        min-width: 3em;
+        border-radius: 9rem;
         color: var(--color-ink) !important;
-      }
-      .team__distance--hemanth {
-        box-shadow: inset 0 -2px var(--color-green);
-      }
-      .team__distance--navaneeth {
-        box-shadow: inset 0 -2px var(--color-blue);
-      }
-      .team__you {
-        border-radius: 50%;
-        background: var(--color-ink);
+        font-weight: 600;
       }
       .team__you b {
-        background: var(--color-ink);
-        color: #fff;
+        border-radius: 9rem;
+        padding-inline: 0.7rem;
         font-weight: 500;
       }
       .person {
         margin-top: 0;
       }
+      /* The portrait itself keeps its straight corners */
       .person__card {
         width: auto;
-        padding: 0;
-        background: none;
-        color: var(--color-ink);
+        padding: 0.85rem;
+        border-radius: calc(var(--round) * 0.7);
+        background: #232323;
+        color: #fff;
+        transition: background-color 0.3s;
+      }
+      .person__card {
+        @variant hover {
+          background: #333;
+        }
+      }
+      .person__name h3 {
+        margin-left: 0.25rem;
       }
       .person__picked {
-        left: auto;
-        right: 0;
-        padding: 0 0 0.5rem;
+        left: 0.85rem;
+        padding: 0 0 0.6rem;
         background: none;
+        color: #fff;
         font-weight: 500;
       }
-      .bulb {
-        margin-right: -0.9rem;
+      .person__picked::before {
+        content: '';
+        display: inline-block;
+        width: 0.55rem;
+        height: 0.55rem;
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        background: var(--c);
       }
       .bulb::before {
-        width: 1rem;
-        height: 1rem;
-        border: 1px solid var(--c) !important;
+        width: 1.15rem;
+        height: 1.15rem;
+        border: 2px solid var(--c) !important;
         background: var(--c);
       }
       .bulb[aria-pressed='false']::before {
-        border-color: var(--color-ink) !important;
+        border-color: #fff !important;
         background: transparent;
       }
       .person__role {
-        color: var(--color-ink) !important;
+        font-size: 1.25rem;
         font-weight: 500;
       }
       .person__skills {
         font-size: 1rem;
-        font-weight: 400;
-      }
-      .person__info dt {
-        color: var(--grey);
+        font-weight: 500;
+        line-height: 1.5;
       }
       .person__info dd {
         font-weight: 500;
@@ -436,8 +453,7 @@
         }
       }
       .portrait button {
-        background: #fff;
-        color: var(--color-ink);
+        background: var(--color-ink);
         font-size: 0.9375rem;
         font-weight: 500;
       }
@@ -445,33 +461,34 @@
       /* ── Projects ── */
       .billboard {
         padding: 0;
+        border-radius: var(--round);
         background: none;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 2.5rem 5rem -1rem rgb(0 0 0 / 0.28);
+        overflow: hidden;
       }
+      /* One strip with three stops */
       .projects__switch {
-        gap: 0 2rem;
+        gap: 0.3rem;
         margin-top: 1.5rem;
+        padding: 0.35rem;
+        border-radius: 1.9rem;
+        background: var(--soft);
       }
       .projects__switch button {
-        padding: 0.75rem 0;
-        border-width: 1px 0 0;
-        border-color: var(--hair);
-        color: var(--grey);
-        font-size: clamp(0.875rem, 0.75rem + 0.4vw, 1rem);
+        border: 0;
+        border-radius: 1.6rem;
+        font-size: clamp(0.8125rem, 0.65rem + 0.5vw, 1rem);
         font-stretch: 100%;
         font-weight: 500;
-        text-align: left;
-        align-content: start;
       }
       .projects__switch button {
         @variant hover {
-          background: none;
-          color: var(--color-ink);
+          background: var(--hair);
         }
       }
       .projects__switch button[aria-pressed='true'] {
-        border-color: var(--color-ink);
-        background: none;
-        color: var(--color-ink);
+        background: var(--color-ink);
+        color: #fff;
       }
       .makers {
         font-weight: 500;
@@ -481,8 +498,8 @@
         height: 0.7rem;
         border: 0;
       }
-      .projects__category {
-        color: var(--color-ink) !important;
+      .projects__details .projects__category {
+        color: var(--color-ink);
         font-weight: 500;
       }
       .projects__tech {
@@ -495,77 +512,63 @@
         margin-top: 1.75rem;
       }
 
-      /* ── Process ── */
+      /* ── Process: the red panel (its drawing is in Line.css) ── */
+      .process {
+        background: var(--color-red);
+      }
+      .process .lead,
+      .process__steps p {
+        color: var(--color-ink);
+      }
       .ride {
-        background: #fff;
+        background: var(--color-red);
         box-shadow: none;
         clip-path: none;
       }
-      .line {
-        position: relative;
-        height: 3rem;
-        --column: calc((100% + 2rem) / 4); /* the steps' columns, with the gap between them */
+      .process__steps li {
+        border-top: 1px solid rgb(0 0 0 / 0.35);
+        padding-top: 1.25rem;
+        transition: border-color 0.3s;
       }
-      .line::before,
-      .line__way {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 50%;
-        width: 100%;
-        height: 1px;
-        background: var(--hair);
-      }
-      .line__way {
-        width: calc(3 * var(--column));
-        background: var(--color-ink);
-        transform: scaleX(var(--at, 0));
-        transform-origin: 0 0;
-      }
-      .line__stop,
-      .line__dot {
-        position: absolute;
-        top: 50%;
-        border-radius: 50%;
-        translate: 0 -50%;
-      }
-      .line__stop {
-        left: calc(var(--i) * var(--column));
-        width: 0.5rem;
-        height: 0.5rem;
-        background: var(--hair);
-        transition: background-color 0.2s;
-      }
-      .line__stop[data-on] {
-        background: var(--color-ink);
-      }
-      .line__dot {
-        left: calc(var(--at, 0) * 3 * var(--column));
-        width: 1.25rem;
-        height: 1.25rem;
-        margin-left: -0.375rem;
-        background: var(--color-red);
+      .process__steps li[data-on] {
+        border-color: var(--color-ink);
       }
       .process__steps li h3 {
         font-stretch: 100%;
-        transition: color 0.3s;
       }
-      .process__steps li:not([data-on]) h3 {
-        color: var(--grey);
+      .process__steps li:is([data-on], :not([data-on])) h3 {
         font-stretch: 100%;
       }
+      .process__steps li h3::before {
+        content: '';
+        display: inline-block;
+        width: 0;
+        height: 0.42em;
+        border-radius: 9rem;
+        background: #fff;
+        vertical-align: 0.12em;
+        transition: width 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), margin 0.35s;
+      }
+      .process__steps li[data-on] h3::before {
+        width: 0.42em;
+        margin-right: 0.3em;
+      }
 
-      /* ── Skills ── */
+      /* ── Skills: every beam is a row of points, and the more it carries the larger they get ── */
       .bridge__bank {
-        fill: #efefef;
+        fill: var(--hair);
       }
       .bridge line {
         stroke: var(--color-ink);
-        stroke-width: calc((1.5 + var(--load) * 13) * 1px);
+        stroke-width: calc((3.5 + var(--load) * 13) * 1px);
+        stroke-dasharray: 0 19;
+        stroke-linecap: round;
       }
       .bridge circle {
-        r: 9px;
-        stroke: none;
+        r: 19px;
+        fill: #fff;
+        stroke: var(--color-ink);
+        stroke-width: 7;
       }
       .bridge text {
         font-stretch: 100%;
@@ -573,10 +576,16 @@
         letter-spacing: -0.02em;
         paint-order: stroke fill;
         stroke: #fff;
-        stroke-width: 22px;
+        stroke-width: 24px;
         stroke-linejoin: round;
       }
       .bridge__click path {
+        stroke: var(--color-red);
+        stroke-width: 14;
+        stroke-linejoin: round;
+      }
+      .bridge__click .bridge__cursor {
+        fill: var(--color-ink);
         stroke: none;
       }
       .bridge:has(input:focus-visible) .bridge__click path:first-child {
@@ -590,17 +599,23 @@
         color: var(--color-ink);
         font-weight: 500;
       }
-      .skills__names {
-        color: var(--color-ink) !important;
+      .skills__groups li {
+        padding: 1.5rem;
+        border-radius: calc(var(--round) * 0.6);
+        background: var(--soft);
+        transition: background-color 0.25s;
+      }
+      .skills__groups {
+        gap: 1rem;
+      }
+      .skills__groups .skills__names {
+        color: var(--color-ink);
         font-weight: 500;
       }
 
-      /* ── Questions: the list says it all, so the folded paper goes ── */
+      /* ── Questions, with a die in place of the folded paper (Die.css) ── */
       .paper {
         display: none;
-      }
-      .faq__grid {
-        grid-template-rows: auto;
       }
       .faq__list {
         gap: 0;
@@ -608,11 +623,16 @@
       .faq__list li {
         border-top: 1px solid var(--hair);
       }
+      .faq__list li:first-child {
+        border-top: 0;
+      }
       .faq__list button {
         min-height: 4.25rem;
         flex-direction: row-reverse;
         justify-content: space-between;
+        font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
         font-weight: 500;
+        letter-spacing: -0.015em;
       }
       .faq__list button {
         @variant hover {
@@ -622,26 +642,34 @@
           }
         }
       }
-      /* A plus; turned by an eighth it closes */
+      /* A plus on a round button; turned by an eighth it closes */
       .faq__list button span {
-        width: 0.9rem;
-        height: 0.9rem;
-        background: var(--color-ink);
-        clip-path: polygon(46% 0, 54% 0, 54% 46%, 100% 46%, 100% 54%, 54% 54%, 54% 100%, 46% 100%, 46% 54%, 0 54%, 0 46%, 46% 46%);
+        display: grid;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background: var(--soft);
+        clip-path: none;
+        place-items: center;
+        transition: rotate 0.3s, background-color 0.2s;
+      }
+      .faq__list button span::before {
+        content: '';
+        width: 0.85rem;
+        height: 0.85rem;
+        background: linear-gradient(var(--color-ink) 0 0) center / 100% 1.5px no-repeat, linear-gradient(var(--color-ink) 0 0) center / 1.5px 100% no-repeat;
       }
       .faq__list li[data-on] button span {
+        background: var(--color-red);
         rotate: 45deg;
       }
       .faq__list p {
-        padding: 0 3rem 1.75rem 0;
+        padding: 0 4rem 1.75rem 0;
         color: var(--grey);
       }
       /* The one line that isn't straight (Crooked.jsx) */
       .faq {
         overflow: visible; /* half of the line lies above the section */
-      }
-      .faq::before {
-        display: none;
       }
       .crooked {
         position: absolute;
@@ -659,32 +687,47 @@
       }
 
       /* ── Contact ── */
+      .contact {
+        background: var(--soft);
+      }
       .enquiry__field {
-        gap: 0;
-        color: var(--grey);
+        color: var(--color-ink);
         font-size: 0.9375rem;
-        font-weight: 400;
+        font-weight: 500;
       }
       .enquiry__field :is(input, select, textarea) {
-        padding-inline: 0;
-        border-bottom: 1px solid var(--color-ink);
-        border-radius: 0;
-        background-color: transparent;
+        padding-inline: 1.25rem;
+        border-radius: 1.1rem;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.13);
+        font-weight: 400;
+        transition: box-shadow 0.2s;
       }
       .enquiry__field select {
-        background-position: right center;
         background-size: 0.6rem;
       }
       .enquiry__field :focus-visible {
         outline: 3px solid transparent; /* only to be seen in high contrast */
-        border-bottom-color: var(--color-red);
-        box-shadow: 0 2px 0 var(--color-red);
+        box-shadow: 0 0 0 3px var(--color-red);
       }
+      /* The message, on a card. Its three points fill up with the answers that are needed. */
       .beams {
-        padding: 2rem 0;
-        background: none;
+        align-content: start;
+        align-self: start;
+        gap: 1.25rem;
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+        border-radius: var(--round);
+        background: #fff;
+        box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.07);
+      }
+      .beams::before {
+        content: '';
+        width: 3.6rem;
+        height: 0.75rem;
+        background: linear-gradient(90deg, var(--color-red) calc((1 - var(--apart)) * 100%), var(--hair) 0);
+        mask: radial-gradient(circle, #000 0.36rem, transparent 0.38rem) 0 0 / 1.2rem 100%;
       }
       .beams p {
+        grid-area: 2 / 1;
         color: color-mix(in srgb, var(--grey) calc(var(--apart) * 100%), var(--color-ink));
         font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.4rem);
         font-stretch: 100%;
@@ -709,6 +752,7 @@
       }
       .contact__buttons > * {
         border: 1px solid var(--color-ink);
+        border-radius: 9rem;
         font-weight: 500;
       }
       .contact__buttons > * {
@@ -719,61 +763,90 @@
       }
       .social-link {
         border-width: 1px;
+        border-radius: 50%;
       }
 
-      /* ── The end: three names on one line ── */
+      /* ── The end: three names on one line, and every full stop is one of us ── */
       .footer {
-        background: #fff;
-        color: var(--color-ink);
+        margin-top: clamp(0.5rem, 1vw, 1rem);
+        border-radius: var(--round) var(--round) 0 0;
+        background: var(--color-ink);
+        color: #fff;
       }
       .footer__fact {
-        color: var(--grey);
-        font-size: 1.0625rem;
+        color: #b9b9b5;
       }
       .footer__links a {
         font-weight: 500;
       }
       .corners {
+        --gap: clamp(1rem, 2.2vw, 2rem);
+        --name: min((100vw - 2 * var(--gutter) - 2 * var(--gap)) / 3, 29rem);
         display: grid;
         width: min(100% - 2 * var(--gutter), 92rem);
         height: auto;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 2rem;
-        padding-block: 1.5rem 4rem;
-        border-top: 1px solid var(--color-ink);
+        gap: var(--gap);
+        padding-block: clamp(2rem, 6vw, 6rem) clamp(1.5rem, 3vw, 3rem);
         perspective: none;
       }
       .corner {
         position: static;
+        display: block;
         width: auto;
         height: auto;
-        justify-content: start;
         padding: 0 !important;
         background: none;
         clip-path: none;
-        color: var(--color-ink);
+        color: #fff;
         text-align: left;
       }
+      .corner--praveen {
+        --c: var(--color-red);
+      }
       .corner--hemanth {
+        --c: var(--color-green);
         transform: none !important;
         transition: none;
+      }
+      .corner--navaneeth {
+        --c: #8290ff; /* our blue, as light as it has to be on ink */
       }
       .corner--hemanth > div {
         opacity: 1 !important;
         transition: none;
       }
       .corner h2 {
-        font-size: clamp(1rem, 0.7rem + 1.6vw, 2rem);
-        font-stretch: 100%;
+        font-size: calc(var(--name) / 5.35);
+        letter-spacing: -0.05em;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+      .corner h2::after {
+        content: '';
+        display: inline-block;
+        width: 0.17em;
+        height: 0.17em;
+        margin-left: 0.07em;
+        border-radius: 50%;
+        background: var(--c);
       }
       .corner ul {
         flex-wrap: wrap;
         justify-content: start;
-        margin: 0.35rem 0 0 -0.6rem;
+        margin: 0.75rem 0 0 -0.6rem;
       }
       .corner a {
         width: 2.4rem;
         height: 2.75rem;
+        color: #b9b9b5;
+        font-weight: 400;
+        transition: color 0.2s;
+      }
+      .corner a {
+        @variant aimed {
+          color: #fff;
+        }
       }
       .footer__legal {
         display: flex;
@@ -782,76 +855,71 @@
         gap: 0.5rem 2rem;
         margin-inline: var(--side-gap);
         padding-inline: 0;
-        border-top: 1px solid var(--color-ink);
-        color: var(--grey);
+        border-top: 1px solid #3a3a3a;
+        color: #b9b9b5;
         text-align: left;
       }
 
       .whatsapp-button {
         --size: 3.5rem;
-        --inset: 0.85rem;
-        background: #fff;
-        box-shadow: inset 1px 1px 0 var(--color-ink);
+        --inset: 0rem;
+        right: calc(1rem + var(--notch-right));
+        bottom: calc(1rem + var(--home-bar));
+        width: var(--size);
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--color-ink);
+        box-shadow: 0 0 0 2px #fff, 0 0.75rem 2rem rgb(0 0 0 / 0.2);
         clip-path: none;
-        transition: none;
+        color: #fff;
       }
       .whatsapp-button {
-        @variant hover {
-          scale: 1;
-          background: var(--color-ink);
-          color: #fff;
+        @variant aimed {
+          background: var(--color-red);
+          color: var(--color-ink);
         }
       }
-      .whatsapp-button[data-hidden] {
-        visibility: hidden;
-      }
 
-      /* While one of us is switched off, only the triangle says so. Nothing else changes colour */
+      /* While one of us is switched off, only their points say so. Nothing else changes colour */
       .tint {
         display: none;
       }
       .lights-note p {
+        border-radius: 1.25rem;
         background: #fff;
-        box-shadow: inset 0 0 0 1px var(--color-ink);
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1rem 3rem rgb(0 0 0 / 0.18);
         color: var(--color-ink);
       }
 
-      /* Upright and low screens (the same ones as in Hero.css): the dots with their names fill the free space under the
-         menu bar. From the top of the highest dot to the bottom of the lowest it is 1.366 sides, and the point they all
-         look at lies 0.144 sides below the middle of that. */
-      @media (orientation: portrait), (width < 30rem) {
-        .hero {
-          --side: min((100vw - 2 * var(--gutter)) / 1.5, (var(--stage) - 8.5rem) / 1.366);
-          --object-x: 50%;
-          --object-y: calc((var(--stage) + 4rem) / 2 + var(--side) * 0.144);
-        }
-      }
-      @media (orientation: landscape) and (width >= 30rem) and ((height < 35rem) or ((width < 64rem) and (height < 38rem))) {
-        .hero {
-          --side: min(24vw, (100svh - 8rem) / 1.366);
-          --object-x: 74%;
-          --object-y: calc(50svh + 2rem + var(--side) * 0.144);
-        }
-      }
-      @media (height < 38rem) and (width < 30rem) {
-        .dots__value {
-          display: none; /* no room between the dots */
-        }
-        .hero__text {
-          padding-bottom: 1.25rem;
-        }
-      }
-      @media (height < 34rem) and (width < 30rem) {
-        .dots .lamp--hemanth .lamp__name {
-          translate: -80%;
-        }
-        .dots .lamp--navaneeth .lamp__name {
-          translate: -20%;
+      @media (width < 30rem) {
+        .team__you b {
+          display: none; /* no room for it next to its point */
         }
       }
       @media (width < 40rem) {
         .corners {
-          gap: 1rem;
+          gap: 0;
+          grid-template-columns: 1fr;
+        }
+        .corner {
+          padding-block: 1rem !important;
+        }
+        .corner:not(:last-child) {
+          border-bottom: 1px solid #3a3a3a;
+        }
+        .corner > div {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .corner h2 {
+          font-size: 2.25rem;
+        }
+        .corner ul {
+          margin: 0 -0.6rem 0 0;
         }
       }
       @media (width < 48rem) {
@@ -864,14 +932,14 @@
           --card: 100%;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           grid-template-rows: auto;
-          gap: 6rem 2rem;
+          gap: 5.5rem clamp(1rem, 2vw, 2rem);
         }
         .team__head {
           grid-area: 1 / 1 / 2 / -1;
-          max-width: 46rem;
+          max-width: 62rem;
         }
         .team__head .title {
-          font-size: clamp(2rem, 1.2rem + 2.9vw, 3.75rem);
+          font-size: clamp(2.25rem, 1.1rem + 4.4vw, 5.5rem);
         }
         .person {
           display: block;
@@ -887,22 +955,14 @@
         .person .person__info {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          margin-top: 1rem;
+          margin: 1.5rem 0.25rem 0;
         }
       }
       @media (width >= 60rem) {
         .about__head,
         .process__head,
-        .skills__head,
-        .projects__head {
-          align-items: start;
-        }
-        /* Every heading starts at the same line on the left, so here the drawing changes sides */
-        .services__grid {
-          grid-template-columns: 1fr 1.15fr;
-        }
-        .services__figure {
-          grid-column: 2;
+        .skills__head {
+          align-items: end;
         }
         .services__figure svg {
           width: 100%;
@@ -911,30 +971,51 @@
         .services__figure .btn {
           margin-right: 0;
         }
-        .faq__grid {
-          grid-template-columns: 1fr 1.6fr;
-        }
-        .faq__head {
-          grid-column: 1;
-        }
-        .line {
-          margin-bottom: -1rem;
+      }
+
+      /* Things arrive a little crooked, and somebody can't leave them like that */
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          :is(.about, .services, .projects, .process, .skills, .faq, .contact) .title,
+          .frames,
+          .services__list li,
+          .skills__groups li,
+          .faq__list li,
+          .corner {
+            --askew: 1.6deg;
+            animation: straighten both linear;
+            animation-timeline: view();
+            animation-range: entry 0% entry 130%;
+          }
+          :is(.services__list, .skills__groups, .faq__list) li:nth-child(even) {
+            --askew: -2deg;
+          }
+          .corner--hemanth {
+            --askew: -2.5deg;
+          }
         }
       }
 
       /* High contrast (see index.css): black drawings on what may be a black page */
       @media (forced-colors: active) {
-        .dots .lamp,
-        .dots .lamp * {
-          background: none !important;
-          color: CanvasText !important;
+        .cloud .lamp,
+        .die button,
+        .whatsapp-button {
+          border: 2px solid;
         }
-        .dots path {
-          fill: currentColor;
+        .die i,
+        .line > i {
+          forced-color-adjust: none;
+          background: CanvasText;
         }
         .bridge line,
+        .bridge circle {
+          stroke: CanvasText;
+        }
+        .bridge circle {
+          fill: Canvas;
+        }
         .crooked::before {
-          stroke: currentColor;
           border-top: 1px solid;
         }
         .beams {
@@ -943,17 +1024,34 @@
       }
     }
 
-    @keyframes dot-turn {
+    @keyframes straighten {
       from {
-        rotate: calc(var(--turn) - 200deg);
+        rotate: var(--askew);
+        translate: 0 2.5rem;
+        animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+      }
+      to {
+        rotate: 0deg;
+        translate: 0 0;
       }
     }
 
-    /* Changing to this style is over before you notice it */
-    [data-style='minimal']::view-transition-group(root),
-    [data-style='minimal']::view-transition-old(root),
+    /* The page grows out of one point */
+    [data-style='minimal']::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
     [data-style='minimal']::view-transition-new(root) {
-      animation-duration: 0.35s;
+      animation: from-a-point 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+      mix-blend-mode: normal;
+    }
+    @keyframes from-a-point {
+      from {
+        clip-path: circle(0 at 50% 50%);
+      }
+      to {
+        clip-path: circle(75vmax at 50% 50%);
+      }
     }
   }
 }
